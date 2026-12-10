@@ -41,6 +41,8 @@ export interface PageMeta {
   url: string;
   image: string;
   jsonLd?: string;
+  /** The page's hero photo, preloaded so it doesn't wait for the app's JS and API call. */
+  preloadImage?: { src: string; srcSmall: string; sizes: string };
 }
 
 export function toJsonLdRecipe(
@@ -111,6 +113,9 @@ export function injectMeta(html: string, meta: PageMeta): string {
     `<meta data-prerender property="og:url" content="${escapeHtml(meta.url)}" />`,
     `<meta data-prerender property="og:image" content="${escapeHtml(meta.image)}" />`,
     `<meta data-prerender name="twitter:card" content="summary_large_image" />`,
+    meta.preloadImage
+      ? `<link data-prerender rel="preload" as="image" href="${escapeHtml(meta.preloadImage.src)}" imagesrcset="${escapeHtml(`${meta.preloadImage.srcSmall} 640w, ${meta.preloadImage.src} 1280w`)}" imagesizes="${escapeHtml(meta.preloadImage.sizes)}" fetchpriority="high" />`
+      : '',
     meta.jsonLd ? `<script data-prerender type="application/ld+json">${meta.jsonLd}</script>` : '',
   ]
     .filter(Boolean)

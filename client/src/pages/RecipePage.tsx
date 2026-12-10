@@ -1,3 +1,4 @@
+import { RECIPE_HERO_SIZES } from '../lib/photoSizes';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +12,7 @@ import { ServingScaler } from '../components/ServingScaler';
 import { Skeleton } from '../components/Skeleton';
 import { ErrorState } from '../components/StatusViews';
 import { Timer } from '../components/Timer';
+import { Embers } from '../components/fx/Embers';
 import { DessertPhoto } from '../components/immersive/DessertPhoto';
 import { Reveal } from '../components/immersive/Reveal';
 import { Tilt } from '../components/immersive/Tilt';
@@ -115,8 +117,9 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       {/* Hero: the photograph, tilting in 3D, beside an editorial title block. */}
-      <header className="print-plain on-dark grain bg-gabi-glow overflow-hidden text-capiz">
-        <div className="mx-auto max-w-7xl px-4 pt-6 pb-16 sm:px-8 lg:pb-24">
+      <header className="print-plain on-dark grain bg-gabi-glow relative isolate overflow-hidden text-capiz">
+        <Embers density={0.5} />
+        <div className="mx-auto max-w-7xl px-4 pt-32 pb-16 sm:px-8 md:pt-28 lg:pb-24">
           <div className="no-print flex items-center justify-between gap-3">
             <Link
               to="/recipes"
@@ -150,12 +153,7 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
             <figure className="print:hidden">
               <Tilt max={6}>
                 <div className="photo-frame aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]">
-                  <DessertPhoto
-                    slug={recipe.slug}
-                    name={name}
-                    priority
-                    sizes="(min-width: 1024px) 45vw, 100vw"
-                  />
+                  <DessertPhoto slug={recipe.slug} name={name} priority sizes={RECIPE_HERO_SIZES} />
                 </div>
               </Tilt>
               {photo && (
@@ -252,7 +250,7 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
       <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-8">
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-14">
           {/* Ingredients */}
-          <div className="space-y-6 lg:sticky lg:top-4">
+          <div className="space-y-6 lg:sticky lg:top-24">
             <section
               aria-labelledby="ingredients"
               className="space-y-5 border-t-2 border-kape pt-6"
@@ -478,7 +476,7 @@ function InfoIcon() {
 
 function RecipeSkeleton() {
   return (
-    <div className="bg-gabi px-4 pt-16 pb-24 sm:px-8" aria-busy="true">
+    <div className="bg-gabi px-4 pt-32 pb-24 sm:px-8 md:pt-28" aria-busy="true">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
         <Skeleton className="aspect-[4/5] rounded-[4px] bg-white/10" />
         <div className="space-y-5 py-10">

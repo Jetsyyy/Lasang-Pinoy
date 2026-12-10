@@ -64,6 +64,16 @@ describe('recipePageMeta', () => {
 });
 
 describe('injectMeta', () => {
+  it('preloads the hero photo with the same srcset and sizes as the page', () => {
+    const out = injectMeta(html, {
+      ...recipePageMeta(recipe, lookups, ''),
+      preloadImage: { src: '/photos/a-1280.webp', srcSmall: '/photos/a-640.webp', sizes: '100vw' },
+    });
+    expect(out).toContain(
+      '<link data-prerender rel="preload" as="image" href="/photos/a-1280.webp" imagesrcset="/photos/a-640.webp 640w, /photos/a-1280.webp 1280w" imagesizes="100vw" fetchpriority="high" />',
+    );
+  });
+
   it('replaces title and description and adds escaped preview tags', () => {
     const out = injectMeta(html, recipePageMeta(recipe, lookups, 'https://lasang.example'));
     expect(out).toContain('<title>Leche Flan · Lasang Pinoy</title>');

@@ -17,6 +17,8 @@ import {
   type SeedIngredient,
   type SeedRecipe,
 } from '../src/lib/prerender';
+import { photoFor } from '../src/features/photos/photos';
+import { RECIPE_HERO_SIZES } from '../src/lib/photoSizes';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.resolve(here, '../dist');
@@ -53,6 +55,9 @@ for (const recipe of recipes) {
   const dir = path.join(dist, 'recipes', recipe.slug);
   await mkdir(dir, { recursive: true });
   const meta = recipePageMeta(recipe, { ingredients, categories }, siteUrl);
+  const photo = photoFor(recipe.slug);
+  if (photo)
+    meta.preloadImage = { src: photo.src, srcSmall: photo.srcSmall, sizes: RECIPE_HERO_SIZES };
   await writeFile(path.join(dir, 'index.html'), injectMeta(indexHtml, meta));
 }
 
