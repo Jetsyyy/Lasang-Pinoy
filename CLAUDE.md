@@ -59,13 +59,6 @@ lasang-pinoy/
 Server layering: `routes` (wiring) → `controllers` (HTTP in/out, validation) → `services` (logic + DB).
 Controllers never touch Drizzle directly.
 
-4. **Immersive redesign** (Dec 2026, user said the fiesta UI still "looks AI" and wants 3D, real photos,
-   "Filipino modern" like their portfolio): night-narra `gabi` surfaces with film grain and warm glow,
-   cream `niyog` editorial sections, Fraunces display + Fraunces italic (`font-script`), tracked
-   `eyebrow` labels, hairline rules instead of boxed cards, `photo-frame` prints with depth shadows,
-   pointer-tracked 3D `Tilt` (off for touch and reduced motion), a 3D photo ring on the home hero,
-   `Reveal` on scroll. Components live in `client/src/components/immersive/`. Avoid rounded "card soup".
-
 ## Code conventions
 
 - TypeScript strict. **No `any`** unless justified in a comment on the same line.
@@ -125,7 +118,7 @@ Tokens (Tailwind theme): `ube #6B3FA0` (primary) · `mangga #F4B400` (accent) ·
 **Check WCAG AA contrast** for every text/background pair (e.g. mangga and latik are not safe as small text on niyog).
 
 - Headings: warm serif (Fraunces). Body/steps: readable sans (Inter). Cooking-mode steps ≥ 18px.
-- Motifs: low-opacity banig SVG pattern in header/footer; banana-leaf accent on cards; bilao framing for featured.
+- Motifs: see item 4 below (the banig/banana-leaf/bilao motifs belonged to the removed fiesta look).
 - Microcopy: loading "Hinahalo pa…", empty favorites "Wala pang laman ang bilao mo",
   404 "Naku! Naubos na yata ang hinahanap mo.", success "Sarap! Na-save na."
 - Framer Motion, subtle; always respect `prefers-reduced-motion`.
@@ -156,6 +149,14 @@ layouts 1:1, or any site branding/watermarks from them.
    (`DessertIllustration`), wood (`bg-kahoy`), banana leaf (`bg-dahon`), sky + nipa huts, signpost
    category links, parols for Pasko, Kaushan Script display font (`font-script`).
    Still no copied photos, no school/shop branding, no jeepney or people clipart.
+   **Replaced by item 4 (Dec 2026); the `fiesta/` components were removed.**
+
+4. **Immersive redesign** (Dec 2026, user said the fiesta UI still "looks AI" and wants 3D, real photos,
+   "Filipino modern" like their portfolio): night-narra `gabi` surfaces with film grain and warm glow,
+   cream `niyog` editorial sections, Fraunces display + Fraunces italic (`font-script`), tracked
+   `eyebrow` labels, hairline rules instead of boxed cards, `photo-frame` prints with depth shadows,
+   pointer-tracked 3D `Tilt` (off for touch and reduced motion), a 3D photo ring on the home hero,
+   `Reveal` on scroll. Components live in `client/src/components/immersive/`. Avoid rounded "card soup".
 
 ## Quality bar
 
