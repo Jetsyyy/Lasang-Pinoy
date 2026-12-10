@@ -72,6 +72,7 @@ export const recipeIngredientSchema = z.object({
   groupLabelEn: z.string().nullable(),
   groupLabelFil: z.string().nullable(),
   note: z.string().nullable(),
+  noteFil: z.string().nullable(),
   sortOrder: z.number().int(),
   ingredient: ingredientRefSchema,
 });

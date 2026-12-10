@@ -106,12 +106,7 @@ export async function seedDatabase(db: AppDatabase, data?: SeedData) {
 
     const ingredientRows = await tx
       .insert(ingredients)
-      .values(
-        seed.ingredients.map(({ substitutes: _s, todo: _t, ...i }) => ({
-          ...i,
-          descriptionFil: null,
-        })),
-      )
+      .values(seed.ingredients.map(({ substitutes: _s, todo: _t, ...i }) => i))
       .returning({ id: ingredients.id, slug: ingredients.slug });
     const ingredientIds = new Map(ingredientRows.map((i) => [i.slug, i.id]));
 
@@ -141,7 +136,9 @@ export async function seedDatabase(db: AppDatabase, data?: SeedData) {
           locality: r.locality,
           categoryId: lookup(categoryIds, r.category, 'category', where),
           shortDescriptionEn: r.shortDescriptionEn,
+          shortDescriptionFil: r.shortDescriptionFil,
           originStoryEn: r.originStoryEn,
+          originStoryFil: r.originStoryFil,
           prepMinutes: r.prepMinutes,
           cookMinutes: r.cookMinutes,
           restMinutes: r.restMinutes,
@@ -167,6 +164,7 @@ export async function seedDatabase(db: AppDatabase, data?: SeedData) {
           groupLabelEn: i.group,
           groupLabelFil: i.groupFil,
           note: i.note,
+          noteFil: i.noteFil,
           sortOrder: index,
         })),
       );
@@ -175,8 +173,10 @@ export async function seedDatabase(db: AppDatabase, data?: SeedData) {
           recipeId: row.id,
           stepNumber: index + 1,
           instructionEn: s.en,
+          instructionFil: s.fil,
           timerSeconds: s.timerSeconds,
           tipEn: s.tip,
+          tipFil: s.tipFil,
         })),
       );
       if (r.troubleshooting.length) {
@@ -184,8 +184,11 @@ export async function seedDatabase(db: AppDatabase, data?: SeedData) {
           r.troubleshooting.map((t) => ({
             recipeId: row.id,
             problemEn: t.problem,
+            problemFil: t.problemFil,
             causeEn: t.cause,
+            causeFil: t.causeFil,
             fixEn: t.fix,
+            fixFil: t.fixFil,
           })),
         );
       }

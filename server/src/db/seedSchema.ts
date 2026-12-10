@@ -29,6 +29,7 @@ export const ingredientsSeedSchema = z.array(
     nameFil: z.string().min(1),
     localName: z.string().nullable().default(null),
     descriptionEn: z.string().nullable().default(null),
+    descriptionFil: z.string().nullable().default(null),
     whereToBuyPh: z.string().nullable().default(null),
     whereToBuyAbroad: z.string().nullable().default(null),
     /** g per ml. Only fill in when sure; null means "never convert weight↔volume". */
@@ -58,7 +59,9 @@ export const recipeSeedSchema = z.object({
   locality: z.string().nullable().default(null),
   category: slugSchema,
   shortDescriptionEn: z.string().min(1),
+  shortDescriptionFil: z.string().min(1).nullable().default(null),
   originStoryEn: z.string().min(1),
+  originStoryFil: z.string().min(1).nullable().default(null),
   prepMinutes: z.number().int().min(0),
   cookMinutes: z.number().int().min(0),
   restMinutes: z.number().int().min(0).default(0),
@@ -81,6 +84,7 @@ export const recipeSeedSchema = z.object({
         group: z.string().nullable().default(null),
         groupFil: z.string().nullable().default(null),
         note: z.string().nullable().default(null),
+        noteFil: z.string().nullable().default(null),
       }),
     )
     .min(1),
@@ -88,13 +92,24 @@ export const recipeSeedSchema = z.object({
     .array(
       z.object({
         en: z.string().min(1),
+        fil: z.string().min(1).nullable().default(null),
         timerSeconds: z.number().int().positive().nullable().default(null),
         tip: z.string().nullable().default(null),
+        tipFil: z.string().nullable().default(null),
       }),
     )
     .min(1),
   troubleshooting: z
-    .array(z.object({ problem: z.string(), cause: z.string(), fix: z.string() }))
+    .array(
+      z.object({
+        problem: z.string(),
+        problemFil: z.string().nullable().default(null),
+        cause: z.string(),
+        causeFil: z.string().nullable().default(null),
+        fix: z.string(),
+        fixFil: z.string().nullable().default(null),
+      }),
+    )
     .default([]),
 });
 export type RecipeSeed = z.infer<typeof recipeSeedSchema>;

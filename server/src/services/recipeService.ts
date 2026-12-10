@@ -108,6 +108,7 @@ export async function getRecipeBySlug(db: AppDatabase, slug: string): Promise<Re
       groupLabelEn: ri.groupLabelEn,
       groupLabelFil: ri.groupLabelFil,
       note: ri.note,
+      noteFil: ri.noteFil,
       sortOrder: ri.sortOrder,
       ingredient: {
         slug: i.slug,

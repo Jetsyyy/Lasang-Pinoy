@@ -60,7 +60,13 @@ export function displayIngredients(
       }
     }
 
-    group.items.push({ id: item.id, amount, name, note: item.note, conversionNote });
+    group.items.push({
+      id: item.id,
+      amount,
+      name,
+      note: pick(lang, item.note, item.noteFil),
+      conversionNote,
+    });
   }
   return groups;
 }

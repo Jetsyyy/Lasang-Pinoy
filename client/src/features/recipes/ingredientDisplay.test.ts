@@ -11,6 +11,7 @@ const sugar: RecipeIngredient = {
   groupLabelEn: 'For the caramel',
   groupLabelFil: 'Para sa caramel',
   note: null,
+  noteFil: null,
   sortOrder: 0,
   ingredient: {
     slug: 'white-sugar',

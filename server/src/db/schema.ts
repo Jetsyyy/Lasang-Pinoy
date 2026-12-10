@@ -136,6 +136,7 @@ export const recipeIngredients = pgTable(
     groupLabelEn: text('group_label_en'),
     groupLabelFil: text('group_label_fil'),
     note: text('note'),
+    noteFil: text('note_fil'),
     sortOrder: integer('sort_order').notNull().default(0),
     ...timestamps,
   },
