@@ -1,0 +1,168 @@
+{
+  "app": {
+    "name": "Lasang Pinoy",
+    "tagline": "Panghimagas na Pinagmamalaki ng Bawat Probinsya",
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "main": "Main",
+    "home": "Home",
+    "recipes": "Recipes",
+    "byIngredient": "Search by ingredient",
+    "language": "Language"
+  },
+  "status": {
+    "loading": "Hinahalo pa…",
+    "loadingHint": "Still mixing…",
+    "error": "Something went wrong while loading this.",
+    "retry": "Try again",
+    "saved": "Sarap! Na-save na."
+  },
+  "home": {
+    "eyebrow": "Filipino dessert recipes · English at Filipino",
+    "intro": "Step-by-step recipes for the desserts each province is proud of, with exact measurements in grams, cups, or tasa't kutsara.",
+    "searchLabel": "Search desserts",
+    "searchPlaceholder": "Leche flan, ube, Laguna…",
+    "searchButton": "Hanapin",
+    "ingredientPrompt": "May sangkap ka na? Try:",
+    "dotdLabel": "Dessert of the Day",
+    "viewRecipe": "Tingnan ang recipe",
+    "categories": "Browse by category",
+    "featured": "Featured desserts",
+    "seeAll": "Tingnan lahat",
+    "lagunaEyebrow": "Probinsya highlight",
+    "lagunaTitle": "Taga-Laguna",
+    "lagunaBody": "Pasalubong favourites people bring home from Laguna.",
+    "lagunaCta": "Tingnan ang Laguna",
+    "paskoTitle": "Pang-Pasko na panghimagas",
+    "cookIt": "Lutuin na"
+  },
+  "recipes": {
+    "title": "Mga Recipe",
+    "intro": "Find a dessert by name, province, category or occasion.",
+    "searchLabel": "Search recipes",
+    "searchPlaceholder": "Search by name or province",
+    "filters": "Filters",
+    "category": "Category",
+    "region": "Region",
+    "difficulty": "Difficulty",
+    "maxTime": "Total time",
+    "occasion": "Occasion",
+    "any": "Any",
+    "upTo": "Up to {{time}}",
+    "clearFilters": "Clear filters",
+    "results_one": "{{count}} dessert",
+    "results_other": "{{count}} desserts",
+    "empty": "Wala kaming nahanap. No desserts match these filters.",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}} of {{total}}",
+    "pagination": "Pagination"
+  },
+  "recipe": {
+    "back": "Back to recipes",
+    "nationwide": "Nationwide",
+    "prep": "prep",
+    "cook": "cook",
+    "rest": "rest",
+    "totalTime": "Total time",
+    "tested": "Tested in a real kitchen",
+    "untested": "Not yet tested in our kitchen",
+    "originUnverified": "Origin story still being verified.",
+    "whyProud": "Bakit ito pinagmamalaki?",
+    "ingredients": "Ingredients",
+    "checkedCount": "{{checked}}/{{total}} checked",
+    "units": "Units",
+    "servingsLabel": "Servings",
+    "servings_one": "{{count}} serving",
+    "servings_other": "{{count}} servings",
+    "customServings": "Custom servings",
+    "toTaste": "to taste",
+    "pinch": "a pinch",
+    "notes": {
+      "piece-rounded": "Rounded from {{exact}}. For eggs, beat one and use part.",
+      "no-density": "Shown by weight: no reliable cup measure for this ingredient.",
+      "pinch": "Less than ⅛ of a spoon."
+    },
+    "substitutes": "Substitutes",
+    "substituteFor": "Wala kang {{name}}? Try this",
+    "ratio": "Ratio",
+    "steps": "Steps",
+    "step": "Step {{n}}",
+    "tip": "Tip",
+    "troubleshooting": "Troubleshooting",
+    "cause": "Cause",
+    "fix": "Fix",
+    "startCooking": "Simulan ang Pagluto",
+    "favorite": "Save to Aking Bilao",
+    "share": "Share",
+    "copied": "Link copied",
+    "notFound": "We couldn't find that recipe."
+  },
+  "byIngredient": {
+    "title": "May sangkap ka, ano pwede?",
+    "intro": "Type what you have in your kitchen, in English or Filipino. We'll show desserts that use it.",
+    "inputLabel": "Add an ingredient",
+    "inputPlaceholder": "malagkit, gata, ube…",
+    "add": "Add",
+    "remove": "Remove {{name}}",
+    "uses": "Uses",
+    "prompt": "Add at least one ingredient to start.",
+    "empty": "No desserts use those yet. Try a different name, like \"gata\" or \"coconut milk\"."
+  },
+  "timer": {
+    "start": "Start {{time}} timer",
+    "pause": "Pause timer",
+    "resume": "Resume timer",
+    "reset": "Reset timer",
+    "done": "Time's up!",
+    "remaining": "{{time}} left"
+  },
+  "time": {
+    "minutes": "{{count}} min",
+    "hours": "{{count}} hr",
+    "hoursMinutes": "{{h}} hr {{m}} min"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
+  "occasion": {
+    "pasko": "Pasko",
+    "fiesta": "Fiesta",
+    "undas": "Undas",
+    "merienda": "Merienda",
+    "everyday": "Everyday"
+  },
+  "unitSystem": {
+    "metric": "Metric",
+    "us": "US",
+    "filipino": "Filipino"
+  },
+  "units": {
+    "g": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "l": "L",
+    "oz": "oz",
+    "piece_one": "pc",
+    "piece_other": "pcs",
+    "cup_one": "cup",
+    "cup_other": "cups",
+    "tbsp": "tbsp",
+    "tsp": "tsp",
+    "tasa": "tasa",
+    "kutsara": "kutsara",
+    "kutsarita": "kutsarita"
+  },
+  "notFound": {
+    "title": "Naku! Naubos na yata ang hinahanap mo.",
+    "body": "This page doesn't exist, or the dessert was all eaten.",
+    "home": "Back to home"
+  },
+  "footer": {
+    "about": "Recipes are seeded from common home-cooking methods and marked once tested in a real kitchen.",
+    "rights": "Made with love for Filipino desserts."
+  }
+}

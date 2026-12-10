@@ -1,0 +1,168 @@
+{
+  "app": {
+    "name": "Lasang Pinoy",
+    "tagline": "Panghimagas na Pinagmamalaki ng Bawat Probinsya",
+    "skipToContent": "Lumaktaw sa nilalaman"
+  },
+  "nav": {
+    "main": "Pangunahing nabigasyon",
+    "home": "Home",
+    "recipes": "Mga Recipe",
+    "byIngredient": "Hanap ayon sa sangkap",
+    "language": "Wika"
+  },
+  "status": {
+    "loading": "Hinahalo pa…",
+    "loadingHint": "Sandali lang.",
+    "error": "May nangyaring mali habang naglo-load.",
+    "retry": "Subukan ulit",
+    "saved": "Sarap! Na-save na."
+  },
+  "home": {
+    "eyebrow": "Mga recipe ng panghimagas · English at Filipino",
+    "intro": "Hakbang-hakbang na recipe ng mga panghimagas na ipinagmamalaki ng bawat probinsya, na may eksaktong sukat sa gramo, cups, o tasa't kutsara.",
+    "searchLabel": "Maghanap ng panghimagas",
+    "searchPlaceholder": "Leche flan, ube, Laguna…",
+    "searchButton": "Hanapin",
+    "ingredientPrompt": "May sangkap ka na? Subukan:",
+    "dotdLabel": "Panghimagas ng Araw",
+    "viewRecipe": "Tingnan ang recipe",
+    "categories": "Ayon sa uri",
+    "featured": "Mga tampok na panghimagas",
+    "seeAll": "Tingnan lahat",
+    "lagunaEyebrow": "Tampok na probinsya",
+    "lagunaTitle": "Taga-Laguna",
+    "lagunaBody": "Mga paboritong pasalubong mula sa Laguna.",
+    "lagunaCta": "Tingnan ang Laguna",
+    "paskoTitle": "Pang-Pasko na panghimagas",
+    "cookIt": "Lutuin na"
+  },
+  "recipes": {
+    "title": "Mga Recipe",
+    "intro": "Maghanap ayon sa pangalan, probinsya, uri o okasyon.",
+    "searchLabel": "Maghanap ng recipe",
+    "searchPlaceholder": "Pangalan o probinsya",
+    "filters": "Mga filter",
+    "category": "Uri",
+    "region": "Rehiyon",
+    "difficulty": "Hirap",
+    "maxTime": "Kabuuang oras",
+    "occasion": "Okasyon",
+    "any": "Kahit ano",
+    "upTo": "Hanggang {{time}}",
+    "clearFilters": "Alisin ang mga filter",
+    "results_one": "{{count}} panghimagas",
+    "results_other": "{{count}} panghimagas",
+    "empty": "Wala kaming nahanap. Subukan ang ibang filter.",
+    "previous": "Nakaraan",
+    "next": "Susunod",
+    "page": "Pahina {{page}} sa {{total}}",
+    "pagination": "Mga pahina"
+  },
+  "recipe": {
+    "back": "Bumalik sa mga recipe",
+    "nationwide": "Buong bansa",
+    "prep": "paghahanda",
+    "cook": "luto",
+    "rest": "pahinga",
+    "totalTime": "Kabuuang oras",
+    "tested": "Nasubukan na sa totoong kusina",
+    "untested": "Hindi pa nasusubukan sa aming kusina",
+    "originUnverified": "Bineberipika pa ang kuwento ng pinagmulan.",
+    "whyProud": "Bakit ito pinagmamalaki?",
+    "ingredients": "Mga Sangkap",
+    "checkedCount": "{{checked}}/{{total}} na-check",
+    "units": "Sukat",
+    "servingsLabel": "Dami ng hain",
+    "servings_one": "{{count}} hain",
+    "servings_other": "{{count}} hain",
+    "customServings": "Ibang dami ng hain",
+    "toTaste": "ayon sa panlasa",
+    "pinch": "isang kurot",
+    "notes": {
+      "piece-rounded": "Ni-round mula sa {{exact}}. Kung itlog, batihin ang isa at gamitin ang bahagi.",
+      "no-density": "Nakasukat sa timbang: walang maaasahang sukat sa tasa para sa sangkap na ito.",
+      "pinch": "Mas kaunti sa ⅛ ng kutsarita."
+    },
+    "substitutes": "Mga pamalit",
+    "substituteFor": "Wala kang {{name}}? Subukan ito",
+    "ratio": "Proporsyon",
+    "steps": "Paraan",
+    "step": "Hakbang {{n}}",
+    "tip": "Tip",
+    "troubleshooting": "Kapag may problema",
+    "cause": "Dahilan",
+    "fix": "Solusyon",
+    "startCooking": "Simulan ang Pagluto",
+    "favorite": "I-save sa Aking Bilao",
+    "share": "Ibahagi",
+    "copied": "Nakopya ang link",
+    "notFound": "Hindi namin mahanap ang recipe na iyan."
+  },
+  "byIngredient": {
+    "title": "May sangkap ka, ano pwede?",
+    "intro": "I-type ang mayroon ka sa kusina, sa English o Filipino. Ipapakita namin ang mga panghimagas na gumagamit nito.",
+    "inputLabel": "Magdagdag ng sangkap",
+    "inputPlaceholder": "malagkit, gata, ube…",
+    "add": "Idagdag",
+    "remove": "Alisin ang {{name}}",
+    "uses": "Gumagamit ng",
+    "prompt": "Magdagdag ng kahit isang sangkap para magsimula.",
+    "empty": "Wala pang panghimagas na gumagamit nito. Subukan ang ibang pangalan, gaya ng \"gata\" o \"coconut milk\"."
+  },
+  "timer": {
+    "start": "Simulan ang {{time}} na timer",
+    "pause": "I-pause ang timer",
+    "resume": "Ituloy ang timer",
+    "reset": "I-reset ang timer",
+    "done": "Tapos na ang oras!",
+    "remaining": "{{time}} pa"
+  },
+  "time": {
+    "minutes": "{{count}} min",
+    "hours": "{{count}} oras",
+    "hoursMinutes": "{{h}} oras {{m}} min"
+  },
+  "difficulty": {
+    "easy": "Madali",
+    "medium": "Katamtaman",
+    "hard": "Mahirap"
+  },
+  "occasion": {
+    "pasko": "Pasko",
+    "fiesta": "Pista",
+    "undas": "Undas",
+    "merienda": "Merienda",
+    "everyday": "Araw-araw"
+  },
+  "unitSystem": {
+    "metric": "Metric",
+    "us": "US",
+    "filipino": "Filipino"
+  },
+  "units": {
+    "g": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "l": "L",
+    "oz": "oz",
+    "piece_one": "piraso",
+    "piece_other": "piraso",
+    "cup_one": "cup",
+    "cup_other": "cups",
+    "tbsp": "tbsp",
+    "tsp": "tsp",
+    "tasa": "tasa",
+    "kutsara": "kutsara",
+    "kutsarita": "kutsarita"
+  },
+  "notFound": {
+    "title": "Naku! Naubos na yata ang hinahanap mo.",
+    "body": "Walang ganitong pahina, o naubos na ang panghimagas.",
+    "home": "Bumalik sa home"
+  },
+  "footer": {
+    "about": "Ang mga recipe ay batay sa karaniwang paraan ng pagluluto sa bahay, at minamarkahan kapag nasubukan na sa totoong kusina.",
+    "rights": "Ginawa nang may pagmamahal sa panghimagas na Pilipino."
+  }
+}
