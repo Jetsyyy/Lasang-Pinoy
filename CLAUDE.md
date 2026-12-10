@@ -23,6 +23,7 @@ Every recipe also tells its origin story (province/region and why it's proud of 
 ### Commands given to the user
 
 The user is on **Windows PowerShell**. Every command must:
+
 - start with an explicit `cd` into the right folder (e.g. `cd client`), and
 - be PowerShell-compatible (no `&&` chaining for PS 5.1 — use `;` or separate lines; no `export`,
   use `$env:NAME = "value"`; no `rm -rf`, use `Remove-Item -Recurse -Force`).
@@ -31,17 +32,17 @@ npm scripts themselves must be cross-platform (use `cross-env`/`rimraf` or Node 
 
 ## Stack (fixed unless a strong reason is raised first)
 
-| Area | Choice |
-|---|---|
-| Layout | npm workspaces monorepo: `client/`, `server/`, `shared/` |
-| Frontend | React + Vite + TypeScript, Tailwind CSS, React Router, TanStack Query, Framer Motion |
-| Backend | Node.js + Express + TypeScript |
-| Database | PostgreSQL on **Neon**, **Drizzle ORM** with migrations |
-| Validation | **Zod**, schemas live in `shared/` and are used by both client and server |
-| i18n | `react-i18next` — `client/src/i18n/en.json`, `fil.json` |
-| Testing | Vitest (unit), Supertest (API), Playwright (E2E) |
-| Lint/format | ESLint + Prettier, `"strict": true` TypeScript |
-| Deploy | Client on Vercel. API: Vercel serverless vs Render — **user decides** (not yet chosen) |
+| Area        | Choice                                                                                 |
+| ----------- | -------------------------------------------------------------------------------------- |
+| Layout      | npm workspaces monorepo: `client/`, `server/`, `shared/`                               |
+| Frontend    | React + Vite + TypeScript, Tailwind CSS, React Router, TanStack Query, Framer Motion   |
+| Backend     | Node.js + Express + TypeScript                                                         |
+| Database    | PostgreSQL on **Neon**, **Drizzle ORM** with migrations                                |
+| Validation  | **Zod**, schemas live in `shared/` and are used by both client and server              |
+| i18n        | `react-i18next` — `client/src/i18n/en.json`, `fil.json`                                |
+| Testing     | Vitest (unit), Supertest (API), Playwright (E2E)                                       |
+| Lint/format | ESLint + Prettier, `"strict": true` TypeScript                                         |
+| Deploy      | Client on Vercel. API: Vercel serverless vs Render — **user decides** (not yet chosen) |
 
 ## Folder structure
 
@@ -120,7 +121,7 @@ Tokens (Tailwind theme): `ube #6B3FA0` (primary) · `mangga #F4B400` (accent) ·
 
 ### Visual references (from the user, Dec 2026)
 
-Two mood-board images were shared. Take the *ideas*, adapted to our tokens; never copy their photos,
+Two mood-board images were shared. Take the _ideas_, adapted to our tokens; never copy their photos,
 layouts 1:1, or any site branding/watermarks from them.
 
 1. **Editorial festive banners** (Deviled Eggs / Puto Bumbong / Eggnog poster): big, heavy display type
