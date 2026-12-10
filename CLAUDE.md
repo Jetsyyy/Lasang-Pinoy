@@ -145,3 +145,17 @@ layouts 1:1, or any site branding/watermarks from them.
 - UX states: loading skeletons, friendly error states, 404.
 - Tests: unit (units/scaling), API test for every endpoint, E2E:
   search → open recipe → change units → scale servings → cooking mode.
+
+## Phase 1 decisions (Dec 2026)
+
+- **Seed JSON is the source of truth** for content (`server/seed/`). `npm run seed` migrates, truncates
+  and reloads; it refuses in production without `--yes`. Edit JSON, never the DB by hand.
+- `recipes.locality` (free text, e.g. "Bicol Region", "Baguio City") supplements `province_id`.
+  Recipes with no province (Pili Tart, Panyalam, nationwide ones) don't show under region filters.
+- `status: "draft"` hides a recipe; Phase 1 drafts (quantities still `TODO`): Puto Calasiao, Inutak,
+  Otap, Binagol, Panyalam.
+- `DB_DRIVER=pglite` runs an in-process Postgres for `dev:local` and all server/E2E tests; `pg` for Neon.
+- No density: **US shows oz** (exact weight conversion, not a guess); **Filipino keeps grams**.
+- Dessert of the Day is deterministic per UTC date.
+- SPA limitation: meta/OG/JSON-LD are set client-side; social scrapers need prerender/SSR (Phase 2 proposal).
+- Framer Motion is installed but unused in Phase 1 (bundle size); use it in Phase 2 cooking mode/map.
