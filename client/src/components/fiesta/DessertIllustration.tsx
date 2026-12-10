@@ -10,6 +10,15 @@ import { useSvgId } from './svgId';
  */
 type Fill = (name: string) => string;
 
+/** Evenly scattered points in a disc (golden-angle spiral), for toppings and bits. */
+function scatter(n: number, radius: number, cx = 100, cy = 100): [number, number][] {
+  return Array.from({ length: n }, (_, i) => {
+    const r = radius * Math.sqrt((i + 0.5) / n);
+    const a = i * 2.39996;
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  });
+}
+
 function Shadow({ cx: x, cy, rx, ry }: { cx: number; cy: number; rx: number; ry: number }) {
   return <ellipse cx={x} cy={cy} rx={rx} ry={ry} fill="#102b0a" fillOpacity="0.35" />;
 }
@@ -492,6 +501,454 @@ const FOODS: Record<DessertKind, (f: Fill) => ReactNode> = {
           <ellipse cx={x - 8} cy={y - 10} rx="10" ry="3.5" fill="#fff" fillOpacity="0.45" />
         </g>
       ))}
+    </>
+  ),
+  bibingka: () => (
+    <>
+      <Shadow cx={104} cy={106} rx={58} ry={58} />
+      <circle cx="100" cy="100" r="58" fill="#3F7E2A" />
+      <circle cx="100" cy="100" r="50" fill="#F1C66B" />
+      <circle cx="100" cy="100" r="50" fill="none" stroke="#C9893A" strokeWidth="4" />
+      {[
+        [80, 82],
+        [118, 78],
+        [86, 116],
+        [122, 114],
+      ].map(([x = 0, y = 0], i) => (
+        <circle key={i} cx={x} cy={y} r="7" fill="#8A4A1C" fillOpacity="0.55" />
+      ))}
+      <ellipse cx="100" cy="96" rx="14" ry="10" fill="#fff" />
+      <ellipse cx="100" cy="96" rx="8" ry="6" fill="#E86A2C" />
+      <rect
+        x="70"
+        y="104"
+        width="22"
+        height="10"
+        rx="2"
+        fill="#F4B400"
+        transform="rotate(-18 81 109)"
+      />
+      <rect
+        x="108"
+        y="104"
+        width="22"
+        height="10"
+        rx="2"
+        fill="#F4B400"
+        transform="rotate(14 119 109)"
+      />
+      <Gloss x={78} y={74} rx={14} ry={5} />
+    </>
+  ),
+  putobumbong: () => (
+    <>
+      {[0, 1, 2].map((i) => (
+        <g key={i} transform={`translate(100 ${68 + i * 30}) rotate(${-8 + i * 6})`}>
+          <rect x="-50" y="-8" width="104" height="24" rx="12" fill="#102b0a" fillOpacity="0.3" />
+          <rect x="-52" y="-12" width="104" height="24" rx="12" fill="#6B3FA0" />
+          {[-40, -26, -12, 2, 16, 30].map((x) => (
+            <circle key={x} cx={x} cy={(x % 4) - 2} r="3" fill="#8F63C9" />
+          ))}
+          <path d="M-44 -4q44 -8 88 0" stroke="#FFF3DC" strokeWidth="5" strokeLinecap="round" />
+          <path d="M-36 4q36 4 72 0" stroke="#5A3020" strokeWidth="3" strokeDasharray="4 5" />
+        </g>
+      ))}
+    </>
+  ),
+  kutsinta: () => (
+    <>
+      {Array.from({ length: 7 }, (_, i) => {
+        const a = (i / 6) * Math.PI * 2;
+        const x = i === 6 ? 100 : 100 + Math.cos(a) * 40;
+        const y = i === 6 ? 100 : 100 + Math.sin(a) * 40;
+        return (
+          <g key={i}>
+            <Shadow cx={x + 3} cy={y + 4} rx={17} ry={16} />
+            <circle cx={x} cy={y} r="16" fill="#9A4E1E" />
+            <circle cx={x} cy={y} r="11" fill="#B8642A" />
+            <circle cx={x - 4} cy={y - 3} r="5" fill="#fff" fillOpacity="0.85" />
+            <circle cx={x + 3} cy={y + 2} r="4" fill="#fff" fillOpacity="0.75" />
+          </g>
+        );
+      })}
+    </>
+  ),
+  sapinsapin: () => (
+    <>
+      {[
+        [60, 70],
+        [104, 60],
+        [70, 116],
+        [118, 108],
+      ].map(([x = 0, y = 0], i) => (
+        <g key={i} transform={`rotate(${i * 9 - 12} ${x + 18} ${y + 18})`}>
+          <rect
+            x={x + 3}
+            y={y + 4}
+            width="38"
+            height="38"
+            rx="4"
+            fill="#102b0a"
+            fillOpacity="0.3"
+          />
+          <rect x={x} y={y} width="38" height="13" fill="#F4C542" />
+          <rect x={x} y={y + 13} width="38" height="12" fill="#FFFDF6" />
+          <rect x={x} y={y + 25} width="38" height="13" fill="#7E4FB8" />
+          <g fill="#8A4A1C">
+            <circle cx={x + 10} cy={y + 5} r="2" />
+            <circle cx={x + 24} cy={y + 7} r="2" />
+          </g>
+        </g>
+      ))}
+    </>
+  ),
+  biko: () => (
+    <>
+      <Shadow cx={104} cy={106} rx={56} ry={50} />
+      <rect x="46" y="54" width="108" height="92" rx="8" fill="#7A3E14" />
+      <rect
+        x="46"
+        y="54"
+        width="108"
+        height="92"
+        rx="8"
+        fill="none"
+        stroke="#5A2A0C"
+        strokeWidth="3"
+      />
+      {Array.from({ length: 30 }, (_, i) => (
+        <circle
+          key={i}
+          cx={54 + ((i * 37) % 96)}
+          cy={62 + ((i * 53) % 78)}
+          r="2.6"
+          fill="#C98C4A"
+        />
+      ))}
+      <path d="M100 54v92M46 100h108" stroke="#4A2008" strokeWidth="2" />
+      <Gloss x={74} y={66} rx={18} ry={4} />
+    </>
+  ),
+  palitaw: () => (
+    <>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <g
+          key={i}
+          transform={`translate(${74 + (i % 2) * 52} ${62 + Math.floor(i / 2) * 38}) rotate(${-15 + i * 8})`}
+        >
+          <ellipse cx="3" cy="4" rx="26" ry="15" fill="#102b0a" fillOpacity="0.3" />
+          <ellipse cx="0" cy="0" rx="26" ry="15" fill="#FBF7EE" />
+          {[-14, -6, 2, 10, 16, -10, 6].map((x, j) => (
+            <path
+              key={j}
+              d={`M${x} ${(j % 3) * 5 - 6}l4 2`}
+              stroke="#E9DFC9"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          ))}
+          {[-8, 4, 12].map((x) => (
+            <ellipse key={x} cx={x} cy={-2} rx="1.6" ry="1" fill="#C9A15B" />
+          ))}
+        </g>
+      ))}
+    </>
+  ),
+  maisconyelo: () => (
+    <>
+      <Shadow cx={104} cy={106} rx={52} ry={52} />
+      <circle
+        cx="100"
+        cy="100"
+        r="52"
+        fill="#E3F2FC"
+        stroke="#fff"
+        strokeWidth="6"
+        strokeOpacity="0.85"
+      />
+      <circle cx="100" cy="100" r="44" fill="#FFFDF6" />
+      {scatter(26, 36).map(([x, y], i) => (
+        <ellipse
+          key={i}
+          cx={x}
+          cy={y}
+          rx="4.5"
+          ry="3.5"
+          fill="#F4C542"
+          stroke="#D9A21E"
+          strokeWidth="0.8"
+          transform={`rotate(${i * 40} ${x} ${y})`}
+        />
+      ))}
+      <path d="M64 64l72 72" stroke="#4AA3DF" strokeWidth="5" strokeLinecap="round" />
+    </>
+  ),
+  bukopandan: () => (
+    <>
+      <Shadow cx={104} cy={106} rx={56} ry={56} />
+      <circle cx="100" cy="100" r="56" fill="#fff" stroke="#E5D6BC" strokeWidth="4" />
+      <circle cx="100" cy="100" r="48" fill="#F6F2E6" />
+      {scatter(14, 36).map(([x, y], i) => (
+        <rect
+          key={i}
+          x={x - 5.5}
+          y={y - 5.5}
+          width="11"
+          height="11"
+          rx="2"
+          fill={i % 3 ? '#5FB043' : '#3F8E2A'}
+          transform={`rotate(${i * 23} ${x} ${y})`}
+        />
+      ))}
+      {scatter(8, 32, 102, 98).map(([x, y], i) => (
+        <path
+          key={i}
+          d={`M${x - 7} ${y}q7 4 14 0`}
+          stroke="#fff"
+          strokeWidth="4"
+          strokeLinecap="round"
+          fill="none"
+          transform={`rotate(${i * 50} ${x} ${y})`}
+        />
+      ))}
+    </>
+  ),
+  mangofloat: () => (
+    <>
+      <Shadow cx={104} cy={108} rx={54} ry={48} />
+      <rect x="48" y="56" width="104" height="90" rx="6" fill="#FFF6E2" />
+      <rect
+        x="48"
+        y="56"
+        width="104"
+        height="90"
+        rx="6"
+        fill="none"
+        stroke="#E5C38A"
+        strokeWidth="3"
+      />
+      {[0, 1, 2].map((row) =>
+        [0, 1, 2, 3].map((col) => (
+          <path
+            key={`${row}-${col}`}
+            d={`M${52 + col * 25} ${74 + row * 26}q11 -14 22 0q-11 10 -22 0Z`}
+            fill="#F6B92B"
+            stroke="#E0951A"
+            strokeWidth="1.2"
+          />
+        )),
+      )}
+      {scatter(12, 40, 100, 101).map(([x, y], i) => (
+        <rect key={i} x={x} y={y} width="4" height="3" fill="#C9934A" />
+      ))}
+    </>
+  ),
+  sorbetes: () => (
+    <>
+      <Shadow cx={104} cy={106} rx={54} ry={54} />
+      <circle cx="100" cy="100" r="54" fill="#fff" stroke="#E5D6BC" strokeWidth="4" />
+      <circle cx="82" cy="94" r="22" fill="#8F63C9" />
+      <circle cx="118" cy="94" r="22" fill="#F7E3A1" />
+      <circle cx="100" cy="122" r="20" fill="#FBF6EC" stroke="#EADFC6" />
+      <g fill="#F4B400">
+        <rect x="112" y="86" width="5" height="3" />
+        <rect x="122" y="96" width="5" height="3" />
+        <rect x="114" y="102" width="5" height="3" />
+      </g>
+      <Gloss x={76} y={86} rx={8} ry={3} />
+      <Gloss x={112} y={86} rx={8} ry={3} />
+    </>
+  ),
+  taho: () => (
+    <>
+      <Shadow cx={104} cy={106} rx={52} ry={52} />
+      <circle
+        cx="100"
+        cy="100"
+        r="52"
+        fill="#DDEFF7"
+        stroke="#fff"
+        strokeWidth="6"
+        strokeOpacity="0.85"
+      />
+      <circle cx="100" cy="100" r="44" fill="#FBF8EF" />
+      <path d="M62 96q20-22 40-8t36 4q-6 30-38 34q-32-4-38-30Z" fill="#8A4A12" fillOpacity="0.85" />
+      {Array.from({ length: 12 }, (_, i) => (
+        <circle
+          key={i}
+          cx={74 + ((i * 23) % 52)}
+          cy={92 + ((i * 13) % 26)}
+          r="4"
+          fill="#fff"
+          fillOpacity="0.7"
+          stroke="#C9A15B"
+          strokeWidth="0.8"
+        />
+      ))}
+      <Gloss x={84} y={84} rx={12} ry={3} />
+    </>
+  ),
+  turon: () => (
+    <>
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i} transform={`translate(100 ${62 + i * 24}) rotate(${-20 + (i % 2) * 8})`}>
+          <rect x="-46" y="-6" width="96" height="22" rx="10" fill="#102b0a" fillOpacity="0.3" />
+          <rect x="-48" y="-10" width="96" height="22" rx="10" fill="#D98E2E" />
+          <path d="M-40 -4h80" stroke="#8A4A12" strokeWidth="4" strokeLinecap="round" />
+          <rect x="-40" y="-8" width="70" height="4" rx="2" fill="#fff" fillOpacity="0.45" />
+          {[-30, -10, 10, 30].map((x) => (
+            <path key={x} d={`M${x} -10l6 22`} stroke="#B86E1C" strokeWidth="1.2" />
+          ))}
+        </g>
+      ))}
+    </>
+  ),
+  bananacue: () => (
+    <>
+      {[0, 1, 2].map((i) => (
+        <g key={i} transform={`translate(${70 + i * 30} 100) rotate(${-10 + i * 10})`}>
+          <path d="M0 -78V78" stroke="#D9B46E" strokeWidth="3" />
+          {[-34, 26].map((y) => (
+            <g key={y}>
+              <ellipse cx="3" cy={y + 4} rx="14" ry="28" fill="#102b0a" fillOpacity="0.3" />
+              <ellipse cx="0" cy={y} rx="14" ry="28" fill="#A55A1A" />
+              <ellipse cx="-4" cy={y - 8} rx="4" ry="12" fill="#fff" fillOpacity="0.4" />
+            </g>
+          ))}
+        </g>
+      ))}
+    </>
+  ),
+  ensaymada: () => (
+    <>
+      {[
+        [70, 74],
+        [132, 80],
+        [96, 132],
+      ].map(([x = 0, y = 0], i) => (
+        <g key={i}>
+          <Shadow cx={x + 4} cy={y + 5} rx={30} ry={28} />
+          <circle cx={x} cy={y} r="29" fill="#F3D9A6" />
+          <path
+            d={`M${x} ${y}m-4 0a4 4 0 1 1 8 0a8 8 0 1 1 -16 0a12 12 0 1 1 24 0a16 16 0 1 1 -32 0a20 20 0 1 1 40 0`}
+            stroke="#D9A85A"
+            strokeWidth="2.5"
+            fill="none"
+          />
+          {Array.from({ length: 12 }, (_, j) => (
+            <rect
+              key={j}
+              x={x - 18 + ((j * 13) % 34)}
+              y={y - 16 + ((j * 7) % 30)}
+              width="5"
+              height="2.5"
+              rx="1"
+              fill="#F4B400"
+            />
+          ))}
+          <Gloss x={x - 10} y={y - 12} rx={8} ry={3} />
+        </g>
+      ))}
+    </>
+  ),
+  silvanas: () => (
+    <>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <g
+          key={i}
+          transform={`translate(${72 + (i % 2) * 56} ${64 + Math.floor(i / 2) * 36}) rotate(${-12 + i * 6})`}
+        >
+          <ellipse cx="3" cy="4" rx="24" ry="14" fill="#102b0a" fillOpacity="0.3" />
+          <ellipse cx="0" cy="0" rx="24" ry="14" fill="#E6C48E" />
+          {Array.from({ length: 10 }, (_, j) => (
+            <circle
+              key={j}
+              cx={-16 + ((j * 7) % 32)}
+              cy={-8 + ((j * 5) % 16)}
+              r="1.4"
+              fill="#B98A4A"
+            />
+          ))}
+          <ellipse cx="-6" cy="-6" rx="8" ry="2.5" fill="#fff" fillOpacity="0.35" />
+        </g>
+      ))}
+    </>
+  ),
+  brazo: () => (
+    <>
+      <g transform="rotate(-12 100 100)">
+        <rect x="46" y="74" width="112" height="56" rx="28" fill="#102b0a" fillOpacity="0.3" />
+        <rect x="42" y="70" width="112" height="56" rx="28" fill="#F3E3C0" />
+        <rect
+          x="42"
+          y="70"
+          width="112"
+          height="56"
+          rx="28"
+          fill="none"
+          stroke="#D9A85A"
+          strokeWidth="3"
+        />
+        <circle cx="70" cy="98" r="25" fill="#FFF6E2" />
+        <path
+          d="M70 98m-4 0a4 4 0 1 1 8 0a9 9 0 1 1 -18 0a14 14 0 1 1 28 0a19 19 0 1 1 -38 0"
+          stroke="#F4C542"
+          strokeWidth="5"
+          fill="none"
+        />
+        {Array.from({ length: 10 }, (_, j) => (
+          <circle key={j} cx={98 + ((j * 11) % 50)} cy={78 + ((j * 7) % 40)} r="1.4" fill="#fff" />
+        ))}
+      </g>
+    </>
+  ),
+  polvoron: () => (
+    <>
+      {[
+        [62, 70, '#C0392B'],
+        [104, 62, '#4AA3DF'],
+        [140, 80, '#F4B400'],
+        [70, 118, '#4E8D3A'],
+        [112, 108, '#E46A9A'],
+        [94, 150, '#6B3FA0'],
+        [140, 134, '#C0392B'],
+      ].map(([x = 0, y = 0, c = '#fff'], i) => (
+        <g key={i} transform={`translate(${x} ${y}) rotate(${(i % 3) * 10 - 10})`}>
+          <ellipse cx="2" cy="4" rx="20" ry="14" fill="#102b0a" fillOpacity="0.3" />
+          <path d="M-26 -10l10 10l-10 10ZM26 -10l-10 10l10 10Z" fill={c as string} />
+          <ellipse cx="0" cy="0" rx="18" ry="13" fill={c as string} />
+          <ellipse cx="0" cy="0" rx="12" ry="8" fill="#F1DDB3" />
+          <ellipse cx="-4" cy="-3" rx="6" ry="2" fill="#fff" fillOpacity="0.5" />
+        </g>
+      ))}
+    </>
+  ),
+  yema: () => (
+    <>
+      {Array.from({ length: 7 }, (_, i) => {
+        const a = (i / 6) * Math.PI * 2;
+        const x = i === 6 ? 100 : 100 + Math.cos(a) * 42;
+        const y = i === 6 ? 100 : 100 + Math.sin(a) * 42;
+        return (
+          <g key={i}>
+            <Shadow cx={x + 3} cy={y + 4} rx={18} ry={17} />
+            <path
+              d={`M${x - 16} ${y - 16}l-6 -6M${x + 16} ${y - 16}l6 -6`}
+              stroke="#fff"
+              strokeOpacity="0.8"
+              strokeWidth="3"
+            />
+            <path
+              d={`M${x} ${y - 17}L${x + 16} ${y + 12}H${x - 16}Z`}
+              fill="#F4C542"
+              stroke="#D9A21E"
+              strokeWidth="1.5"
+            />
+            <path d={`M${x} ${y - 17}L${x} ${y + 12}`} stroke="#E0A93A" />
+            <circle cx={x - 18} cy={y} r="19" fill="#fff" fillOpacity="0.18" />
+          </g>
+        );
+      })}
     </>
   ),
 };

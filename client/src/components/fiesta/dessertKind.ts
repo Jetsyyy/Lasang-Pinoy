@@ -19,7 +19,25 @@ export type DessertKind =
   | 'inutak'
   | 'otap'
   | 'binagol'
-  | 'panyalam';
+  | 'panyalam'
+  | 'bibingka'
+  | 'putobumbong'
+  | 'kutsinta'
+  | 'sapinsapin'
+  | 'biko'
+  | 'palitaw'
+  | 'maisconyelo'
+  | 'bukopandan'
+  | 'mangofloat'
+  | 'sorbetes'
+  | 'taho'
+  | 'turon'
+  | 'bananacue'
+  | 'ensaymada'
+  | 'silvanas'
+  | 'brazo'
+  | 'polvoron'
+  | 'yema';
 
 const BY_SLUG: Record<string, DessertKind> = {
   'leche-flan': 'flan',
@@ -42,6 +60,24 @@ const BY_SLUG: Record<string, DessertKind> = {
   otap: 'otap',
   binagol: 'binagol',
   panyalam: 'panyalam',
+  bibingka: 'bibingka',
+  'puto-bumbong': 'putobumbong',
+  kutsinta: 'kutsinta',
+  'sapin-sapin': 'sapinsapin',
+  biko: 'biko',
+  palitaw: 'palitaw',
+  'mais-con-yelo': 'maisconyelo',
+  'buko-pandan': 'bukopandan',
+  'mango-float': 'mangofloat',
+  sorbetes: 'sorbetes',
+  taho: 'taho',
+  turon: 'turon',
+  'banana-cue': 'bananacue',
+  ensaymada: 'ensaymada',
+  silvanas: 'silvanas',
+  'brazo-de-mercedes': 'brazo',
+  polvoron: 'polvoron',
+  yema: 'yema',
 };
 
 const BY_CATEGORY: Record<string, DessertKind> = {
