@@ -11,12 +11,18 @@
     {
       "problem": "The meringue layers are chewy, not crisp.",
       "cause": "Under-baked or exposed to humid air.",
-      "fix": "Bake a little longer at low heat and assemble soon after they cool."
+      "fix": "Bake a little longer at low heat and assemble soon after they cool.",
+      "problemFil": "Makunat ang meringue, hindi malutong.",
+      "causeFil": "Kulang sa luto o nahanginan ng maalinsangang hangin.",
+      "fixFil": "Lutuin nang mas matagal sa mahinang init at buuin agad pagkalamig."
     },
     {
       "problem": "The buttercream curdled.",
       "cause": "The butter was too cold or the yolk mixture too warm.",
-      "fix": "Keep beating; if it still looks broken, warm the bowl briefly and beat again."
+      "fix": "Keep beating; if it still looks broken, warm the bowl briefly and beat again.",
+      "problemFil": "Nagbuo-buo ang buttercream.",
+      "causeFil": "Masyadong malamig ang mantikilya o masyadong mainit ang timpla ng itlog.",
+      "fixFil": "Ituloy ang pagbati; kung mukhang hiwalay pa rin, painitin sandali ang mangkok at batihin ulit."
     }
   ],
   "slug": "sans-rival",
@@ -38,7 +44,8 @@
       "hint": null,
       "group": "For the meringue",
       "groupFil": "Para sa meringue",
-      "note": "Room temperature"
+      "note": "Room temperature",
+      "noteFil": "Nasa temperatura ng kuwarto"
     },
     {
       "ingredient": "cream-of-tartar",
@@ -65,7 +72,8 @@
       "hint": "2 tasa",
       "group": "For the meringue",
       "groupFil": "Para sa meringue",
-      "note": "Toasted and finely chopped; keep ½ cup for the sides"
+      "note": "Toasted and finely chopped; keep ½ cup for the sides",
+      "noteFil": "Tinosta at pinong tinadtad; magtabi ng ½ tasa para sa gilid"
     },
     {
       "ingredient": "white-sugar",
@@ -101,50 +109,69 @@
       "hint": "2 tasa",
       "group": "For the buttercream",
       "groupFil": "Para sa buttercream",
-      "note": "Softened"
+      "note": "Softened",
+      "noteFil": "Pinalambot"
     }
   ],
   "steps": [
     {
       "en": "Heat the oven to 150°C (300°F). Line three 23 × 33 cm trays with greased baking paper.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Painitin ang oven sa 150°C (300°F). Lagyan ng pinahiran ng mantikilya na baking paper ang tatlong tray na 23 × 33 cm.",
+      "tipFil": null
     },
     {
       "en": "Beat the egg whites with the cream of tartar until foamy, then add the sugar gradually and beat to stiff, glossy peaks.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Batihin ang puti ng itlog kasama ang cream of tartar hanggang bumula, saka idagdag ang asukal nang paunti-unti at batihin hanggang tumayo at kumintab.",
+      "tipFil": null
     },
     {
       "en": "Fold in most of the chopped cashews. Spread evenly on the three trays.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Itiklop ang karamihan ng tinadtad na kasoy. Ikalat nang pantay sa tatlong tray.",
+      "tipFil": null
     },
     {
       "en": "Bake until golden and crisp.",
       "timerSeconds": 2700,
-      "tip": "Let them cool in the turned-off oven so they stay crisp."
+      "tip": "Let them cool in the turned-off oven so they stay crisp.",
+      "fil": "Lutuin hanggang maging golden at malutong.",
+      "tipFil": "Hayaang lumamig sa loob ng nakapatay na oven para manatiling malutong."
     },
     {
       "en": "For the buttercream, boil the sugar and water until it forms a thread (about 112°C). Beat the yolks, then pour in the hot syrup in a thin stream while beating, until thick and cool.",
       "timerSeconds": 600,
-      "tip": null
+      "tip": null,
+      "fil": "Para sa buttercream, pakuluan ang asukal at tubig hanggang bumuo ng sinulid (mga 112°C). Batihin ang pula ng itlog, saka ibuhos nang pa-manipis na agos ang mainit na arnibal habang binabati, hanggang lumapot at lumamig.",
+      "tipFil": null
     },
     {
       "en": "Beat in the softened butter a little at a time until smooth and fluffy.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Batihin kasama ang pinalambot na mantikilya nang paunti-unti hanggang makinis at malambot.",
+      "tipFil": null
     },
     {
       "en": "Stack the meringue layers with buttercream between them. Cover the top and sides with buttercream and press on the remaining cashews.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Ipatong-patong ang meringue na may buttercream sa pagitan. Balutan ng buttercream ang ibabaw at gilid at idiin ang natitirang kasoy.",
+      "tipFil": null
     },
     {
       "en": "Chill until firm before slicing.",
       "timerSeconds": 7200,
-      "tip": null
+      "tip": null,
+      "fil": "Palamigin hanggang tumigas bago hiwain.",
+      "tipFil": null
     }
   ],
-  "todo": ["verify origin"]
+  "todo": ["verify origin", "review Filipino text with a native speaker"],
+  "shortDescriptionFil": "Patong-patong na malutong na meringue ng kasoy at malinamnam na buttercream, binalutan pa ng kasoy.",
+  "originStoryFil": "Ang sans rival ay keyk na pang-okasyon na gawa sa meringue ng kasoy at buttercream. Lalo itong iniuugnay sa Dumaguete, kung saan sikat itong pasalubong."
 }

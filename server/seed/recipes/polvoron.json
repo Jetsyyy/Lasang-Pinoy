@@ -1,0 +1,123 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 30,
+  "occasions": ["pasko", "fiesta", "merienda"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "They crumble apart when unmoulded.",
+      "problemFil": "Nadudurog kapag inalis sa molder.",
+      "cause": "Not enough butter, or not pressed firmly.",
+      "causeFil": "Kulang sa mantikilya, o hindi nadiinan nang mabuti.",
+      "fix": "Add a spoonful more melted butter and press hard into the moulder.",
+      "fixFil": "Magdagdag ng isang kutsarang tinunaw na mantikilya at idiin nang mahigpit sa molder."
+    }
+  ],
+  "slug": "polvoron",
+  "nameEn": "Polvoron",
+  "nameFil": "Polvoron",
+  "category": "minatamis",
+  "shortDescriptionEn": "Crumbly, melt-in-the-mouth shortbread of toasted flour, powdered milk, sugar and butter, pressed and wrapped.",
+  "shortDescriptionFil": "Buhaghag na polvoron na natutunaw sa bibig, mula sa tinostang harina, powdered milk, asukal at mantikilya, hinulma at binalot.",
+  "originStoryEn": "Polvoron takes its name from 'polvo', the Spanish word for powder, and Spain has a similar sweet. In the Philippines it is pressed in a special moulder, wrapped in colourful paper and given as pasalubong and party favours.",
+  "originStoryFil": "Galing ang pangalan ng polvoron sa 'polvo', salitang Espanyol para sa pulbos, at may kahawig na matamis sa Espanya. Sa Pilipinas, hinuhulma ito sa espesyal na molder, binabalot sa makukulay na papel at ibinibigay bilang pasalubong at pang-regalo sa handaan.",
+  "prepMinutes": 30,
+  "cookMinutes": 15,
+  "baseServings": 30,
+  "difficulty": "easy",
+  "ingredients": [
+    {
+      "ingredient": "all-purpose-flour",
+      "qty": 250,
+      "unit": "g",
+      "hint": "2 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "powdered-milk",
+      "qty": 120,
+      "unit": "g",
+      "hint": "1 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "powdered-sugar",
+      "qty": 120,
+      "unit": "g",
+      "hint": "1 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "butter",
+      "qty": 170,
+      "unit": "g",
+      "hint": "¾ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Melted",
+      "noteFil": "Tinunaw"
+    },
+    {
+      "ingredient": "pinipig",
+      "qty": 30,
+      "unit": "g",
+      "hint": "⅓ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Toasted, optional",
+      "noteFil": "Tinosta, opsyonal"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Toast the flour in a dry pan over low heat, stirring all the time, until light brown and nutty.",
+      "fil": "Tostahin ang harina sa tuyong kawali sa mahinang apoy, habang patuloy na hinahalo, hanggang bahagyang pumula at bumango.",
+      "timerSeconds": 900,
+      "tip": "Keep it moving. Flour goes from toasted to burnt quickly.",
+      "tipFil": "Huwag tumigil sa paghalo. Mabilis masunog ang harina."
+    },
+    {
+      "en": "Let the flour cool, then sift it into a bowl with the powdered milk and powdered sugar.",
+      "fil": "Palamigin ang harina, saka salain sa mangkok kasama ang powdered milk at powdered sugar.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Pour in the melted butter and mix until it holds together when pressed. Stir in the pinipig.",
+      "fil": "Ibuhos ang tinunaw na mantikilya at haluin hanggang nagdidikit kapag diniinan. Ihalo ang pinipig.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Press firmly into a polvoron moulder and push out onto a tray.",
+      "fil": "Idiin nang mahigpit sa polvoron molder at itulak palabas sa tray.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Chill until firm, then wrap each one in cellophane or Japanese paper.",
+      "fil": "Palamigin hanggang tumigas, saka balutin ang bawat isa sa cellophane o papel de Hapon.",
+      "timerSeconds": 1800,
+      "tip": null,
+      "tipFil": null
+    }
+  ],
+  "todo": ["verify origin", "review Filipino text with a native speaker"]
+}

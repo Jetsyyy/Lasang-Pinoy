@@ -1,0 +1,150 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 60,
+  "occasions": ["pasko", "fiesta"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "The meringue cracked when rolling.",
+      "problemFil": "Nagbitak ang meringue nang irolyo.",
+      "cause": "It was over-baked or had cooled too much.",
+      "causeFil": "Sobra ang pagkahurno o masyado nang lumamig.",
+      "fix": "Bake just until golden and roll it while warm. Cracks hide under the powdered sugar.",
+      "fixFil": "Ihurno hanggang golden lang at irolyo habang mainit. Natatakpan ng powdered sugar ang bitak."
+    }
+  ],
+  "slug": "brazo-de-mercedes",
+  "nameEn": "Brazo de Mercedes",
+  "nameFil": "Brazo de Mercedes",
+  "category": "baked",
+  "shortDescriptionEn": "A soft meringue roll wrapped around a rich custard of egg yolks and condensed milk.",
+  "shortDescriptionFil": "Malambot na rolyong meringue na bumabalot sa malinamnam na custard ng pula ng itlog at condensed milk.",
+  "originStoryEn": "Brazo de Mercedes means 'arm of Mercedes' in Spanish. It is a classic Filipino party and Christmas dessert, and a handy way to use both the whites and the yolks of the eggs.",
+  "originStoryFil": "Ang Brazo de Mercedes ay 'braso ni Mercedes' sa Espanyol. Klasikong panghimagas ito sa mga handaan at tuwing Pasko, at magandang paraan para magamit ang puti at pula ng itlog.",
+  "prepMinutes": 30,
+  "cookMinutes": 40,
+  "baseServings": 10,
+  "difficulty": "medium",
+  "ingredients": [
+    {
+      "ingredient": "egg-yolk",
+      "qty": 8,
+      "unit": "piece",
+      "hint": null,
+      "group": "For the filling",
+      "groupFil": "Para sa palaman",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "condensed-milk",
+      "qty": 390,
+      "unit": "g",
+      "hint": "1 lata",
+      "group": "For the filling",
+      "groupFil": "Para sa palaman",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "butter",
+      "qty": 30,
+      "unit": "g",
+      "hint": "2 kutsara",
+      "group": "For the filling",
+      "groupFil": "Para sa palaman",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "egg-white",
+      "qty": 8,
+      "unit": "piece",
+      "hint": null,
+      "group": "For the meringue",
+      "groupFil": "Para sa meringue",
+      "note": "Room temperature",
+      "noteFil": "Nasa temperatura ng kuwarto"
+    },
+    {
+      "ingredient": "cream-of-tartar",
+      "qty": 2,
+      "unit": "g",
+      "hint": "½ kutsarita",
+      "group": "For the meringue",
+      "groupFil": "Para sa meringue",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 150,
+      "unit": "g",
+      "hint": "¾ tasa",
+      "group": "For the meringue",
+      "groupFil": "Para sa meringue",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "powdered-sugar",
+      "qty": 20,
+      "unit": "g",
+      "hint": "2 kutsara",
+      "group": null,
+      "groupFil": null,
+      "note": "For dusting",
+      "noteFil": "Pambudbod"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Cook the yolks, condensed milk and butter over low heat, stirring constantly, until thick like a spreadable custard. Cover and cool.",
+      "fil": "Lutuin ang pula ng itlog, condensed milk at mantikilya sa mahinang apoy, habang patuloy na hinahalo, hanggang lumapot na parang custard na naikakalat. Takpan at palamigin.",
+      "timerSeconds": 900,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Heat the oven to 175°C (350°F). Line a 25 × 38 cm (10 × 15-inch) pan with greased baking paper.",
+      "fil": "Painitin ang oven sa 175°C (350°F). Lagyan ng baking paper na pinahiran ng mantikilya ang lalagyang 25 × 38 cm (10 × 15-inch).",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Beat the egg whites and cream of tartar until foamy, then add the sugar gradually and beat to stiff, glossy peaks.",
+      "fil": "Batihin ang puti ng itlog at cream of tartar hanggang bumula, saka idagdag ang asukal nang paunti-unti at batihin hanggang tumayo at kumintab.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Spread the meringue evenly in the pan and bake until golden on top.",
+      "fil": "Ikalat nang pantay ang meringue sa lalagyan at ihurno hanggang maging golden ang ibabaw.",
+      "timerSeconds": 1080,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Dust with powdered sugar and turn out onto a sheet of baking paper. Peel off the paper it baked on.",
+      "fil": "Budburan ng powdered sugar at baligtarin sa isang baking paper. Tanggalin ang papel na pinaghurnuhan.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Spread the custard over the meringue, leaving a border, and roll it up from a long side using the paper to help. Chill before slicing.",
+      "fil": "Ikalat ang custard sa meringue, mag-iwan ng gilid, at irolyo mula sa mahabang panig sa tulong ng papel. Palamigin bago hiwain.",
+      "timerSeconds": 3600,
+      "tip": "Roll while the meringue is still warm; it cracks less.",
+      "tipFil": "Irolyo habang mainit pa ang meringue; mas hindi ito nagbibitak."
+    }
+  ],
+  "todo": ["verify origin", "review Filipino text with a native speaker"]
+}

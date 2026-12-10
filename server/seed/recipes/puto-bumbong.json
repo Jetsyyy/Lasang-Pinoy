@@ -1,0 +1,164 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 0,
+  "occasions": ["pasko", "merienda"],
+  "isFeatured": true,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "It came out gummy, like mochi.",
+      "problemFil": "Malagkit na parang mochi ang kinalabasan.",
+      "cause": "Too much water, or the mixture was kneaded or packed hard.",
+      "causeFil": "Sobra ang tubig, o minasa o sinisiksik ang timpla.",
+      "fix": "Add the water slowly, stop while it's still crumbly, and fill the moulds loosely.",
+      "fixFil": "Dahan-dahang idagdag ang tubig, tumigil habang buhaghag pa, at punuin nang maluwag ang hulmahan."
+    }
+  ],
+  "slug": "puto-bumbong",
+  "nameEn": "Puto Bumbong",
+  "nameFil": "Puto Bumbong",
+  "category": "kakanin",
+  "shortDescriptionEn": "Purple steamed rice cake served on banana leaf with butter, muscovado and grated coconut. A home-style version without a bumbong steamer.",
+  "shortDescriptionFil": "Kulay-ubeng kakaning pinasingawan, inihahain sa dahon ng saging na may mantikilya, muscovado at kinayod na niyog. Bersyong pambahay na hindi kailangan ng bumbong.",
+  "originStoryEn": "Puto bumbong is a Christmas-season kakanin, traditionally made from purple glutinous rice (pirurutong) steamed in bamboo tubes called bumbong, and sold outside churches during Simbang Gabi. This home-style version uses glutinous rice flour and ube flavouring, so you don't need the special steamer.",
+  "originStoryFil": "Ang puto bumbong ay kakanin tuwing Pasko, na tradisyunal na gawa sa pirurutong (kulay-ubeng malagkit) na pinasisingawan sa mga tubo ng kawayan na tinatawag na bumbong, at ibinebenta sa labas ng simbahan tuwing Simbang Gabi. Malagkit na harina at ube flavoring ang gamit sa bersyong pambahay na ito, kaya hindi kailangan ang espesyal na pasingawan.",
+  "prepMinutes": 20,
+  "cookMinutes": 15,
+  "baseServings": 6,
+  "difficulty": "medium",
+  "ingredients": [
+    {
+      "ingredient": "glutinous-rice-flour",
+      "qty": 300,
+      "unit": "g",
+      "hint": "2 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "salt",
+      "qty": 1,
+      "unit": "g",
+      "hint": "kurot",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "water",
+      "qty": 200,
+      "unit": "ml",
+      "hint": "¾ tasa + 1 kutsara",
+      "group": null,
+      "groupFil": null,
+      "note": "Add gradually",
+      "noteFil": "Idagdag nang paunti-unti"
+    },
+    {
+      "ingredient": "ube-extract",
+      "qty": 5,
+      "unit": "ml",
+      "hint": "1 kutsarita",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "banana-leaves",
+      "qty": 6,
+      "unit": "piece",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "Wilted, for serving",
+      "noteFil": "Nilanta, pang-hain"
+    },
+    {
+      "ingredient": "butter",
+      "qty": 45,
+      "unit": "g",
+      "hint": "3 kutsara",
+      "group": "For the topping",
+      "groupFil": "Pampatong",
+      "note": "Softened",
+      "noteFil": "Pinalambot"
+    },
+    {
+      "ingredient": "muscovado",
+      "qty": 60,
+      "unit": "g",
+      "hint": "¼ tasa",
+      "group": "For the topping",
+      "groupFil": "Pampatong",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "grated-coconut",
+      "qty": 100,
+      "unit": "g",
+      "hint": "1¼ tasa",
+      "group": "For the topping",
+      "groupFil": "Pampatong",
+      "note": null,
+      "noteFil": null
+    }
+  ],
+  "steps": [
+    {
+      "en": "Mix the flour and salt. Stir the ube extract into the water.",
+      "fil": "Paghaluin ang harina at asin. Ihalo ang ube extract sa tubig.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Sprinkle the purple water over the flour a little at a time, rubbing it between your fingers, until it looks like damp, clumpy sand that holds together when squeezed.",
+      "fil": "Iwisik nang paunti-unti ang kulay-ubeng tubig sa harina, habang kinukuskos sa pagitan ng mga daliri, hanggang maging parang basang buhangin na buo-buo at nagdidikit kapag pinisil.",
+      "timerSeconds": null,
+      "tip": "Don't knead it into a dough. The crumbly texture gives puto bumbong its light, grainy bite.",
+      "tipFil": "Huwag masahin hanggang maging masa. Ang buhaghag na tekstura ang nagbibigay sa puto bumbong ng magaan at butil-butil na kagat."
+    },
+    {
+      "en": "Press the mixture through a coarse sieve to break up big lumps.",
+      "fil": "Idaan ang timpla sa magaspang na salaan para madurog ang malalaking buo-buo.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Lightly fill greased bamboo tubes or small cylindrical moulds. Don't pack it hard. You can also shape loose logs on squares of banana leaf.",
+      "fil": "Punuin nang marahan ang pinahiran ng mantika na tubo ng kawayan o maliliit na hulmahang pabilog. Huwag siksikin. Puwede ring hubugin nang maluwag na pahaba sa piraso ng dahon ng saging.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Steam over rapidly boiling water until cooked through and slightly translucent.",
+      "fil": "Pasingawan sa malakas na kumukulong tubig hanggang maluto at bahagyang manganinag.",
+      "timerSeconds": 900,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Turn out onto banana leaves, spread with butter and sprinkle with muscovado and grated coconut. Serve warm.",
+      "fil": "Ilipat sa dahon ng saging, pahiran ng mantikilya at budburan ng muscovado at kinayod na niyog. Ihain nang mainit.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    }
+  ],
+  "todo": [
+    "verify origin",
+    "review Filipino text with a native speaker",
+    "test the texture of the home flour version"
+  ]
+}

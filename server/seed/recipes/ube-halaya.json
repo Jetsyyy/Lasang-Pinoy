@@ -11,12 +11,18 @@
     {
       "problem": "My halaya tastes burnt.",
       "cause": "The heat was too high or the bottom wasn't scraped.",
-      "fix": "Use low heat, a heavy pan and stir constantly; don't scrape up any scorched layer."
+      "fix": "Use low heat, a heavy pan and stir constantly; don't scrape up any scorched layer.",
+      "problemFil": "Lasang sunog ang halaya ko.",
+      "causeFil": "Masyadong malakas ang apoy o hindi nakayod ang ilalim.",
+      "fixFil": "Mahinang apoy, makapal na kawali at tuloy-tuloy na paghalo; huwag nang kayurin ang sunog na bahagi."
     },
     {
       "problem": "It's too soft after cooling.",
       "cause": "Not cooked long enough.",
-      "fix": "Return it to the pan and cook until it holds a trail when you drag the spoon through."
+      "fix": "Return it to the pan and cook until it holds a trail when you drag the spoon through.",
+      "problemFil": "Masyadong malambot pagkalamig.",
+      "causeFil": "Hindi naluto nang sapat.",
+      "fixFil": "Ibalik sa kawali at lutuin hanggang mag-iwan ng guhit kapag hinila ang sandok."
     }
   ],
   "slug": "ube-halaya",
@@ -38,7 +44,8 @@
       "hint": "about 4 tasa",
       "group": null,
       "groupFil": null,
-      "note": "Boiled, peeled and finely grated"
+      "note": "Boiled, peeled and finely grated",
+      "noteFil": "Pinakuluan, binalatan at pinong ginadgad"
     },
     {
       "ingredient": "condensed-milk",
@@ -74,35 +81,48 @@
       "hint": "¼ tasa",
       "group": null,
       "groupFil": null,
-      "note": "Optional, to taste"
+      "note": "Optional, to taste",
+      "noteFil": "Opsyonal, ayon sa panlasa"
     }
   ],
   "steps": [
     {
       "en": "Melt the butter in a large, heavy pan over low heat.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Tunawin ang mantikilya sa malaki at makapal na kawali sa mahinang apoy.",
+      "tipFil": null
     },
     {
       "en": "Add the grated ube, condensed milk, evaporated milk and sugar. Stir until smooth.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Idagdag ang ginadgad na ube, condensed milk, evaporated milk at asukal. Haluin hanggang makinis.",
+      "tipFil": null
     },
     {
       "en": "Cook over low heat, stirring and scraping the bottom constantly, until very thick and the mixture pulls away from the pan.",
       "timerSeconds": 3600,
-      "tip": "Use a wooden spoon and keep it moving. Ube catches and burns easily."
+      "tip": "Use a wooden spoon and keep it moving. Ube catches and burns easily.",
+      "fil": "Lutuin sa mahinang apoy, habang patuloy na hinahalo at kinakayod ang ilalim, hanggang lumapot nang husto at humiwalay sa kawali.",
+      "tipFil": "Gumamit ng sandok na kahoy at huwag tumigil sa paghalo. Madaling dumikit at masunog ang ube."
     },
     {
       "en": "Spread into a buttered llanera or dish and smooth the top.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Ilipat sa llanera o lalagyang pinahiran ng mantikilya at pantayin ang ibabaw.",
+      "tipFil": null
     },
     {
       "en": "Let it cool completely before serving or putting into jars.",
       "timerSeconds": 3600,
-      "tip": null
+      "tip": null,
+      "fil": "Hayaang lumamig nang husto bago ihain o ilagay sa garapon.",
+      "tipFil": null
     }
   ],
-  "todo": ["verify origin"]
+  "todo": ["verify origin", "review Filipino text with a native speaker"],
+  "shortDescriptionFil": "Ube na dahan-dahang niluto sa gatas at mantikilya hanggang malapot, makintab at masarap isandok.",
+  "originStoryFil": "Mahal ng buong Pilipinas ang ube halaya, at paborito itong pasalubong mula sa Baguio, kung saan ibinebenta ito sa mga garapon. Hindi ito nawawala sa maraming handaan tuwing Pasko at mahalagang sahog ng halo-halo."
 }

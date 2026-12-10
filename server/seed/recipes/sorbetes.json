@@ -1,0 +1,123 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 360,
+  "occasions": ["merienda", "fiesta"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "It is icy, not creamy.",
+      "problemFil": "Mayelo, hindi malambot.",
+      "cause": "The cream was under-whipped or the mix was stirred hard and lost air.",
+      "causeFil": "Kulang ang pagkabati ng cream o malakas na hinalo kaya nawala ang hangin.",
+      "fix": "Whip to soft peaks and fold gently.",
+      "fixFil": "Batihin hanggang bahagyang tumayo at marahang itiklop."
+    }
+  ],
+  "slug": "sorbetes",
+  "nameEn": "Sorbetes",
+  "nameFil": "Sorbetes",
+  "category": "frozen",
+  "shortDescriptionEn": "Home-style Filipino ice cream in ube and cheese, made without an ice-cream machine.",
+  "shortDescriptionFil": "Pambahay na sorbetes na ube at keso, ginawa nang walang ice cream machine.",
+  "originStoryEn": "Sorbetes is the Filipino street ice cream sold from colourful wooden carts by vendors who ring a bell, and is often fondly called 'dirty ice cream'. Traditional sorbetes is made with coconut or carabao's milk and churned by hand. This is a no-churn home version inspired by it.",
+  "originStoryFil": "Ang sorbetes ang ice cream sa kalye ng Pilipinas, na itinitinda mula sa makukulay na kariton ng mga sorbeterong nagkakampana, at magiliw na tinatawag na 'dirty ice cream'. Sa tradisyon, gawa ito sa gata o gatas ng kalabaw at pinipihit sa kamay sa garapinyera. Pambahay na bersyon ito na hango roon at hindi na kailangan ng makina.",
+  "prepMinutes": 20,
+  "cookMinutes": 0,
+  "baseServings": 8,
+  "difficulty": "easy",
+  "ingredients": [
+    {
+      "ingredient": "whipping-cream",
+      "qty": 500,
+      "unit": "ml",
+      "hint": "2 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Very cold",
+      "noteFil": "Malamig na malamig"
+    },
+    {
+      "ingredient": "condensed-milk",
+      "qty": 390,
+      "unit": "g",
+      "hint": "1 lata",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "coconut-milk",
+      "qty": 120,
+      "unit": "ml",
+      "hint": "½ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "ube-halaya",
+      "qty": 150,
+      "unit": "g",
+      "hint": "⅔ tasa",
+      "group": "Ube flavour",
+      "groupFil": "Lasang ube",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "cheese",
+      "qty": 80,
+      "unit": "g",
+      "hint": "⅔ tasa",
+      "group": "Cheese flavour",
+      "groupFil": "Lasang keso",
+      "note": "Finely grated",
+      "noteFil": "Pinong ginadgad"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Whip the cold cream until it holds soft peaks.",
+      "fil": "Batihin ang malamig na cream hanggang bahagyang tumayo.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Stir the condensed milk and coconut milk together, then gently fold into the cream.",
+      "fil": "Paghaluin ang condensed milk at gata, saka marahang itiklop sa cream.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Divide the base in two. Swirl the ube halaya into one half and fold the grated cheese into the other.",
+      "fil": "Hatiin sa dalawa. Ihalo nang pa-ikot ang ube halaya sa isa at itiklop ang ginadgad na keso sa isa pa.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Spoon into containers side by side, cover and freeze until firm.",
+      "fil": "Isandok nang magkatabi sa lalagyan, takpan at ilagay sa freezer hanggang tumigas.",
+      "timerSeconds": 21600,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Let it soften for 5 minutes before scooping. Serve in cones or in a pandesal, the street-cart way.",
+      "fil": "Hayaang lumambot nang 5 minuto bago i-scoop. Ihain sa apa o sa pandesal, gaya ng sa sorbetero.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    }
+  ],
+  "todo": ["verify origin", "review Filipino text with a native speaker", "test freezing time"]
+}

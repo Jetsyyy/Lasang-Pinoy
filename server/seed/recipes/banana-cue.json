@@ -1,0 +1,96 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 0,
+  "occasions": ["merienda", "everyday"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "The sugar burnt before coating the bananas.",
+      "problemFil": "Nasunog ang asukal bago bumalot sa saging.",
+      "cause": "The oil was too hot.",
+      "causeFil": "Masyadong mainit ang mantika.",
+      "fix": "Lower the heat before adding the sugar and keep turning the bananas.",
+      "fixFil": "Hinaan ang apoy bago idagdag ang asukal at patuloy na baligtarin ang saging."
+    }
+  ],
+  "slug": "banana-cue",
+  "nameEn": "Banana Cue / Camote Cue",
+  "nameFil": "Banana Cue / Camote Cue",
+  "category": "fried",
+  "shortDescriptionEn": "Saba bananas or sweet potatoes fried in caramelised brown sugar and served on bamboo skewers.",
+  "shortDescriptionFil": "Saging na saba o kamote na piniprito sa caramel ng asukal na pula at inihahain sa tuhog na kawayan.",
+  "originStoryEn": "Banana cue and camote cue are street-stall merienda found all over the Philippines. The 'cue' comes from 'barbecue', because they are served on skewers.",
+  "originStoryFil": "Ang banana cue at camote cue ay meryenda sa mga tindahan sa kalye sa buong Pilipinas. Galing ang 'cue' sa 'barbecue', dahil nakatuhog ang mga ito.",
+  "prepMinutes": 10,
+  "cookMinutes": 15,
+  "baseServings": 4,
+  "difficulty": "easy",
+  "ingredients": [
+    {
+      "ingredient": "saba",
+      "qty": 8,
+      "unit": "piece",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "Ripe but firm, peeled",
+      "noteFil": "Hinog pero matigas pa, binalatan"
+    },
+    {
+      "ingredient": "brown-sugar",
+      "qty": 200,
+      "unit": "g",
+      "hint": "1 tasa, siksik",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "cooking-oil",
+      "qty": 750,
+      "unit": "ml",
+      "hint": "3 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "For frying",
+      "noteFil": "Pamprito"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Heat the oil in a deep pan to about 170°C (340°F).",
+      "fil": "Painitin ang mantika sa malalim na kawali sa mga 170°C (340°F).",
+      "timerSeconds": null,
+      "tip": "For camote cue, use 500 g sweet potato, peeled and cut into thick wedges, instead of bananas.",
+      "tipFil": "Para sa camote cue, gumamit ng 500 g kamote, binalatan at hiniwa nang makapal, sa halip na saging."
+    },
+    {
+      "en": "Fry the bananas, turning, until lightly golden.",
+      "fil": "Iprito ang saging, binabaligtad, hanggang bahagyang maging golden.",
+      "timerSeconds": 240,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Sprinkle the brown sugar into the oil around the bananas. Let it melt and float, then turn the bananas so the caramel coats them all over.",
+      "fil": "Ibudbod ang asukal na pula sa mantika sa paligid ng saging. Hayaang matunaw at lumutang, saka baligtarin ang saging para mabalutan ng caramel.",
+      "timerSeconds": 180,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Lift out, thread two onto each bamboo skewer and cool on a rack so the coating hardens.",
+      "fil": "Hanguin, tuhugin ang dalawa sa bawat tuhog na kawayan at palamigin sa rack para tumigas ang balot.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    }
+  ],
+  "todo": ["verify origin", "review Filipino text with a native speaker"]
+}

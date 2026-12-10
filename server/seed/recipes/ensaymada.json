@@ -1,0 +1,187 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 150,
+  "occasions": ["pasko", "merienda"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "The bread is dry and heavy.",
+      "problemFil": "Tuyo at mabigat ang tinapay.",
+      "cause": "Too much flour was added while kneading, or it was over-baked.",
+      "causeFil": "Nadagdagan ng sobrang harina habang minamasa, o sobra ang pagkahurno.",
+      "fix": "Keep the dough soft and slightly tacky, and take the buns out as soon as they're lightly golden.",
+      "fixFil": "Panatilihing malambot at bahagyang malagkit ang masa, at hanguin agad kapag bahagyang golden na."
+    }
+  ],
+  "slug": "ensaymada",
+  "nameEn": "Ensaymada",
+  "nameFil": "Ensaymada",
+  "category": "baked",
+  "shortDescriptionEn": "Soft, coiled sweet bread topped with butter, sugar and grated cheese.",
+  "shortDescriptionFil": "Malambot at nakapulupot na matamis na tinapay na may mantikilya, asukal at ginadgad na keso sa ibabaw.",
+  "originStoryEn": "Ensaymada came to the Philippines from Spain, where a coiled pastry of a similar name is made. Over time it became softer and richer here, topped with butter, sugar and cheese, and is a favourite for merienda and at Christmas.",
+  "originStoryFil": "Dumating ang ensaymada sa Pilipinas mula sa Espanya, kung saan may nakapulupot na pastry na kahawig ang pangalan. Sa paglipas ng panahon, naging mas malambot at malinamnam ito rito, na may mantikilya, asukal at keso sa ibabaw, at paborito ito sa meryenda at tuwing Pasko.",
+  "prepMinutes": 45,
+  "cookMinutes": 18,
+  "baseServings": 16,
+  "difficulty": "medium",
+  "ingredients": [
+    {
+      "ingredient": "bread-flour",
+      "qty": 500,
+      "unit": "g",
+      "hint": "4 tasa",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "instant-yeast",
+      "qty": 7,
+      "unit": "g",
+      "hint": "1 sachet (2¼ kutsarita)",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 100,
+      "unit": "g",
+      "hint": "½ tasa",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "salt",
+      "qty": 5,
+      "unit": "g",
+      "hint": "1 kutsarita",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "fresh-milk",
+      "qty": 240,
+      "unit": "ml",
+      "hint": "1 tasa",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": "Warm",
+      "noteFil": "Maligamgam"
+    },
+    {
+      "ingredient": "egg-yolk",
+      "qty": 4,
+      "unit": "piece",
+      "hint": null,
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "butter",
+      "qty": 115,
+      "unit": "g",
+      "hint": "½ tasa",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": "Softened",
+      "noteFil": "Pinalambot"
+    },
+    {
+      "ingredient": "butter",
+      "qty": 60,
+      "unit": "g",
+      "hint": "¼ tasa",
+      "group": "For the topping",
+      "groupFil": "Pampatong",
+      "note": "Softened",
+      "noteFil": "Pinalambot"
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 50,
+      "unit": "g",
+      "hint": "¼ tasa",
+      "group": "For the topping",
+      "groupFil": "Pampatong",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "cheese",
+      "qty": 80,
+      "unit": "g",
+      "hint": "⅔ tasa",
+      "group": "For the topping",
+      "groupFil": "Pampatong",
+      "note": "Finely grated",
+      "noteFil": "Pinong ginadgad"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Mix the flour, yeast, sugar and salt. Add the warm milk and yolks and knead until the dough comes together.",
+      "fil": "Paghaluin ang harina, yeast, asukal at asin. Idagdag ang maligamgam na gatas at pula ng itlog at masahin hanggang mabuo ang masa.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Knead in the softened butter a little at a time, then keep kneading until smooth, soft and stretchy.",
+      "fil": "Masahin kasama ang pinalambot na mantikilya nang paunti-unti, saka ituloy ang pagmasa hanggang makinis, malambot at nababanat.",
+      "timerSeconds": 600,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Cover and let rise until doubled.",
+      "fil": "Takpan at hayaang umalsa hanggang dumoble.",
+      "timerSeconds": 5400,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Divide into 16 pieces. Roll each into a thin rope about 30 cm long, brush with butter and coil into a spiral in greased moulds.",
+      "fil": "Hatiin sa 16 na piraso. I-roll ang bawat isa nang manipis at pahaba, mga 30 cm, pahiran ng mantikilya at ipulupot nang paikot sa pinahiran ng mantika na hulmahan.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Cover and let rise again until puffy.",
+      "fil": "Takpan at hayaang umalsa ulit hanggang pumintog.",
+      "timerSeconds": 3600,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Bake at 180°C (350°F) until lightly golden.",
+      "fil": "Ihurno sa 180°C (350°F) hanggang bahagyang maging golden.",
+      "timerSeconds": 1080,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "While still warm, brush generously with butter, sprinkle with sugar and top with grated cheese.",
+      "fil": "Habang mainit pa, pahiran nang marami ng mantikilya, budburan ng asukal at patungan ng ginadgad na keso.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    }
+  ],
+  "todo": ["verify origin", "review Filipino text with a native speaker"]
+}

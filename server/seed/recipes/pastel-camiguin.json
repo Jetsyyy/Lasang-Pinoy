@@ -11,7 +11,10 @@
     {
       "problem": "The dough didn't rise.",
       "cause": "The yeast was old or the milk too hot.",
-      "fix": "Use fresh yeast and milk that feels only warm on your wrist."
+      "fix": "Use fresh yeast and milk that feels only warm on your wrist.",
+      "problemFil": "Hindi umalsa ang masa.",
+      "causeFil": "Luma na ang yeast o masyadong mainit ang gatas.",
+      "fixFil": "Gumamit ng sariwang yeast at gatas na maligamgam lang kapag idinampi sa pulso."
     }
   ],
   "slug": "pastel-camiguin",
@@ -69,7 +72,8 @@
       "hint": "1 tasa",
       "group": "For the dough",
       "groupFil": "Para sa masa",
-      "note": "Warm"
+      "note": "Warm",
+      "noteFil": "Maligamgam"
     },
     {
       "ingredient": "egg",
@@ -87,7 +91,8 @@
       "hint": "¼ tasa",
       "group": "For the dough",
       "groupFil": "Para sa masa",
-      "note": "Softened"
+      "note": "Softened",
+      "noteFil": "Pinalambot"
     },
     {
       "ingredient": "condensed-milk",
@@ -121,33 +126,47 @@
     {
       "en": "Cook the condensed milk, yolks and butter over low heat, stirring constantly, until thick enough to hold its shape. Cool completely.",
       "timerSeconds": 900,
-      "tip": null
+      "tip": null,
+      "fil": "Lutuin ang condensed milk, pula ng itlog at mantikilya sa mahinang apoy, habang patuloy na hinahalo, hanggang sapat ang lapot para mapanatili ang hugis. Palamigin nang husto.",
+      "tipFil": null
     },
     {
       "en": "Mix the flour, yeast, sugar and salt. Add the warm milk and egg and knead for 5 minutes, then knead in the butter until smooth and elastic.",
       "timerSeconds": 600,
-      "tip": null
+      "tip": null,
+      "fil": "Paghaluin ang harina, yeast, asukal at asin. Idagdag ang maligamgam na gatas at itlog at masahin nang 5 minuto, saka masahin kasama ang mantikilya hanggang makinis at nababanat.",
+      "tipFil": null
     },
     {
       "en": "Cover and let rise until doubled.",
       "timerSeconds": 3600,
-      "tip": null
+      "tip": null,
+      "fil": "Takpan at hayaang umalsa hanggang dumoble.",
+      "tipFil": null
     },
     {
       "en": "Divide into 16 pieces. Flatten each, add a spoonful of yema, pinch closed and place seam-side down on a lined tray.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Hatiin sa 16 na piraso. Lapadan ang bawat isa, lagyan ng isang kutsarang yema, kurutin pasara at ilagay sa tray nang nasa ilalim ang dugtungan.",
+      "tipFil": null
     },
     {
       "en": "Cover and let rise again until puffy.",
       "timerSeconds": 1800,
-      "tip": null
+      "tip": null,
+      "fil": "Takpan at hayaang umalsa ulit hanggang pumintog.",
+      "tipFil": null
     },
     {
       "en": "Bake at 180°C (350°F) until lightly golden.",
       "timerSeconds": 1080,
-      "tip": null
+      "tip": null,
+      "fil": "Lutuin sa 180°C (350°F) hanggang bahagyang maging golden.",
+      "tipFil": null
     }
   ],
-  "todo": ["verify origin"]
+  "todo": ["verify origin", "review Filipino text with a native speaker"],
+  "shortDescriptionFil": "Malambot at mapintog na tinapay na may palamang matamis na yema.",
+  "originStoryFil": "Ang pastel ang pinakakilalang pasalubong ng Camiguin: maliliit at malalambot na tinapay na may matamis na custard sa loob."
 }

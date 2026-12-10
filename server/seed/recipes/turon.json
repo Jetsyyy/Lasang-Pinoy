@@ -1,0 +1,114 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 0,
+  "occasions": ["merienda", "everyday"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [],
+  "slug": "turon",
+  "nameEn": "Turon",
+  "nameFil": "Turon",
+  "category": "fried",
+  "shortDescriptionEn": "Saba banana and jackfruit rolled in spring roll wrappers, fried and glazed in caramelised sugar.",
+  "shortDescriptionFil": "Saging na saba at langka na binalot sa lumpia wrapper, piniprito at binalutan ng caramel.",
+  "originStoryEn": "Turon, sometimes called banana lumpia, is an everyday merienda sold by street vendors and in school canteens across the Philippines.",
+  "originStoryFil": "Ang turon, na tinatawag ding lumpiang saging, ay pang-araw-araw na meryendang ibinebenta ng mga naglalako at sa kantina ng mga paaralan sa buong Pilipinas.",
+  "prepMinutes": 20,
+  "cookMinutes": 20,
+  "baseServings": 12,
+  "difficulty": "easy",
+  "ingredients": [
+    {
+      "ingredient": "saba",
+      "qty": 6,
+      "unit": "piece",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "Ripe, peeled and halved lengthwise",
+      "noteFil": "Hinog, binalatan at hinati nang pahaba"
+    },
+    {
+      "ingredient": "sweetened-langka",
+      "qty": 100,
+      "unit": "g",
+      "hint": "½ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Cut into strips, optional",
+      "noteFil": "Ginayat, opsyonal"
+    },
+    {
+      "ingredient": "lumpia-wrapper",
+      "qty": 12,
+      "unit": "piece",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "brown-sugar",
+      "qty": 150,
+      "unit": "g",
+      "hint": "¾ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "cooking-oil",
+      "qty": 500,
+      "unit": "ml",
+      "hint": "2 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "For frying",
+      "noteFil": "Pamprito"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Roll each banana half in brown sugar and place it on a wrapper with a strip of jackfruit.",
+      "fil": "Igulong ang bawat hati ng saging sa asukal na pula at ilagay sa wrapper kasama ang isang gayat ng langka.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Fold in the sides, roll up tightly and seal the edge with a little water.",
+      "fil": "Itupi ang mga gilid, irolyo nang mahigpit at idikit ang dulo gamit ang kaunting tubig.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Heat the oil to about 170°C (340°F). Fry a few at a time, turning, until golden.",
+      "fil": "Painitin ang mantika sa mga 170°C (340°F). Iprito nang ilan-ilan, binabaligtad, hanggang maging golden.",
+      "timerSeconds": 300,
+      "tip": "Hot oil is dangerous. Keep children away and slide the rolls in gently.",
+      "tipFil": "Delikado ang mainit na mantika. Ilayo ang mga bata at dahan-dahang ihulog ang turon."
+    },
+    {
+      "en": "Sprinkle the rest of the sugar into the oil around the rolls. Turn them as it melts so they get a shiny caramel coat.",
+      "fil": "Ibudbod ang natitirang asukal sa mantika sa paligid ng turon. Baligtarin habang natutunaw ito para mabalutan ng makintab na caramel.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Lift onto a rack, not paper towels, so the caramel doesn't stick. Let it cool a little before eating.",
+      "fil": "Ilipat sa rack, hindi sa tissue, para hindi dumikit ang caramel. Palamigin nang kaunti bago kainin.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    }
+  ],
+  "todo": ["verify origin", "review Filipino text with a native speaker"]
+}

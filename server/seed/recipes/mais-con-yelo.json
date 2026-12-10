@@ -1,0 +1,107 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 0,
+  "occasions": ["merienda", "everyday"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [],
+  "slug": "mais-con-yelo",
+  "nameEn": "Mais con Yelo",
+  "nameFil": "Mais con Yelo",
+  "category": "frozen",
+  "shortDescriptionEn": "Sweet corn kernels over shaved ice with milk and sugar: a simple summer cooler.",
+  "shortDescriptionFil": "Matamis na mais sa ibabaw ng kinayod na yelo na may gatas at asukal: simpleng pampalamig sa tag-init.",
+  "originStoryEn": "Mais con yelo means 'corn with ice'. It is a quick, inexpensive merienda cooler often sold next to halo-halo during the hot months.",
+  "originStoryFil": "Ang mais con yelo ay 'mais na may yelo'. Mabilis at murang pampalamig na meryenda ito na madalas ibinebenta katabi ng halo-halo tuwing tag-init.",
+  "prepMinutes": 10,
+  "cookMinutes": 0,
+  "baseServings": 4,
+  "difficulty": "easy",
+  "ingredients": [
+    {
+      "ingredient": "corn-kernels",
+      "qty": 300,
+      "unit": "g",
+      "hint": "1 lata, pinatulo",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 50,
+      "unit": "g",
+      "hint": "¼ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "shaved-ice",
+      "qty": 600,
+      "unit": "g",
+      "hint": "mga 4 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "evaporated-milk",
+      "qty": 360,
+      "unit": "ml",
+      "hint": "1½ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "pinipig",
+      "qty": 20,
+      "unit": "g",
+      "hint": "¼ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Optional",
+      "noteFil": "Opsyonal"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Chill the glasses and the drained corn.",
+      "fil": "Palamigin ang mga baso at ang pinatulong mais.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Mix the corn with the sugar and divide among the glasses.",
+      "fil": "Ihalo ang asukal sa mais at hatiin sa mga baso.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Pack shaved ice on top and pour the milk over it.",
+      "fil": "Siksikin ng kinayod na yelo sa ibabaw at buhusan ng gatas.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Top with pinipig, if using, and serve right away with a long spoon.",
+      "fil": "Patungan ng pinipig kung mayroon, at ihain agad kasama ang mahabang kutsara.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    }
+  ],
+  "todo": ["verify origin", "review Filipino text with a native speaker"]
+}

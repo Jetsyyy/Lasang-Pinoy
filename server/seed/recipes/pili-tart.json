@@ -45,7 +45,8 @@
       "hint": "½ tasa",
       "group": "For the crust",
       "groupFil": "Para sa crust",
-      "note": "Cold, cubed"
+      "note": "Cold, cubed",
+      "noteFil": "Malamig, hiniwa nang pa-cube"
     },
     {
       "ingredient": "egg-yolk",
@@ -63,7 +64,8 @@
       "hint": "2 kutsara",
       "group": "For the crust",
       "groupFil": "Para sa crust",
-      "note": "Ice-cold"
+      "note": "Ice-cold",
+      "noteFil": "Malamig na malamig"
     },
     {
       "ingredient": "egg",
@@ -90,7 +92,8 @@
       "hint": "2 kutsara",
       "group": "For the filling",
       "groupFil": "Para sa palaman",
-      "note": "Melted"
+      "note": "Melted",
+      "noteFil": "Tinunaw"
     },
     {
       "ingredient": "vanilla-extract",
@@ -108,44 +111,60 @@
       "hint": "1 tasa",
       "group": "For the filling",
       "groupFil": "Para sa palaman",
-      "note": "Toasted and chopped"
+      "note": "Toasted and chopped",
+      "noteFil": "Tinosta at tinadtad"
     }
   ],
   "steps": [
     {
       "en": "Mix the flour and sugar, then rub in the cold butter until crumbly. Add the yolk and ice water and press into a dough. Chill.",
       "timerSeconds": 1800,
-      "tip": null
+      "tip": null,
+      "fil": "Paghaluin ang harina at asukal, saka ihalo ang malamig na mantikilya hanggang maging mumo. Idagdag ang pula ng itlog at malamig na tubig at diinan hanggang maging masa. Palamigin.",
+      "tipFil": null
     },
     {
       "en": "Heat the oven to 180°C (350°F). Press small balls of dough into greased mini tart pans.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Painitin ang oven sa 180°C (350°F). Idiin ang maliliit na bola ng masa sa pinahiran ng mantika na mini tart pan.",
+      "tipFil": null
     },
     {
       "en": "Whisk the egg, brown sugar, melted butter and vanilla until smooth. Stir in the chopped pili nuts.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Batihin ang itlog, asukal na pula, tinunaw na mantikilya at vanilla hanggang makinis. Ihalo ang tinadtad na pili.",
+      "tipFil": null
     },
     {
       "en": "Spoon the filling into the shells, about three-quarters full.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Isandok ang palaman sa mga crust, mga tatlong-kapat ang puno.",
+      "tipFil": null
     },
     {
       "en": "Bake until the crust is golden and the filling is set and bubbling at the edges.",
       "timerSeconds": 1500,
-      "tip": null
+      "tip": null,
+      "fil": "Lutuin hanggang maging golden ang crust at buo na ang palaman at bumubula sa gilid.",
+      "tipFil": null
     },
     {
       "en": "Cool in the pans for 10 minutes, then lift out.",
       "timerSeconds": 600,
-      "tip": null
+      "tip": null,
+      "fil": "Palamigin sa pan nang 10 minuto, saka iangat.",
+      "tipFil": null
     }
   ],
   "todo": [
     "verify origin",
     "choose a province after verifying (pili sweets are associated with several Bicol provinces)",
-    "compare the filling with a Bicol pili tart recipe"
-  ]
+    "compare the filling with a Bicol pili tart recipe",
+    "review Filipino text with a native speaker"
+  ],
+  "shortDescriptionFil": "Maliliit na tart na malinamnam sa mantikilya, may palamang matamis at makunat na pili.",
+  "originStoryFil": "Tumutubo ang pili sa Rehiyon ng Bikol, at sikat na pasalubong mula roon ang mga matamis na pili gaya ng pili tart."
 }

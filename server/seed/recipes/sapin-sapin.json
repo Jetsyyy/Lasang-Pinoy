@@ -1,0 +1,171 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 60,
+  "occasions": ["fiesta", "pasko"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "The layers separate when I slice it.",
+      "problemFil": "Naghihiwalay ang mga patong kapag hiniwa.",
+      "cause": "Each layer was steamed too long before the next went on, so the surface dried.",
+      "causeFil": "Natagalan ang pagpapasingaw ng bawat patong kaya natuyo ang ibabaw.",
+      "fix": "Add the next layer as soon as the previous one is just set.",
+      "fixFil": "Idagdag agad ang susunod na patong kapag bahagyang buo na ang nauna."
+    }
+  ],
+  "slug": "sapin-sapin",
+  "nameEn": "Sapin-sapin",
+  "nameFil": "Sapin-sapin",
+  "category": "steamed",
+  "shortDescriptionEn": "A colourful layered rice cake of ube, plain and jackfruit layers, topped with latik.",
+  "shortDescriptionFil": "Makulay na patong-patong na kakanin na may patong ng ube, puti at langka, at pinatungan ng latik.",
+  "originStoryEn": "Sapin-sapin comes from the word 'sapin', meaning layer. It is a festive kakanin made by steaming coloured layers of rice batter one at a time, and is a familiar sight on bilao trays at fiestas and parties.",
+  "originStoryFil": "Galing ang sapin-sapin sa salitang 'sapin', na ibig sabihin ay patong. Isa itong makulay na kakaning pang-handaan na ginagawa sa pagpapasingaw ng makukulay na patong ng galapong nang paisa-isa, at karaniwang makikita sa mga bilao tuwing pista at handaan.",
+  "prepMinutes": 30,
+  "cookMinutes": 75,
+  "baseServings": 12,
+  "difficulty": "hard",
+  "ingredients": [
+    {
+      "ingredient": "glutinous-rice-flour",
+      "qty": 300,
+      "unit": "g",
+      "hint": "2 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "coconut-milk",
+      "qty": 800,
+      "unit": "ml",
+      "hint": "2 lata",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "condensed-milk",
+      "qty": 390,
+      "unit": "g",
+      "hint": "1 lata",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 100,
+      "unit": "g",
+      "hint": "½ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "ube-halaya",
+      "qty": 120,
+      "unit": "g",
+      "hint": "½ tasa",
+      "group": "Ube layer",
+      "groupFil": "Patong na ube",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "ube-extract",
+      "qty": 5,
+      "unit": "ml",
+      "hint": "1 kutsarita",
+      "group": "Ube layer",
+      "groupFil": "Patong na ube",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "sweetened-langka",
+      "qty": 80,
+      "unit": "g",
+      "hint": "⅓ tasa",
+      "group": "Jackfruit layer",
+      "groupFil": "Patong na langka",
+      "note": "Finely chopped",
+      "noteFil": "Pinong tinadtad"
+    },
+    {
+      "ingredient": "coconut-milk",
+      "qty": 400,
+      "unit": "ml",
+      "hint": "1 lata",
+      "group": "For the latik",
+      "groupFil": "Para sa latik",
+      "note": null,
+      "noteFil": null
+    }
+  ],
+  "steps": [
+    {
+      "en": "Make the latik first: simmer the can of coconut milk for the latik, stirring now and then, until the oil separates and the curds turn golden brown. Strain and keep both the curds and the oil.",
+      "fil": "Unahin ang latik: pakuluan nang mahina ang gata para sa latik, haluin paminsan-minsan, hanggang humiwalay ang langis at maging golden brown ang latik. Salain at itabi ang latik at ang langis.",
+      "timerSeconds": 1800,
+      "tip": "Lower the heat once it starts to brown. Latik burns quickly at the end.",
+      "tipFil": "Hinaan ang apoy kapag nagsisimula nang pumula. Mabilis masunog ang latik sa huli."
+    },
+    {
+      "en": "Whisk the flour, the remaining coconut milk, condensed milk and sugar into a smooth batter. Divide it into three equal parts.",
+      "fil": "Batihin ang harina, natitirang gata, condensed milk at asukal hanggang maging makinis na batter. Hatiin sa tatlong pantay na bahagi.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Mix the ube halaya and ube extract into one part, and the chopped jackfruit into another. Leave the third plain.",
+      "fil": "Ihalo ang ube halaya at ube extract sa isang bahagi, at ang tinadtad na langka sa isa pa. Iwanang puti ang ikatlo.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Brush a 23 cm (9-inch) round pan with latik oil. Pour in the ube layer and steam until set.",
+      "fil": "Pahiran ng langis ng latik ang bilog na lalagyang 23 cm (9-inch). Ibuhos ang patong na ube at pasingawan hanggang mabuo.",
+      "timerSeconds": 900,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Pour the plain layer on top and steam until set. Repeat with the jackfruit layer.",
+      "fil": "Ibuhos sa ibabaw ang puting patong at pasingawan hanggang mabuo. Ulitin sa patong na langka.",
+      "timerSeconds": 900,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Steam everything together a little longer so the layers fuse.",
+      "fil": "Pasingawan pa nang kaunti ang lahat para magdikit ang mga patong.",
+      "timerSeconds": 600,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Cool completely, brush the top with latik oil and sprinkle with latik. Slice with an oiled knife.",
+      "fil": "Palamigin nang husto, pahiran ang ibabaw ng langis ng latik at budburan ng latik. Hiwain gamit ang kutsilyong pinahiran ng langis.",
+      "timerSeconds": 3600,
+      "tip": null,
+      "tipFil": null
+    }
+  ],
+  "todo": [
+    "verify origin",
+    "review Filipino text with a native speaker",
+    "confirm layer steaming times"
+  ]
+}

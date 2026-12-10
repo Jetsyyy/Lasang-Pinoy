@@ -1,0 +1,153 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 180,
+  "occasions": ["fiesta", "pasko", "merienda"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "The jelly didn't set.",
+      "problemFil": "Hindi nabuo ang gulaman.",
+      "cause": "The gulaman wasn't boiled long enough, or there was too little for the water.",
+      "causeFil": "Hindi napakuluan nang sapat ang gulaman, o kulang ito para sa dami ng tubig.",
+      "fix": "Boil it for the full 2 minutes and check the pack's directions for the water amount.",
+      "fixFil": "Pakuluan nang buong 2 minuto at tingnan sa pakete kung gaano karaming tubig ang kaya nito."
+    }
+  ],
+  "slug": "buko-pandan",
+  "nameEn": "Buko Pandan",
+  "nameFil": "Buko Pandan",
+  "category": "frozen",
+  "shortDescriptionEn": "Cubes of pandan jelly and strips of young coconut in sweet, creamy dressing, served cold.",
+  "shortDescriptionFil": "Mga cube ng pandan na gulaman at ginayat na buko sa matamis at malapot na cream, inihahain nang malamig.",
+  "originStoryEn": "Buko pandan is a popular Filipino party dessert that pairs young coconut with pandan, the fragrant leaf used across Southeast Asian sweets. It is easy to make ahead and serve cold.",
+  "originStoryFil": "Ang buko pandan ay sikat na panghimagas sa mga handaang Pilipino na pinagsasama ang buko at pandan, ang mabangong dahon na gamit sa maraming matamis sa Timog-Silangang Asya. Madali itong ihanda nang maaga at ihain nang malamig.",
+  "prepMinutes": 20,
+  "cookMinutes": 10,
+  "baseServings": 8,
+  "difficulty": "easy",
+  "ingredients": [
+    {
+      "ingredient": "gulaman-powder",
+      "qty": 10,
+      "unit": "g",
+      "hint": "mga 1 sachet",
+      "group": "For the pandan jelly",
+      "groupFil": "Para sa pandan na gulaman",
+      "note": "Packs vary; use enough to set 1 litre",
+      "noteFil": "Iba-iba ang pakete; gamitin ang sapat para sa 1 litro"
+    },
+    {
+      "ingredient": "water",
+      "qty": 1000,
+      "unit": "ml",
+      "hint": "4 tasa",
+      "group": "For the pandan jelly",
+      "groupFil": "Para sa pandan na gulaman",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 100,
+      "unit": "g",
+      "hint": "½ tasa",
+      "group": "For the pandan jelly",
+      "groupFil": "Para sa pandan na gulaman",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "pandan-extract",
+      "qty": 5,
+      "unit": "ml",
+      "hint": "1 kutsarita",
+      "group": "For the pandan jelly",
+      "groupFil": "Para sa pandan na gulaman",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "young-coconut",
+      "qty": 400,
+      "unit": "g",
+      "hint": "2½ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Cut into strips",
+      "noteFil": "Ginayat"
+    },
+    {
+      "ingredient": "all-purpose-cream",
+      "qty": 250,
+      "unit": "ml",
+      "hint": "1 pakete",
+      "group": null,
+      "groupFil": null,
+      "note": "Chilled",
+      "noteFil": "Pinalamig"
+    },
+    {
+      "ingredient": "condensed-milk",
+      "qty": 300,
+      "unit": "g",
+      "hint": "mga ¾ lata",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "sago-pearls",
+      "qty": 150,
+      "unit": "g",
+      "hint": "1 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Cooked, optional",
+      "noteFil": "Luto, opsyonal"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Stir the gulaman powder and sugar into the water. Bring to a boil, stirring, and boil for 2 minutes until fully dissolved.",
+      "fil": "Ihalo ang gulaman at asukal sa tubig. Pakuluan habang hinahalo, at hayaang kumulo nang 2 minuto hanggang matunaw nang husto.",
+      "timerSeconds": 120,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Turn off the heat, stir in the pandan extract and pour into a dish. Let it set, then chill and cut into small cubes.",
+      "fil": "Patayin ang apoy, ihalo ang pandan extract at ibuhos sa lalagyan. Hayaang mabuo, saka palamigin at hiwain nang maliliit na cube.",
+      "timerSeconds": 3600,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Mix the cream and condensed milk in a large bowl.",
+      "fil": "Paghaluin ang cream at condensed milk sa malaking mangkok.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Fold in the young coconut, pandan jelly and sago.",
+      "fil": "Itiklop ang buko, pandan na gulaman at sago.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Cover and chill before serving.",
+      "fil": "Takpan at palamigin bago ihain.",
+      "timerSeconds": 7200,
+      "tip": null,
+      "tipFil": null
+    }
+  ],
+  "todo": ["verify origin", "review Filipino text with a native speaker"]
+}

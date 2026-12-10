@@ -11,12 +11,18 @@
     {
       "problem": "The dough is too sticky to roll.",
       "cause": "Not enough powdered milk for your brand.",
-      "fix": "Knead in more powdered milk, a tablespoon at a time."
+      "fix": "Knead in more powdered milk, a tablespoon at a time.",
+      "problemFil": "Masyadong malagkit para irolyo.",
+      "causeFil": "Kulang ang powdered milk para sa brand mo.",
+      "fixFil": "Masahin kasama ang dagdag na powdered milk, paisa-isang kutsara."
     },
     {
       "problem": "The pastillas crack.",
       "cause": "Too much powdered milk.",
-      "fix": "Knead in a teaspoon of condensed milk until smooth again."
+      "fix": "Knead in a teaspoon of condensed milk until smooth again.",
+      "problemFil": "Nagbibitak ang pastillas.",
+      "causeFil": "Sobra ang powdered milk.",
+      "fixFil": "Masahin kasama ang isang kutsaritang condensed milk hanggang kuminis ulit."
     }
   ],
   "slug": "pastillas-de-leche",
@@ -47,7 +53,8 @@
       "hint": "about 2 tasa",
       "group": null,
       "groupFil": null,
-      "note": "Add gradually; brands absorb differently"
+      "note": "Add gradually; brands absorb differently",
+      "noteFil": "Idagdag nang paunti-unti; iba-iba ang sipsip ng bawat brand"
     },
     {
       "ingredient": "butter",
@@ -56,7 +63,8 @@
       "hint": "1 kutsara",
       "group": null,
       "groupFil": null,
-      "note": "Softened, optional"
+      "note": "Softened, optional",
+      "noteFil": "Pinalambot, opsyonal"
     },
     {
       "ingredient": "white-sugar",
@@ -72,28 +80,40 @@
     {
       "en": "Pour the condensed milk into a bowl and add the butter.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Ibuhos ang condensed milk sa mangkok at idagdag ang mantikilya.",
+      "tipFil": null
     },
     {
       "en": "Add the powdered milk a little at a time, mixing with a spatula and then your hands, until you have a smooth dough that is no longer sticky.",
       "timerSeconds": null,
-      "tip": "Brands differ. Stop adding milk once the dough holds its shape."
+      "tip": "Brands differ. Stop adding milk once the dough holds its shape.",
+      "fil": "Idagdag ang powdered milk nang paunti-unti, haluin sa spatula at saka sa kamay, hanggang maging makinis na masa na hindi na malagkit.",
+      "tipFil": "Iba-iba ang brand. Tumigil sa pagdagdag ng gatas kapag kaya na ng masa ang hugis nito."
     },
     {
       "en": "Cover and chill so the dough firms up and is easier to shape.",
       "timerSeconds": 1800,
-      "tip": null
+      "tip": null,
+      "fil": "Takpan at palamigin para tumigas ang masa at mas madaling hubugin.",
+      "tipFil": null
     },
     {
       "en": "Pinch off about 1 tablespoon and roll into a small log. Repeat with the rest.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Kumurot ng mga isang kutsara at irolyo nang pahaba. Ulitin sa natitirang masa.",
+      "tipFil": null
     },
     {
       "en": "Roll each log in sugar. Wrap in small squares of paper or cellophane, twisting the ends.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Igulong ang bawat isa sa asukal. Balutin sa maliliit na parisukat na papel o cellophane at pilipitin ang mga dulo.",
+      "tipFil": null
     }
   ],
-  "todo": ["verify origin"]
+  "todo": ["verify origin", "review Filipino text with a native speaker"],
+  "shortDescriptionFil": "Malambot na pastillas na natutunaw sa bibig, ginulong sa asukal at binalot sa papel.",
+  "originStoryFil": "Malapit ang pastillas de leche sa Bulacan, kung saan paborito itong pasalubong. Sa mga lumang resipe, dahan-dahang pinakukuluan ang sariwang gatas ng kalabaw kasama ang asukal. Condensed at powdered milk ang gamit dito para kahit sino ay makagawa, saan man."
 }

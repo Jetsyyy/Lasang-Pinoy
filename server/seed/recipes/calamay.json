@@ -11,7 +11,10 @@
     {
       "problem": "It is grainy.",
       "cause": "The heat was too high, so the sugar caught before the flour cooked.",
-      "fix": "Keep the heat low and stir constantly through the whole cooking time."
+      "fix": "Keep the heat low and stir constantly through the whole cooking time.",
+      "problemFil": "Magaspang ang tekstura.",
+      "causeFil": "Masyadong malakas ang apoy kaya nasunog ang asukal bago maluto ang harina.",
+      "fixFil": "Panatilihing mahina ang apoy at patuloy na haluin sa buong pagluluto."
     }
   ],
   "slug": "calamay",
@@ -60,35 +63,52 @@
       "hint": "1½ tasa",
       "group": null,
       "groupFil": null,
-      "note": "Packed"
+      "note": "Packed",
+      "noteFil": "Siksik"
     }
   ],
   "steps": [
     {
       "en": "Mix the glutinous rice flour and water into a smooth, lump-free slurry.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Paghaluin ang galapong at tubig hanggang makinis at walang buo-buo.",
+      "tipFil": null
     },
     {
       "en": "Heat the coconut milk and brown sugar in a wide, heavy pan until the sugar dissolves.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Painitin ang gata at asukal na pula sa malapad at makapal na kawali hanggang matunaw ang asukal.",
+      "tipFil": null
     },
     {
       "en": "Lower the heat and pour in the slurry, stirring constantly.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Hinaan ang apoy at ibuhos ang galapong, habang patuloy na hinahalo.",
+      "tipFil": null
     },
     {
       "en": "Keep cooking over low heat, stirring and folding, until very thick, dark and glossy, and it comes away from the pan in one mass.",
       "timerSeconds": 3600,
-      "tip": "This takes time and arm strength. Share the stirring!"
+      "tip": "This takes time and arm strength. Share the stirring!",
+      "fil": "Ituloy ang pagluluto sa mahinang apoy, habang hinahalo at tinitiklop, hanggang maging napakalapot, maitim at makintab, at humiwalay na sa kawali nang buo.",
+      "tipFil": "Matagal ito at nakakangawit. Maghalinhinan sa paghalo!"
     },
     {
       "en": "Spoon into a greased dish or clean coconut shells and let it cool.",
       "timerSeconds": 3600,
-      "tip": null
+      "tip": null,
+      "fil": "Isandok sa pinahiran ng mantika na lalagyan o sa malinis na bao at hayaang lumamig.",
+      "tipFil": null
     }
   ],
-  "todo": ["verify origin", "check ratios with a Bohol calamay recipe"]
+  "todo": [
+    "verify origin",
+    "check ratios with a Bohol calamay recipe",
+    "review Filipino text with a native speaker"
+  ],
+  "shortDescriptionFil": "Malapot, malagkit at makintab na kakanin mula sa malagkit, gata at asukal na pula.",
+  "originStoryFil": "Ang calamay ay kilalang delicacy ng Bohol, na tradisyunal na inilalagay sa bao ng niyog na tinatakpan ng pulang tape at binibili bilang pasalubong."
 }

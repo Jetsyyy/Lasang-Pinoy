@@ -11,7 +11,10 @@
     {
       "problem": "The filling leaks out when I roll it.",
       "cause": "The edges weren't sealed, or the dough was rolled too thin too fast.",
-      "fix": "Pinch the seam firmly, place it seam-side down and roll gently from the centre outwards."
+      "fix": "Pinch the seam firmly, place it seam-side down and roll gently from the centre outwards.",
+      "problemFil": "Lumalabas ang palaman kapag nirorolyo.",
+      "causeFil": "Hindi naisara ang gilid, o masyadong mabilis at manipis ang pag-roll.",
+      "fixFil": "Kurutin nang mahigpit ang dugtungan, ilagay itong nasa ilalim, at marahang i-roll mula gitna palabas."
     }
   ],
   "slug": "piaya",
@@ -103,28 +106,40 @@
     {
       "en": "Mix the flour and salt, rub in the shortening, then add the water and knead into a soft dough. Cover and rest.",
       "timerSeconds": 900,
-      "tip": null
+      "tip": null,
+      "fil": "Paghaluin ang harina at asin, ihalo ang shortening, saka idagdag ang tubig at masahin hanggang maging malambot na masa. Takpan at pahingahin.",
+      "tipFil": null
     },
     {
       "en": "Mix the muscovado, flour and water into a damp, sandy filling.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Paghaluin ang muscovado, harina at tubig hanggang maging mamasa-masa at parang buhangin na palaman.",
+      "tipFil": null
     },
     {
       "en": "Divide the dough into 10 balls. Flatten each, add a spoonful of filling, pinch closed and roll out into a thin disc.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Hatiin ang masa sa 10 bola. Lapadan ang bawat isa, lagyan ng isang kutsarang palaman, kurutin pasara at i-roll nang manipis.",
+      "tipFil": null
     },
     {
       "en": "Brush one side lightly with water and press into the sesame seeds.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Pahiran nang bahagya ng tubig ang isang panig at idiin sa linga.",
+      "tipFil": null
     },
     {
       "en": "Cook on a dry pan over medium-low heat until both sides are lightly browned and the filling has melted.",
       "timerSeconds": 360,
-      "tip": "About 3 minutes per side. Press gently with a spatula."
+      "tip": "About 3 minutes per side. Press gently with a spatula.",
+      "fil": "Lutuin sa tuyong kawali sa katamtaman-hanggang-mahinang apoy hanggang bahagyang pumula ang magkabilang panig at matunaw ang palaman.",
+      "tipFil": "Mga 3 minuto bawat panig. Diinan nang marahan ng spatula."
     }
   ],
-  "todo": ["verify origin"]
+  "todo": ["verify origin", "review Filipino text with a native speaker"],
+  "shortDescriptionFil": "Lapad at patong-patong na piaya na may palamang tinunaw na muscovado at binudburan ng linga.",
+  "originStoryFil": "Malapit ang piaya sa Negros Occidental, isang malaking probinsyang gumagawa ng asukal, at paboritong pasalubong ito mula sa Bacolod. Muscovado ang palaman, ang maitim at hindi pinong asukal na kilala sa rehiyon."
 }

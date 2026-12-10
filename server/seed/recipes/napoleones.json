@@ -27,7 +27,8 @@
       "hint": null,
       "group": "For the pastry",
       "groupFil": "Para sa pastry",
-      "note": "Thawed in the fridge"
+      "note": "Thawed in the fridge",
+      "noteFil": "Tinunaw sa loob ng ref"
     },
     {
       "ingredient": "fresh-milk",
@@ -106,33 +107,47 @@
     {
       "en": "Heat the oven to 200°C (400°F). Roll the puff pastry into two equal sheets, prick all over with a fork and bake until puffed and golden.",
       "timerSeconds": 1200,
-      "tip": null
+      "tip": null,
+      "fil": "Painitin ang oven sa 200°C (400°F). I-roll ang puff pastry sa dalawang pantay na piraso, tusukin ng tinidor sa buong ibabaw at lutuin hanggang umalsa at maging golden.",
+      "tipFil": null
     },
     {
       "en": "Whisk the yolks, sugar and cornstarch. Heat the milk until steaming, then slowly whisk it into the yolks.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Batihin ang pula ng itlog, asukal at cornstarch. Painitin ang gatas hanggang umusok, saka dahan-dahang ibuhos sa itlog habang binabati.",
+      "tipFil": null
     },
     {
       "en": "Return to the pan and cook over medium heat, whisking, until thick. Off the heat, stir in the butter and vanilla.",
       "timerSeconds": 300,
-      "tip": null
+      "tip": null,
+      "fil": "Ibalik sa kawali at lutuin sa katamtamang apoy, habang binabati, hanggang lumapot. Alisin sa apoy at ihalo ang mantikilya at vanilla.",
+      "tipFil": null
     },
     {
       "en": "Cover the custard with plastic touching its surface and let it cool.",
       "timerSeconds": 1800,
-      "tip": null
+      "tip": null,
+      "fil": "Takpan ang custard ng plastik na nakadikit sa ibabaw nito at hayaang lumamig.",
+      "tipFil": null
     },
     {
       "en": "Spread the custard over one pastry sheet and place the second on top.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Ikalat ang custard sa isang pastry at ipatong ang ikalawa sa ibabaw.",
+      "tipFil": null
     },
     {
       "en": "Mix the powdered sugar and water into a thick glaze and spread it over the top. Let it set, then slice with a serrated knife.",
       "timerSeconds": 1800,
-      "tip": null
+      "tip": null,
+      "fil": "Paghaluin ang powdered sugar at tubig para maging malapot na glaze at ikalat sa ibabaw. Hayaang tumigas, saka hiwain gamit ang may-ngiping kutsilyo.",
+      "tipFil": null
     }
   ],
-  "todo": ["verify origin"]
+  "todo": ["verify origin", "review Filipino text with a native speaker"],
+  "shortDescriptionFil": "Malutong na puff pastry na may patong ng vanilla custard at matamis na glaze sa ibabaw.",
+  "originStoryFil": "Ang napoleones ay sikat na pastry sa Negros Occidental, at madalas kasama sa mga pasalubong ng probinsya. Ito ang Pilipinong bersyon ng patong-patong na puff pastry na kilala sa ibang lugar bilang mille-feuille."
 }

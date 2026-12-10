@@ -11,12 +11,18 @@
     {
       "problem": "My filling is runny when I slice the pie.",
       "cause": "The filling was not cooked long enough to thicken, or the pie was sliced while hot.",
-      "fix": "Cook the filling until it coats a spoon thickly, and cool the baked pie for at least an hour."
+      "fix": "Cook the filling until it coats a spoon thickly, and cool the baked pie for at least an hour.",
+      "problemFil": "Malabnaw ang palaman kapag hiniwa ang pie.",
+      "causeFil": "Hindi naluto nang sapat ang palaman para lumapot, o hiniwa habang mainit pa.",
+      "fixFil": "Lutuin ang palaman hanggang makapal itong kumapit sa kutsara, at palamigin ang pie nang kahit isang oras."
     },
     {
       "problem": "The bottom crust is soggy.",
       "cause": "Hot filling went into the crust, or the oven was not hot enough.",
-      "fix": "Cool the filling first and bake on the lowest rack so the bottom gets more heat."
+      "fix": "Cool the filling first and bake on the lowest rack so the bottom gets more heat.",
+      "problemFil": "Basa ang crust sa ilalim.",
+      "causeFil": "Mainit na palaman ang inilagay sa crust, o hindi sapat ang init ng oven.",
+      "fixFil": "Palamigin muna ang palaman at lutuin sa pinakamababang rack para mas mainitan ang ilalim."
     }
   ],
   "slug": "buko-pie",
@@ -65,7 +71,8 @@
       "hint": "1 tasa",
       "group": "For the crust",
       "groupFil": "Para sa crust",
-      "note": "Cold, cut into cubes"
+      "note": "Cold, cut into cubes",
+      "noteFil": "Malamig, hiniwa nang pa-cube"
     },
     {
       "ingredient": "water",
@@ -74,7 +81,8 @@
       "hint": "6 kutsara",
       "group": "For the crust",
       "groupFil": "Para sa crust",
-      "note": "Ice-cold"
+      "note": "Ice-cold",
+      "noteFil": "Malamig na malamig"
     },
     {
       "ingredient": "young-coconut",
@@ -83,7 +91,8 @@
       "hint": "3 tasa",
       "group": "For the filling",
       "groupFil": "Para sa palaman",
-      "note": "Cut into thin strips"
+      "note": "Cut into thin strips",
+      "noteFil": "Hiniwa nang maninipis"
     },
     {
       "ingredient": "coconut-water",
@@ -128,50 +137,73 @@
       "hint": null,
       "group": "For brushing",
       "groupFil": "Pampahid",
-      "note": "Beaten"
+      "note": "Beaten",
+      "noteFil": "Binati"
     }
   ],
   "steps": [
     {
       "en": "Mix the flour, sugar and salt. Rub in the cold butter with your fingertips until it looks like coarse crumbs with some pea-sized pieces.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Paghaluin ang harina, asukal at asin. Ihalo ang malamig na mantikilya gamit ang dulo ng daliri hanggang maging parang magaspang na mumo na may ilang piraso na kasinlaki ng gisantes.",
+      "tipFil": null
     },
     {
       "en": "Add the ice water a tablespoon at a time and press until the dough just holds together. Split into two discs, wrap and chill.",
       "timerSeconds": 1800,
-      "tip": "Don't knead. Visible bits of butter make a flaky crust."
+      "tip": "Don't knead. Visible bits of butter make a flaky crust.",
+      "fil": "Idagdag ang malamig na tubig nang paisa-isang kutsara at diinan hanggang magdikit ang masa. Hatiin sa dalawang bilog, balutin at palamigin.",
+      "tipFil": "Huwag masahin. Ang nakikitang piraso ng mantikilya ang nagpapa-flaky sa crust."
     },
     {
       "en": "Stir the cornstarch into the coconut water until smooth. Put it in a pan with the evaporated milk and sugar.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Tunawin ang cornstarch sa sabaw ng buko hanggang makinis. Ilagay sa kawali kasama ang evaporated milk at asukal.",
+      "tipFil": null
     },
     {
       "en": "Cook over medium heat, stirring all the time, until thick like pudding. Stir in the coconut strips, then let the filling cool.",
       "timerSeconds": 600,
-      "tip": null
+      "tip": null,
+      "fil": "Lutuin sa katamtamang apoy habang patuloy na hinahalo hanggang lumapot na parang pudding. Ihalo ang ginayat na buko, saka palamigin ang palaman.",
+      "tipFil": null
     },
     {
       "en": "Heat the oven to 190°C (375°F). Roll out one disc and line a 9-inch pie pan. Pour in the cooled filling.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Painitin ang oven sa 190°C (375°F). I-roll ang isang bilog at ilatag sa 9-inch na pie pan. Ibuhos ang pinalamig na palaman.",
+      "tipFil": null
     },
     {
       "en": "Roll out the second disc, lay it on top, seal and crimp the edges, and cut a few slits for steam. Brush with beaten egg.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "I-roll ang ikalawang bilog, itakip sa ibabaw, idikit at kurutin ang mga gilid, at hiwaan nang kaunti para makalabas ang singaw. Pahiran ng binating itlog.",
+      "tipFil": null
     },
     {
       "en": "Bake until the crust is deep golden.",
       "timerSeconds": 2700,
-      "tip": null
+      "tip": null,
+      "fil": "Lutuin hanggang maging malalim na golden ang crust.",
+      "tipFil": null
     },
     {
       "en": "Let it cool at least an hour so the filling sets before slicing.",
       "timerSeconds": 3600,
-      "tip": null
+      "tip": null,
+      "fil": "Hayaang lumamig nang hindi bababa sa isang oras para tumigas ang palaman bago hiwain.",
+      "tipFil": null
     }
   ],
-  "todo": ["verify origin", "confirm bake time in a home oven"]
+  "todo": [
+    "verify origin",
+    "confirm bake time in a home oven",
+    "review Filipino text with a native speaker"
+  ],
+  "shortDescriptionFil": "Pie na may dalawang patong ng crust at palamang malambot na buko sa malapot at katamtamang tamis na custard.",
+  "originStoryFil": "Ang buko pie ay isa sa pinakakilalang pasalubong mula sa Laguna, at maraming biyaherong dumadaan sa probinsya ang humihinto para bumili. Sagana sa buko ang lugar, kaya ito naging paboritong lokal."
 }

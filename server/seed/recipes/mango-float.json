@@ -1,0 +1,104 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 360,
+  "occasions": ["pasko", "fiesta"],
+  "isFeatured": true,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [],
+  "slug": "mango-float",
+  "nameEn": "Mango Float",
+  "nameFil": "Mango Float",
+  "category": "frozen",
+  "shortDescriptionEn": "No-bake layers of graham crackers, sweet cream and ripe mango, chilled until sliceable.",
+  "shortDescriptionFil": "Patong-patong na graham, matamis na cream at hinog na mangga na hindi kailangang i-bake, pinalamig hanggang mahiwa.",
+  "originStoryEn": "Mango float, also called mango icebox cake, is a no-bake dessert that has become a favourite at Filipino parties and holidays, especially when sweet Philippine mangoes are in season.",
+  "originStoryFil": "Ang mango float, na tinatawag ding mango icebox cake, ay panghimagas na hindi kailangang i-bake at naging paborito sa mga handaang Pilipino at tuwing pista opisyal, lalo na kapag panahon ng matatamis na mangga.",
+  "prepMinutes": 25,
+  "cookMinutes": 0,
+  "baseServings": 9,
+  "difficulty": "easy",
+  "ingredients": [
+    {
+      "ingredient": "all-purpose-cream",
+      "qty": 500,
+      "unit": "ml",
+      "hint": "2 pakete",
+      "group": null,
+      "groupFil": null,
+      "note": "Chilled overnight",
+      "noteFil": "Pinalamig magdamag"
+    },
+    {
+      "ingredient": "condensed-milk",
+      "qty": 390,
+      "unit": "g",
+      "hint": "1 lata",
+      "group": null,
+      "groupFil": null,
+      "note": "Chilled",
+      "noteFil": "Pinalamig"
+    },
+    {
+      "ingredient": "graham-crackers",
+      "qty": 400,
+      "unit": "g",
+      "hint": "2 pakete",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "ripe-mango",
+      "qty": 4,
+      "unit": "piece",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "Large, sliced thinly",
+      "noteFil": "Malalaki, hiniwa nang manipis"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Mix the cold cream and condensed milk until smooth and slightly thick.",
+      "fil": "Paghaluin ang malamig na cream at condensed milk hanggang makinis at bahagyang lumapot.",
+      "timerSeconds": null,
+      "tip": "For a lighter cream, beat the cream alone with a mixer until it holds soft peaks, then fold in the condensed milk.",
+      "tipFil": "Para sa mas magaang na cream, batihin muna ang cream gamit ang mixer hanggang bahagyang tumayo, saka itiklop ang condensed milk."
+    },
+    {
+      "en": "Line the bottom of a 20 cm (8-inch) square dish with graham crackers.",
+      "fil": "Sapinan ng graham ang ilalim ng parisukat na lalagyang 20 cm (8-inch).",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Spread a layer of cream, then a layer of mango slices.",
+      "fil": "Magkalat ng isang patong ng cream, saka isang patong ng hiwang mangga.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Repeat the layers three or four times, ending with cream. Top with crushed graham and a few mango slices.",
+      "fil": "Ulitin ang mga patong nang tatlo o apat na beses, at cream ang huli. Patungan ng dinurog na graham at ilang hiwa ng mangga.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Cover and chill until the crackers soften and it slices neatly. For a firmer cake, freeze it.",
+      "fil": "Takpan at palamigin hanggang lumambot ang graham at malinis itong mahiwa. Para mas matigas, ilagay sa freezer.",
+      "timerSeconds": 21600,
+      "tip": null,
+      "tipFil": null
+    }
+  ],
+  "todo": ["verify origin", "review Filipino text with a native speaker"]
+}

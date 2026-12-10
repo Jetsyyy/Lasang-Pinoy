@@ -1,0 +1,170 @@
+{
+  "localName": null,
+  "province": "negros-oriental",
+  "locality": "Dumaguete City",
+  "restMinutes": 120,
+  "occasions": ["pasko", "fiesta"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "The wafers are chewy.",
+      "problemFil": "Makunat ang wafer.",
+      "cause": "Under-baked or left in humid air.",
+      "causeFil": "Kulang sa luto o nahanginan ng maalinsangang hangin.",
+      "fix": "Bake until fully dry and store them airtight until you assemble.",
+      "fixFil": "Ihurno hanggang tuyo nang husto at itago nang selyado hanggang buuin."
+    }
+  ],
+  "slug": "silvanas",
+  "nameEn": "Silvanas",
+  "nameFil": "Silvanas",
+  "category": "baked",
+  "shortDescriptionEn": "Frozen cookie sandwiches of cashew meringue and buttercream, rolled in fine crumbs.",
+  "shortDescriptionFil": "Frozen na sandwich ng meringue ng kasoy at buttercream, ginulong sa pinong mumo.",
+  "originStoryEn": "Silvanas are made from the same cashew meringue and buttercream as sans rival, shaped into small sandwiches, coated in crumbs and kept frozen. Like sans rival, they are strongly associated with Dumaguete, where they are a sought-after pasalubong.",
+  "originStoryFil": "Gawa ang silvanas sa parehong meringue ng kasoy at buttercream ng sans rival, hinubog nang maliliit na sandwich, binalutan ng mumo at itinatago sa freezer. Gaya ng sans rival, malapit ito sa Dumaguete, kung saan hinahanap-hanap itong pasalubong.",
+  "prepMinutes": 60,
+  "cookMinutes": 30,
+  "baseServings": 20,
+  "difficulty": "hard",
+  "ingredients": [
+    {
+      "ingredient": "egg-white",
+      "qty": 5,
+      "unit": "piece",
+      "hint": null,
+      "group": "For the meringue",
+      "groupFil": "Para sa meringue",
+      "note": "Room temperature",
+      "noteFil": "Nasa temperatura ng kuwarto"
+    },
+    {
+      "ingredient": "cream-of-tartar",
+      "qty": 1,
+      "unit": "g",
+      "hint": "¼ kutsarita",
+      "group": "For the meringue",
+      "groupFil": "Para sa meringue",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 150,
+      "unit": "g",
+      "hint": "¾ tasa",
+      "group": "For the meringue",
+      "groupFil": "Para sa meringue",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "cashew-nuts",
+      "qty": 150,
+      "unit": "g",
+      "hint": "1 tasa",
+      "group": "For the meringue",
+      "groupFil": "Para sa meringue",
+      "note": "Toasted and finely ground",
+      "noteFil": "Tinosta at pinong giniling"
+    },
+    {
+      "ingredient": "egg-yolk",
+      "qty": 5,
+      "unit": "piece",
+      "hint": null,
+      "group": "For the buttercream",
+      "groupFil": "Para sa buttercream",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 150,
+      "unit": "g",
+      "hint": "¾ tasa",
+      "group": "For the buttercream",
+      "groupFil": "Para sa buttercream",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "water",
+      "qty": 60,
+      "unit": "ml",
+      "hint": "¼ tasa",
+      "group": "For the buttercream",
+      "groupFil": "Para sa buttercream",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "butter",
+      "qty": 225,
+      "unit": "g",
+      "hint": "1 tasa",
+      "group": "For the buttercream",
+      "groupFil": "Para sa buttercream",
+      "note": "Softened",
+      "noteFil": "Pinalambot"
+    },
+    {
+      "ingredient": "graham-crackers",
+      "qty": 120,
+      "unit": "g",
+      "hint": "1 tasa",
+      "group": "For the coating",
+      "groupFil": "Pambalot",
+      "note": "Crushed very fine",
+      "noteFil": "Pinong dinurog"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Heat the oven to 150°C (300°F) and line two trays with baking paper.",
+      "fil": "Painitin ang oven sa 150°C (300°F) at lagyan ng baking paper ang dalawang tray.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Beat the egg whites and cream of tartar until foamy, add the sugar gradually and beat to stiff, glossy peaks. Fold in the ground cashews.",
+      "fil": "Batihin ang puti ng itlog at cream of tartar hanggang bumula, idagdag ang asukal nang paunti-unti at batihin hanggang tumayo at kumintab. Itiklop ang giniling na kasoy.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Pipe or spread into ovals about 6 cm long and bake until dry and crisp. Cool in the turned-off oven.",
+      "fil": "I-pipe o ikalat nang pahaba na mga 6 cm at ihurno hanggang tuyo at malutong. Palamigin sa loob ng nakapatay na oven.",
+      "timerSeconds": 1800,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "For the buttercream, boil the sugar and water to the thread stage (about 112°C). Beat the yolks and pour in the syrup in a thin stream while beating, then beat in the butter until fluffy.",
+      "fil": "Para sa buttercream, pakuluan ang asukal at tubig hanggang bumuo ng sinulid (mga 112°C). Batihin ang pula ng itlog at ibuhos nang pa-manipis na agos ang arnibal habang binabati, saka batihin kasama ang mantikilya hanggang malambot.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Sandwich two wafers with buttercream, then cover the whole sandwich in a thin layer of buttercream.",
+      "fil": "Pagdikitin ang dalawang wafer gamit ang buttercream, saka balutan ang buong sandwich ng manipis na patong ng buttercream.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Roll in the fine crumbs and freeze until firm. Keep frozen and serve cold.",
+      "fil": "Igulong sa pinong mumo at ilagay sa freezer hanggang tumigas. Itago sa freezer at ihain nang malamig.",
+      "timerSeconds": 7200,
+      "tip": "Traditional silvanas use crumbs of baked cookies or meringue; fine graham crumbs are an easy substitute.",
+      "tipFil": "Mumo ng biskwit o meringue ang gamit sa tradisyunal na silvanas; madaling pamalit ang pinong mumo ng graham."
+    }
+  ],
+  "todo": ["verify origin", "review Filipino text with a native speaker"]
+}

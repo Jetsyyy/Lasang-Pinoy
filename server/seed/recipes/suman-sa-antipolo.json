@@ -11,7 +11,10 @@
     {
       "problem": "The rice is still hard in the middle.",
       "cause": "Not boiled long enough, or the water dropped below the suman.",
-      "fix": "Keep them covered with water and boil for another 15–20 minutes."
+      "fix": "Keep them covered with water and boil for another 15–20 minutes.",
+      "problemFil": "Matigas pa ang malagkit sa gitna.",
+      "causeFil": "Hindi napakuluan nang sapat, o bumaba ang tubig sa ilalim ng suman.",
+      "fixFil": "Panatilihing lubog sa tubig at pakuluan pa nang 15–20 minuto."
     }
   ],
   "slug": "suman-sa-antipolo",
@@ -33,7 +36,8 @@
       "hint": "2½ tasa",
       "group": null,
       "groupFil": null,
-      "note": "Soaked"
+      "note": "Soaked",
+      "noteFil": "Ibinabad"
     },
     {
       "ingredient": "coconut-milk",
@@ -60,7 +64,8 @@
       "hint": null,
       "group": null,
       "groupFil": null,
-      "note": "About 20 × 25 cm each, wilted"
+      "note": "About 20 × 25 cm each, wilted",
+      "noteFil": "Mga 20 × 25 cm bawat isa, nilanta"
     },
     {
       "ingredient": "white-sugar",
@@ -69,43 +74,59 @@
       "hint": null,
       "group": "For serving",
       "groupFil": "Pang-sawsaw",
-      "note": "To taste"
+      "note": "To taste",
+      "noteFil": "Ayon sa panlasa"
     }
   ],
   "steps": [
     {
       "en": "Rinse the glutinous rice and soak it in water.",
       "timerSeconds": 7200,
-      "tip": null
+      "tip": null,
+      "fil": "Hugasan ang malagkit at ibabad sa tubig.",
+      "tipFil": null
     },
     {
       "en": "Drain the rice. Cook it with the coconut milk and salt over medium-low heat, stirring, until the liquid is absorbed and the rice is half-cooked.",
       "timerSeconds": 900,
-      "tip": "It will finish cooking inside the leaves."
+      "tip": "It will finish cooking inside the leaves.",
+      "fil": "Patuluin ang bigas. Lutuin kasama ang gata at asin sa katamtaman-hanggang-mahinang apoy, habang hinahalo, hanggang masipsip ang sabaw at kalahating luto ang bigas.",
+      "tipFil": "Matatapos itong maluto sa loob ng dahon."
     },
     {
       "en": "Pass the banana leaves over a flame or hot pan until soft and shiny so they fold without tearing.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Idaan ang dahon ng saging sa apoy o mainit na kawali hanggang lumambot at kumintab para matupi nang hindi napupunit.",
+      "tipFil": null
     },
     {
       "en": "Put about 3 tablespoons of rice on each leaf, roll tightly and fold the ends under. Tie the rolls in pairs with string.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Maglagay ng mga 3 kutsarang malagkit sa bawat dahon, irolyo nang mahigpit at itupi ang mga dulo sa ilalim. Talian nang pares-pares.",
+      "tipFil": null
     },
     {
       "en": "Arrange in a pot, cover with water and boil until the rice is fully soft. Add hot water if the level drops.",
       "timerSeconds": 3600,
-      "tip": null
+      "tip": null,
+      "fil": "Ihanay sa kaldero, lagyan ng tubig hanggang matakpan at pakuluan hanggang lumambot nang husto ang malagkit. Dagdagan ng mainit na tubig kapag bumaba.",
+      "tipFil": null
     },
     {
       "en": "Drain and let cool slightly. Serve with sugar, or with ripe mango.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Patuluin at palamigin nang kaunti. Ihain kasama ang asukal o hinog na mangga.",
+      "tipFil": null
     }
   ],
   "todo": [
     "verify origin",
-    "traditional wrapper is buri/ibus palm leaves — confirm with an Antipolo source"
-  ]
+    "traditional wrapper is buri/ibus palm leaves — confirm with an Antipolo source",
+    "review Filipino text with a native speaker"
+  ],
+  "shortDescriptionFil": "Malagkit na niluto sa gata, binalot sa dahon at pinakuluan hanggang lumambot at lumagkit.",
+  "originStoryFil": "Kilala ang Antipolo sa Rizal sa suman nito, na madalas binibili ng mga bisita bilang pasalubong. Sa tradisyon, binabalot ito sa dahon ng palma na nagbibigay ng banayad na bango. Dahon ng saging ang madaling pamalit sa bahay."
 }

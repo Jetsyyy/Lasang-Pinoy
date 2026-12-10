@@ -11,7 +11,10 @@
     {
       "problem": "They crack when I roll them.",
       "cause": "They cooled before rolling.",
-      "fix": "Bake fewer at a time and roll each one straight out of the oven."
+      "fix": "Bake fewer at a time and roll each one straight out of the oven.",
+      "problemFil": "Nababasag kapag nirorolyo.",
+      "causeFil": "Lumamig na bago irolyo.",
+      "fixFil": "Kaunti lang ang lutuin bawat salang at irolyo agad pagkalabas sa oven."
     }
   ],
   "slug": "barquillos",
@@ -33,7 +36,8 @@
       "hint": null,
       "group": null,
       "groupFil": null,
-      "note": "Room temperature"
+      "note": "Room temperature",
+      "noteFil": "Nasa temperatura ng kuwarto"
     },
     {
       "ingredient": "white-sugar",
@@ -60,7 +64,8 @@
       "hint": "¼ tasa",
       "group": null,
       "groupFil": null,
-      "note": "Melted and cooled"
+      "note": "Melted and cooled",
+      "noteFil": "Tinunaw at pinalamig"
     },
     {
       "ingredient": "vanilla-extract",
@@ -76,28 +81,44 @@
     {
       "en": "Heat the oven to 180°C (350°F) and line a tray with baking paper.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Painitin ang oven sa 180°C (350°F) at lagyan ng baking paper ang tray.",
+      "tipFil": null
     },
     {
       "en": "Whisk the egg whites and sugar until foamy, then stir in the flour, melted butter and vanilla to make a smooth, thin batter.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Batihin ang puti ng itlog at asukal hanggang bumula, saka ihalo ang harina, tinunaw na mantikilya at vanilla para makagawa ng makinis at malabnaw na batter.",
+      "tipFil": null
     },
     {
       "en": "Spread a teaspoon of batter into a very thin 10 cm circle. Bake only 2 or 3 at a time.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Ikalat ang isang kutsaritang batter nang napakanipis, mga 10 cm ang lapad. Dalawa o tatlo lang ang lutuin bawat salang.",
+      "tipFil": null
     },
     {
       "en": "Bake until the edges are golden.",
       "timerSeconds": 420,
-      "tip": null
+      "tip": null,
+      "fil": "Lutuin hanggang maging golden ang mga gilid.",
+      "tipFil": null
     },
     {
       "en": "Working fast, lift each one and roll it around a wooden spoon handle. Let it cool on the handle until crisp.",
       "timerSeconds": null,
-      "tip": "They harden in seconds. If they do, return them to the oven for 30 seconds."
+      "tip": "They harden in seconds. If they do, return them to the oven for 30 seconds.",
+      "fil": "Mabilis na iangat ang bawat isa at irolyo sa hawakan ng sandok na kahoy. Hayaang lumamig sa hawakan hanggang lumutong.",
+      "tipFil": "Tumitigas ito sa loob ng ilang segundo. Kapag tumigas na, ibalik sa oven nang 30 segundo."
     }
   ],
-  "todo": ["verify origin", "home-oven adaptation; confirm against a traditional Iloilo recipe"]
+  "todo": [
+    "verify origin",
+    "home-oven adaptation; confirm against a traditional Iloilo recipe",
+    "review Filipino text with a native speaker"
+  ],
+  "shortDescriptionFil": "Manipis at malutong na barquillos na may banayad na lasa ng mantikilya at vanilla.",
+  "originStoryFil": "Ang barquillos ay malutong na rolyong wafer na kinagigiliwan sa Iloilo at iba pang bahagi ng Kabisayaan, at madalas ibinebenta bilang pasalubong. Sa tradisyon, niluluto ito sa espesyal na plantsa; sa bersyong ito, oven ang gamit."
 }

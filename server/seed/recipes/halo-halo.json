@@ -108,7 +108,8 @@
       "hint": null,
       "group": "Toppings",
       "groupFil": "Pang-ibabaw",
-      "note": "4 small slices"
+      "note": "4 small slices",
+      "noteFil": "4 na maliliit na hiwa"
     },
     {
       "ingredient": "ube-ice-cream",
@@ -117,7 +118,8 @@
       "hint": null,
       "group": "Toppings",
       "groupFil": "Pang-ibabaw",
-      "note": "1 scoop per glass"
+      "note": "1 scoop per glass",
+      "noteFil": "Isang scoop bawat baso"
     },
     {
       "ingredient": "pinipig",
@@ -133,28 +135,40 @@
     {
       "en": "Chill the tall glasses and all the sweetened ingredients.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Palamigin ang matataas na baso at lahat ng matatamis na sahog.",
+      "tipFil": null
     },
     {
       "en": "Divide the saba, beans, nata de coco, kaong, gulaman and langka among the glasses.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Hatiin sa mga baso ang saba, beans, nata de coco, kaong, gulaman at langka.",
+      "tipFil": null
     },
     {
       "en": "Pack shaved ice on top, mounding it above the rim.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Siksikin ng kinayod na yelo sa ibabaw, hanggang lumampas sa labi ng baso.",
+      "tipFil": null
     },
     {
       "en": "Pour milk over the ice.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Buhusan ng gatas ang yelo.",
+      "tipFil": null
     },
     {
       "en": "Top with ube halaya, a slice of leche flan, a scoop of ice cream and pinipig. Serve right away with a long spoon.",
       "timerSeconds": null,
-      "tip": "Halo-halo literally means 'mix-mix', so mix before eating."
+      "tip": "Halo-halo literally means 'mix-mix', so mix before eating.",
+      "fil": "Patungan ng ube halaya, isang hiwa ng leche flan, isang scoop ng ice cream at pinipig. Ihain agad kasama ang mahabang kutsara.",
+      "tipFil": "Halo-halo nga ang pangalan, kaya haluin muna bago kainin."
     }
   ],
-  "todo": ["verify origin"]
+  "todo": ["verify origin", "review Filipino text with a native speaker"],
+  "shortDescriptionFil": "Kinayod na yelo na pinatungan ng matatamis na beans, prutas, gulaman, leche flan at ube, saka gatas at ice cream. Haluin ang lahat bago kainin.",
+  "originStoryFil": "Ang halo-halo ang panghimagas ng tag-init sa Pilipinas, mula sa mga tindahan sa tabing-daan hanggang sa mga restawran sa buong bansa, at bawat pamilya ay may sariling paboritong timpla ng sahog."
 }

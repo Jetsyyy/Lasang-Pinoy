@@ -11,7 +11,10 @@
     {
       "problem": "My espasol is too soft to shape.",
       "cause": "The dough was not cooked long enough.",
-      "fix": "Return it to the pan and keep stirring over low heat until it is stiff and pulls away cleanly."
+      "fix": "Return it to the pan and keep stirring over low heat until it is stiff and pulls away cleanly.",
+      "problemFil": "Masyadong malambot para hubugin.",
+      "causeFil": "Hindi naluto nang sapat ang masa.",
+      "fixFil": "Ibalik sa kawali at haluin pa sa mahinang apoy hanggang tumigas at malinis na humiwalay sa kawali."
     }
   ],
   "slug": "espasol",
@@ -33,7 +36,8 @@
       "hint": "2 tasa",
       "group": "For the dough",
       "groupFil": "Para sa masa",
-      "note": "Toasted"
+      "note": "Toasted",
+      "noteFil": "Tinosta"
     },
     {
       "ingredient": "coconut-milk",
@@ -60,7 +64,8 @@
       "hint": "1 tasa",
       "group": null,
       "groupFil": null,
-      "note": "Finely shredded"
+      "note": "Finely shredded",
+      "noteFil": "Pinong ginadgad"
     },
     {
       "ingredient": "vanilla-extract",
@@ -69,7 +74,8 @@
       "hint": "1 kutsarita",
       "group": null,
       "groupFil": null,
-      "note": "Optional"
+      "note": "Optional",
+      "noteFil": "Opsyonal"
     },
     {
       "ingredient": "glutinous-rice-flour",
@@ -78,40 +84,59 @@
       "hint": "1 tasa",
       "group": "For dusting",
       "groupFil": "Pang-alikabok",
-      "note": "Toasted"
+      "note": "Toasted",
+      "noteFil": "Tinosta"
     }
   ],
   "steps": [
     {
       "en": "Toast all the glutinous rice flour in a dry pan over low heat, stirring all the time, until it smells nutty and turns light beige. Set aside one portion for dusting.",
       "timerSeconds": 900,
-      "tip": "Keep the heat low. Flour scorches quickly."
+      "tip": "Keep the heat low. Flour scorches quickly.",
+      "fil": "Tostahin ang lahat ng malagkit na harina sa tuyong kawali sa mahinang apoy, habang patuloy na hinahalo, hanggang bumango at maging mapusyaw na beige. Itabi ang isang bahagi para pambudbod.",
+      "tipFil": "Panatilihing mahina ang apoy. Madaling masunog ang harina."
     },
     {
       "en": "In a wide pan, simmer the coconut milk, sugar and shredded young coconut until the sugar dissolves.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Sa malapad na kawali, pakuluan nang mahina ang gata, asukal at ginadgad na buko hanggang matunaw ang asukal.",
+      "tipFil": null
     },
     {
       "en": "Add the toasted flour for the dough a little at a time, stirring hard to keep it smooth.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Idagdag nang paunti-unti ang tinostang harina para sa masa, habang mabilis na hinahalo para manatiling makinis.",
+      "tipFil": null
     },
     {
       "en": "Keep cooking and folding over low heat until it becomes a thick, sticky dough that pulls away from the pan. Stir in the vanilla.",
       "timerSeconds": 900,
-      "tip": null
+      "tip": null,
+      "fil": "Ituloy ang pagluluto at pagtiklop sa mahinang apoy hanggang maging malapot at malagkit na masa na humihiwalay sa kawali. Ihalo ang vanilla.",
+      "tipFil": null
     },
     {
       "en": "Dust a board with toasted flour. Turn out the dough, let it cool enough to handle, then roll into logs about 2 cm thick.",
       "timerSeconds": 1800,
-      "tip": null
+      "tip": null,
+      "fil": "Budburan ng tinostang harina ang sangkalan. Ilipat ang masa, hayaang lumamig nang kaunti para mahawakan, saka irolyo nang mga 2 cm ang kapal.",
+      "tipFil": null
     },
     {
       "en": "Roll the logs in more toasted flour and cut into 8 cm pieces.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Igulong sa iba pang tinostang harina at hiwain nang tig-8 cm.",
+      "tipFil": null
     }
   ],
-  "todo": ["verify origin", "check flour amount against a Laguna family recipe"]
+  "todo": [
+    "verify origin",
+    "check flour amount against a Laguna family recipe",
+    "review Filipino text with a native speaker"
+  ],
+  "shortDescriptionFil": "Malambot at makunat na espasol mula sa tinostang galapong na niluto sa gata at buko, binudburan pa ng tinostang harina.",
+  "originStoryFil": "Ang espasol ay klasikong kakanin ng Laguna, na madalas ibinebenta katabi ng buko pie bilang pasalubong. Ang malambot at mapulbos nitong balot ay mula sa malagkit na harinang tinosta hanggang bahagyang maging golden."
 }

@@ -1,0 +1,162 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 30,
+  "occasions": ["merienda", "everyday"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "My kutsinta is bitter.",
+      "problemFil": "Mapait ang kutsinta ko.",
+      "cause": "Too much lye water.",
+      "causeFil": "Sobra ang lihiya.",
+      "fix": "Measure the lye water with a proper measuring spoon, level, not heaped.",
+      "fixFil": "Sukatin ang lihiya gamit ang tamang panukat na kutsara, kapantay, hindi lampas."
+    },
+    {
+      "problem": "It stuck to the moulds.",
+      "problemFil": "Dumikit sa hulmahan.",
+      "cause": "It was unmoulded while still warm.",
+      "causeFil": "Hinango habang mainit pa.",
+      "fix": "Cool completely; run a thin knife around the edge.",
+      "fixFil": "Palamigin nang husto; padaanan ng manipis na kutsilyo ang gilid."
+    }
+  ],
+  "slug": "kutsinta",
+  "nameEn": "Kutsinta",
+  "nameFil": "Kutsinta",
+  "category": "steamed",
+  "shortDescriptionEn": "Chewy, amber steamed rice cakes topped with fresh grated coconut.",
+  "shortDescriptionFil": "Makunat at kulay-amber na kutsinta na pinasingawan at pinatungan ng sariwang kinayod na niyog.",
+  "originStoryEn": "Kutsinta is one of the everyday kakanin sold by vendors and in markets across the Philippines. Its bouncy texture comes from a small amount of lye water, and its colour from brown sugar and annatto.",
+  "originStoryFil": "Ang kutsinta ay isa sa mga pang-araw-araw na kakaning ibinebenta ng mga naglalako at sa palengke sa buong Pilipinas. Ang malambot at makunat nitong tekstura ay mula sa kaunting lihiya, at ang kulay nito ay mula sa asukal na pula at atsuete.",
+  "prepMinutes": 15,
+  "cookMinutes": 40,
+  "baseServings": 24,
+  "difficulty": "easy",
+  "ingredients": [
+    {
+      "ingredient": "all-purpose-flour",
+      "qty": 125,
+      "unit": "g",
+      "hint": "1 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "tapioca-starch",
+      "qty": 70,
+      "unit": "g",
+      "hint": "½ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "brown-sugar",
+      "qty": 220,
+      "unit": "g",
+      "hint": "1 tasa, siksik",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "annatto-powder",
+      "qty": 2,
+      "unit": "g",
+      "hint": "1 kutsarita",
+      "group": null,
+      "groupFil": null,
+      "note": "Optional, for colour",
+      "noteFil": "Opsyonal, pangkulay"
+    },
+    {
+      "ingredient": "water",
+      "qty": 600,
+      "unit": "ml",
+      "hint": "2½ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "lye-water",
+      "qty": 5,
+      "unit": "ml",
+      "hint": "1 kutsarita",
+      "group": null,
+      "groupFil": null,
+      "note": "Measure exactly",
+      "noteFil": "Sukating mabuti"
+    },
+    {
+      "ingredient": "grated-coconut",
+      "qty": 120,
+      "unit": "g",
+      "hint": "1½ tasa",
+      "group": "For serving",
+      "groupFil": "Pang-hain",
+      "note": null,
+      "noteFil": null
+    }
+  ],
+  "steps": [
+    {
+      "en": "Mix the flour, tapioca starch, brown sugar and annatto powder in a bowl.",
+      "fil": "Paghaluin sa mangkok ang harina, tapioca starch, asukal na pula at atsuete.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Pour in the water and stir until the sugar dissolves and there are no lumps. Strain the mixture.",
+      "fil": "Ibuhos ang tubig at haluin hanggang matunaw ang asukal at walang buo-buo. Salain ang timpla.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Stir in the lye water.",
+      "fil": "Ihalo ang lihiya.",
+      "timerSeconds": null,
+      "tip": "Lye water is strongly alkaline. Keep it away from children, don't let it touch your skin, and never add more than the recipe says: too much makes kutsinta bitter.",
+      "tipFil": "Matapang na alkaline ang lihiya. Ilayo sa mga bata, huwag hayaang dumikit sa balat, at huwag lalampas sa nakasaad: ang sobra ay nagpapapait sa kutsinta."
+    },
+    {
+      "en": "Pour into greased small moulds, about three-quarters full.",
+      "fil": "Ibuhos sa pinahiran ng mantika na maliliit na hulmahan, mga tatlong-kapat ang puno.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Steam over medium heat until firm and springy. Cover the lid with a cloth so water doesn't drip in.",
+      "fil": "Pasingawan sa katamtamang apoy hanggang buo at bumabalik kapag diniinan. Balutan ng tela ang takip para hindi tumulo ang tubig.",
+      "timerSeconds": 2400,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Let them cool completely before unmoulding, then top with grated coconut.",
+      "fil": "Hayaang lumamig nang husto bago hanguin sa hulmahan, saka patungan ng kinayod na niyog.",
+      "timerSeconds": 1800,
+      "tip": null,
+      "tipFil": null
+    }
+  ],
+  "todo": [
+    "verify origin",
+    "review Filipino text with a native speaker",
+    "confirm lye water amount in a test cook"
+  ]
+}

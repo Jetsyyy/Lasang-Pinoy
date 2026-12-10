@@ -1,0 +1,114 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 0,
+  "occasions": ["merienda", "everyday"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [],
+  "slug": "taho",
+  "nameEn": "Taho",
+  "nameFil": "Taho",
+  "category": "minatamis",
+  "shortDescriptionEn": "Warm silken tofu with brown-sugar arnibal and chewy sago pearls.",
+  "shortDescriptionFil": "Mainit na malambot na tokwa na may arnibal at makunat na sago.",
+  "originStoryEn": "Taho is a morning street snack sold by vendors called magtataho, who carry two buckets on a pole and call out 'Tahooo!' through the neighbourhood. This home version uses store-bought silken tofu.",
+  "originStoryFil": "Ang taho ay meryendang pang-umaga sa kalye na ibinebenta ng magtataho, na may pasang dalawang balde sa pingga at sumisigaw ng 'Tahooo!' sa buong kapitbahayan. Biniling silken tofu ang gamit sa bersyong pambahay na ito.",
+  "prepMinutes": 10,
+  "cookMinutes": 20,
+  "baseServings": 4,
+  "difficulty": "easy",
+  "ingredients": [
+    {
+      "ingredient": "silken-tofu",
+      "qty": 600,
+      "unit": "g",
+      "hint": "2 bloke",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "brown-sugar",
+      "qty": 200,
+      "unit": "g",
+      "hint": "1 tasa, siksik",
+      "group": "For the arnibal",
+      "groupFil": "Para sa arnibal",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "water",
+      "qty": 240,
+      "unit": "ml",
+      "hint": "1 tasa",
+      "group": "For the arnibal",
+      "groupFil": "Para sa arnibal",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "vanilla-extract",
+      "qty": 5,
+      "unit": "ml",
+      "hint": "1 kutsarita",
+      "group": "For the arnibal",
+      "groupFil": "Para sa arnibal",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "sago-pearls",
+      "qty": 150,
+      "unit": "g",
+      "hint": "1 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Cooked",
+      "noteFil": "Luto"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Melt the brown sugar in a pan over medium heat, without stirring, until it bubbles and smells of caramel.",
+      "fil": "Tunawin ang asukal na pula sa kawali sa katamtamang apoy nang hindi hinahalo, hanggang bumula at amoy caramel.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Carefully pour in the water (it will spit), then simmer, stirring, until the sugar dissolves into a syrup. Stir in the vanilla.",
+      "fil": "Maingat na ibuhos ang tubig (tatalsik ito), saka pakuluan nang mahina habang hinahalo hanggang matunaw ang asukal at maging arnibal. Ihalo ang vanilla.",
+      "timerSeconds": 300,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Add the cooked sago to the arnibal.",
+      "fil": "Isama ang lutong sago sa arnibal.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Steam the tofu in its container until warm all the way through.",
+      "fil": "Pasingawan ang tokwa sa lalagyan nito hanggang uminit nang husto.",
+      "timerSeconds": 600,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Scoop thin layers of tofu into cups and spoon the arnibal and sago over. Serve warm.",
+      "fil": "Sumandok ng maninipis na patong ng tokwa sa baso at buhusan ng arnibal at sago. Ihain nang mainit.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    }
+  ],
+  "todo": ["verify origin", "review Filipino text with a native speaker"]
+}

@@ -1,0 +1,221 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 0,
+  "occasions": ["pasko", "merienda"],
+  "isFeatured": true,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "My bibingka is dense and flat.",
+      "problemFil": "Siksik at hindi umalsa ang bibingka ko.",
+      "cause": "The baking powder was old, or the batter sat too long before baking.",
+      "causeFil": "Luma na ang baking powder, o natagalan ang batter bago ihurno.",
+      "fix": "Use fresh baking powder and bake as soon as the batter is mixed.",
+      "fixFil": "Gumamit ng sariwang baking powder at ihurno agad pagkahalo ng batter."
+    }
+  ],
+  "slug": "bibingka",
+  "nameEn": "Bibingka",
+  "nameFil": "Bibingka",
+  "category": "kakanin",
+  "shortDescriptionEn": "Fluffy rice cake baked on banana leaves, topped with salted egg and cheese and brushed with butter.",
+  "shortDescriptionFil": "Malambot na bibingkang inihurno sa dahon ng saging, may itlog na maalat at keso sa ibabaw, at pinahiran ng mantikilya.",
+  "originStoryEn": "Bibingka is traditionally cooked in clay pots lined with banana leaves, with hot coals both below and on top. It is closely tied to Christmas: many Filipinos eat it with puto bumbong after Simbang Gabi, the dawn masses before Christmas. This version uses a home oven.",
+  "originStoryFil": "Sa tradisyon, niluluto ang bibingka sa palayok na sinapnan ng dahon ng saging, na may baga sa ilalim at sa ibabaw. Malapit ito sa Pasko: maraming Pilipino ang kumakain nito kasama ang puto bumbong pagkatapos ng Simbang Gabi. Oven sa bahay ang gamit sa bersyong ito.",
+  "prepMinutes": 20,
+  "cookMinutes": 30,
+  "baseServings": 6,
+  "difficulty": "medium",
+  "ingredients": [
+    {
+      "ingredient": "rice-flour",
+      "qty": 250,
+      "unit": "g",
+      "hint": "2 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "baking-powder",
+      "qty": 9,
+      "unit": "g",
+      "hint": "2 kutsarita",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "salt",
+      "qty": 1.5,
+      "unit": "g",
+      "hint": "¼ kutsarita",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 150,
+      "unit": "g",
+      "hint": "¾ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "egg",
+      "qty": 3,
+      "unit": "piece",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "coconut-milk",
+      "qty": 400,
+      "unit": "ml",
+      "hint": "1 lata",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "butter",
+      "qty": 55,
+      "unit": "g",
+      "hint": "¼ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Melted",
+      "noteFil": "Tinunaw"
+    },
+    {
+      "ingredient": "banana-leaves",
+      "qty": 6,
+      "unit": "piece",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "Wilted, cut to line the pans",
+      "noteFil": "Nilanta, ginupit para isapin sa lalagyan"
+    },
+    {
+      "ingredient": "salted-egg",
+      "qty": 1,
+      "unit": "piece",
+      "hint": null,
+      "group": "For the topping",
+      "groupFil": "Pampatong",
+      "note": "Sliced",
+      "noteFil": "Hiniwa"
+    },
+    {
+      "ingredient": "cheese",
+      "qty": 60,
+      "unit": "g",
+      "hint": "½ tasa",
+      "group": "For the topping",
+      "groupFil": "Pampatong",
+      "note": "Grated or sliced",
+      "noteFil": "Ginadgad o hiniwa"
+    },
+    {
+      "ingredient": "butter",
+      "qty": 30,
+      "unit": "g",
+      "hint": "2 kutsara",
+      "group": "For the topping",
+      "groupFil": "Pampatong",
+      "note": "Softened, for brushing",
+      "noteFil": "Pinalambot, pampahid"
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 25,
+      "unit": "g",
+      "hint": "2 kutsara",
+      "group": "For the topping",
+      "groupFil": "Pampatong",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "grated-coconut",
+      "qty": 80,
+      "unit": "g",
+      "hint": "1 tasa",
+      "group": "For serving",
+      "groupFil": "Pang-hain",
+      "note": "Optional",
+      "noteFil": "Opsyonal"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Heat the oven to 190°C (375°F). Line six 15 cm (6-inch) pans or llaneras with wilted banana leaves and brush the leaves with a little melted butter.",
+      "fil": "Painitin ang oven sa 190°C (375°F). Sapinan ng nilantang dahon ng saging ang anim na lalagyang 15 cm (6-inch) o llanera, at pahiran ang dahon ng kaunting tinunaw na mantikilya.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Whisk the rice flour, baking powder and salt in a bowl.",
+      "fil": "Paghaluin ang harinang bigas, baking powder at asin sa isang mangkok.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "In another bowl, whisk the eggs and sugar until pale. Whisk in the coconut milk and the rest of the melted butter.",
+      "fil": "Sa ibang mangkok, batihin ang itlog at asukal hanggang pumusyaw. Ihalo ang gata at ang natitirang tinunaw na mantikilya.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Pour the wet mixture into the flour and whisk until smooth. Fill the lined pans about two-thirds full.",
+      "fil": "Ibuhos ang basang timpla sa harina at batihin hanggang makinis. Punuin ang mga lalagyan nang mga dalawang-katlo.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Bake until the tops are just set.",
+      "fil": "Ihurno hanggang bahagyang buo na ang ibabaw.",
+      "timerSeconds": 900,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Lay slices of salted egg and cheese on top and bake until risen, golden and a toothpick comes out clean.",
+      "fil": "Patungan ng hiwa ng itlog na maalat at keso, at ihurno hanggang umalsa, maging golden, at malinis na lumabas ang toothpick.",
+      "timerSeconds": 720,
+      "tip": "For the charred top of traditional bibingka, turn on the oven's top grill for the last 1 to 2 minutes. Watch closely.",
+      "tipFil": "Para sa medyo sunog na ibabaw ng tradisyunal na bibingka, buksan ang grill sa itaas ng oven sa huling 1 hanggang 2 minuto. Bantayang mabuti."
+    },
+    {
+      "en": "Brush with softened butter, sprinkle with sugar and serve warm with grated coconut.",
+      "fil": "Pahiran ng pinalambot na mantikilya, budburan ng asukal at ihain nang mainit kasama ang kinayod na niyog.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    }
+  ],
+  "todo": [
+    "verify origin",
+    "review Filipino text with a native speaker",
+    "confirm bake times in a home oven"
+  ]
+}

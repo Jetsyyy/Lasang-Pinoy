@@ -63,7 +63,8 @@
       "hint": null,
       "group": null,
       "groupFil": null,
-      "note": "2 to 3 tablets, melted in 2 tbsp hot water"
+      "note": "2 to 3 tablets, melted in 2 tbsp hot water",
+      "noteFil": "2 hanggang 3 tableta, tinunaw sa 2 kutsarang mainit na tubig"
     },
     {
       "ingredient": "banana-leaves",
@@ -72,40 +73,59 @@
       "hint": null,
       "group": null,
       "groupFil": null,
-      "note": "Wilted, about 20 × 25 cm"
+      "note": "Wilted, about 20 × 25 cm",
+      "noteFil": "Nilanta, mga 20 × 25 cm"
     }
   ],
   "steps": [
     {
       "en": "Mix the flour, coconut milk, sugar and salt in a pan. Cook over low heat, stirring, until it becomes a thick, sticky dough.",
       "timerSeconds": 900,
-      "tip": null
+      "tip": null,
+      "fil": "Paghaluin sa kawali ang harina, gata, asukal at asin. Lutuin sa mahinang apoy habang hinahalo hanggang maging malapot at malagkit na masa.",
+      "tipFil": null
     },
     {
       "en": "Divide the dough in half. Knead the melted tablea into one half until evenly brown.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Hatiin ang masa sa dalawa. Masahin ang tinunaw na tablea sa isang bahagi hanggang pantay na maging kayumanggi.",
+      "tipFil": null
     },
     {
       "en": "Take a spoonful of each dough, roll into ropes and twist them together into a log about 12 cm long.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Kumuha ng isang kutsara ng bawat masa, irolyo nang pahaba at pilipitin nang magkasama hanggang maging mga 12 cm ang haba.",
+      "tipFil": null
     },
     {
       "en": "Roll each log tightly in a wilted banana leaf and fold the ends.",
       "timerSeconds": null,
-      "tip": null
+      "tip": null,
+      "fil": "Irolyo nang mahigpit ang bawat isa sa nilantang dahon ng saging at itupi ang mga dulo.",
+      "tipFil": null
     },
     {
       "en": "Steam until firm and cooked through.",
       "timerSeconds": 2700,
-      "tip": null
+      "tip": null,
+      "fil": "Pasingawan hanggang tumigas at maluto nang husto.",
+      "tipFil": null
     },
     {
       "en": "Let cool slightly before unwrapping.",
       "timerSeconds": 1800,
-      "tip": null
+      "tip": null,
+      "fil": "Palamigin nang kaunti bago tanggalin sa balot.",
+      "tipFil": null
     }
   ],
-  "todo": ["verify origin", "some Leyte recipes grind soaked rice instead of using flour — verify"]
+  "todo": [
+    "verify origin",
+    "some Leyte recipes grind soaked rice instead of using flour — verify",
+    "review Filipino text with a native speaker"
+  ],
+  "shortDescriptionFil": "Pinasingawang kakanin na may pulupot ng tsokolate, binalot sa dahon ng saging.",
+  "originStoryFil": "Ang moron ay kakanin mula sa Leyte, na kilala sa pulupot ng puti at tsokolateng masa ng malagkit na binalot sa dahon ng saging."
 }

@@ -1,0 +1,104 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 30,
+  "occasions": ["pasko", "fiesta", "merienda"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [],
+  "slug": "yema",
+  "nameEn": "Yema",
+  "nameFil": "Yema",
+  "category": "minatamis",
+  "shortDescriptionEn": "Soft custard candies of egg yolk and condensed milk, rolled in sugar and wrapped.",
+  "shortDescriptionFil": "Malambot na kendi ng pula ng itlog at condensed milk, ginulong sa asukal at binalot.",
+  "originStoryEn": "Yema is the Spanish word for egg yolk. In the Philippines it is a well-loved custard candy, and the same mixture is used as a filling and frosting, as in yema cake.",
+  "originStoryFil": "Ang yema ay salitang Espanyol para sa pula ng itlog. Sa Pilipinas, paboritong kendi itong parang custard, at ang parehong timpla ay ginagamit ding palaman at pang-ibabaw, gaya ng sa yema cake.",
+  "prepMinutes": 20,
+  "cookMinutes": 20,
+  "baseServings": 25,
+  "difficulty": "easy",
+  "ingredients": [
+    {
+      "ingredient": "condensed-milk",
+      "qty": 390,
+      "unit": "g",
+      "hint": "1 lata",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "egg-yolk",
+      "qty": 3,
+      "unit": "piece",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "butter",
+      "qty": 15,
+      "unit": "g",
+      "hint": "1 kutsara",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 100,
+      "unit": "g",
+      "hint": "½ tasa",
+      "group": "For rolling",
+      "groupFil": "Pang-gulong",
+      "note": null,
+      "noteFil": null
+    }
+  ],
+  "steps": [
+    {
+      "en": "Melt the butter in a non-stick pan over low heat. Add the condensed milk and yolks and stir until smooth.",
+      "fil": "Tunawin ang mantikilya sa non-stick na kawali sa mahinang apoy. Idagdag ang condensed milk at pula ng itlog at haluin hanggang makinis.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Cook, stirring constantly, until very thick and the mixture pulls away from the pan in one mass.",
+      "fil": "Lutuin habang patuloy na hinahalo hanggang napakalapot at humiwalay sa kawali nang buo.",
+      "timerSeconds": 1200,
+      "tip": "If it's too soft to shape after cooling, it needs more time on the heat.",
+      "tipFil": "Kung masyado pang malambot para hubugin pagkalamig, kailangan pa itong lutuin."
+    },
+    {
+      "en": "Transfer to a buttered plate and let it cool until you can handle it.",
+      "fil": "Ilipat sa platong pinahiran ng mantikilya at hayaang lumamig hanggang kaya nang hawakan.",
+      "timerSeconds": 1800,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "With buttered hands, shape teaspoonfuls into balls or small pyramids.",
+      "fil": "Gamit ang kamay na pinahiran ng mantikilya, hubugin nang pabilog o maliliit na piramide ang tig-isang kutsarita.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Roll in sugar and wrap in cellophane, twisting the ends.",
+      "fil": "Igulong sa asukal at balutin sa cellophane, pinipilipit ang mga dulo.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    }
+  ],
+  "todo": ["verify origin", "review Filipino text with a native speaker"]
+}

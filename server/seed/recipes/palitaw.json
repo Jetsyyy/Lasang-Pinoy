@@ -1,0 +1,123 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 0,
+  "occasions": ["merienda", "everyday"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "They are hard in the middle.",
+      "problemFil": "Matigas sa gitna.",
+      "cause": "They were too thick or lifted out as soon as they floated.",
+      "causeFil": "Masyadong makapal o hinango agad pagkalitaw.",
+      "fix": "Flatten them thinner and give them the extra minute after they float.",
+      "fixFil": "Gawing mas manipis at bigyan pa ng isang minuto pagkalitaw."
+    }
+  ],
+  "slug": "palitaw",
+  "nameEn": "Palitaw",
+  "nameFil": "Palitaw",
+  "category": "kakanin",
+  "shortDescriptionEn": "Flat, chewy rice cakes boiled until they float, then rolled in grated coconut and sprinkled with sugar and toasted sesame.",
+  "shortDescriptionFil": "Lapad at makunat na palitaw na pinakuluan hanggang lumitaw, saka ginulong sa kinayod na niyog at binudburan ng asukal at tinostang linga.",
+  "originStoryEn": "Palitaw takes its name from 'litaw', to rise to the surface, because the cakes are ready when they float. It is a simple, much-loved merienda found all over the Philippines.",
+  "originStoryFil": "Galing ang pangalan ng palitaw sa 'litaw', dahil luto na ito kapag lumitaw na sa ibabaw ng tubig. Simple at paboritong meryenda ito sa buong Pilipinas.",
+  "prepMinutes": 20,
+  "cookMinutes": 15,
+  "baseServings": 6,
+  "difficulty": "easy",
+  "ingredients": [
+    {
+      "ingredient": "glutinous-rice-flour",
+      "qty": 300,
+      "unit": "g",
+      "hint": "2 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "water",
+      "qty": 240,
+      "unit": "ml",
+      "hint": "1 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Add gradually",
+      "noteFil": "Idagdag nang paunti-unti"
+    },
+    {
+      "ingredient": "grated-coconut",
+      "qty": 150,
+      "unit": "g",
+      "hint": "2 tasa",
+      "group": "For the topping",
+      "groupFil": "Pampatong",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 100,
+      "unit": "g",
+      "hint": "½ tasa",
+      "group": "For the topping",
+      "groupFil": "Pampatong",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "sesame-seeds",
+      "qty": 30,
+      "unit": "g",
+      "hint": "¼ tasa",
+      "group": "For the topping",
+      "groupFil": "Pampatong",
+      "note": "Toasted",
+      "noteFil": "Tinosta"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Mix the flour with the water a little at a time until you have a smooth, soft dough like play clay.",
+      "fil": "Paghaluin ang harina at tubig nang paunti-unti hanggang maging makinis at malambot na masa na parang luwad.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Pinch off about 1 tablespoon, roll into a ball and flatten into an oval about 5 mm thick. Repeat.",
+      "fil": "Kumurot ng mga isang kutsara, bilugin at lapadan nang pahaba, mga 5 mm ang kapal. Ulitin.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Drop a few at a time into a pot of boiling water. When they float, cook for 1 more minute, then lift out with a slotted spoon.",
+      "fil": "Ihulog nang ilan-ilan sa kumukulong tubig. Kapag lumitaw na, lutuin pa nang 1 minuto, saka hanguin gamit ang sandok na may butas.",
+      "timerSeconds": 60,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Roll each one in grated coconut while still warm.",
+      "fil": "Igulong ang bawat isa sa kinayod na niyog habang mainit pa.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Mix the sugar and toasted sesame seeds and sprinkle over the palitaw. Serve the same day.",
+      "fil": "Paghaluin ang asukal at tinostang linga at ibudbod sa palitaw. Ihain sa parehong araw.",
+      "timerSeconds": null,
+      "tip": null,
+      "tipFil": null
+    }
+  ],
+  "todo": ["verify origin", "review Filipino text with a native speaker"]
+}

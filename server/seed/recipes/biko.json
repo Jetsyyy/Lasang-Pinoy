@@ -1,0 +1,143 @@
+{
+  "localName": null,
+  "province": null,
+  "locality": null,
+  "restMinutes": 30,
+  "occasions": ["fiesta", "merienda", "everyday"],
+  "isFeatured": true,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "The rice grains are still hard.",
+      "problemFil": "Matigas pa ang butil ng malagkit.",
+      "cause": "The rice wasn't cooked enough before going into the syrup.",
+      "causeFil": "Hindi sapat ang pagkaluto ng malagkit bago isama sa arnibal.",
+      "fix": "Cook the rice until tender first; add a splash of water while stirring if needed.",
+      "fixFil": "Lutuin muna nang malambot ang malagkit; magdagdag ng kaunting tubig habang hinahalo kung kailangan."
+    }
+  ],
+  "slug": "biko",
+  "nameEn": "Biko",
+  "nameFil": "Biko",
+  "category": "kakanin",
+  "shortDescriptionEn": "Sticky rice cooked in coconut milk and brown sugar until thick and glossy, topped with crunchy latik.",
+  "shortDescriptionFil": "Malagkit na niluto sa gata at asukal na pula hanggang malapot at makintab, pinatungan ng malutong na latik.",
+  "originStoryEn": "Biko is one of the most common kakanin in the Philippines, made for fiestas, birthdays and family gatherings. It is usually spread in a bilao lined with banana leaves and topped with latik, the toasted curds from coconut milk.",
+  "originStoryFil": "Ang biko ay isa sa pinakakaraniwang kakanin sa Pilipinas, na ginagawa tuwing pista, kaarawan at salu-salo ng pamilya. Kadalasang ikinakalat ito sa bilao na sinapnan ng dahon ng saging at pinatutungan ng latik, ang tinostang sapal mula sa gata.",
+  "prepMinutes": 15,
+  "cookMinutes": 60,
+  "baseServings": 12,
+  "difficulty": "medium",
+  "ingredients": [
+    {
+      "ingredient": "glutinous-rice",
+      "qty": 400,
+      "unit": "g",
+      "hint": "2 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Rinsed",
+      "noteFil": "Hinugasan"
+    },
+    {
+      "ingredient": "water",
+      "qty": 480,
+      "unit": "ml",
+      "hint": "2 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "coconut-milk",
+      "qty": 400,
+      "unit": "ml",
+      "hint": "1 lata",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "brown-sugar",
+      "qty": 330,
+      "unit": "g",
+      "hint": "1½ tasa, siksik",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "salt",
+      "qty": 1.5,
+      "unit": "g",
+      "hint": "¼ kutsarita",
+      "group": null,
+      "groupFil": null,
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "coconut-milk",
+      "qty": 400,
+      "unit": "ml",
+      "hint": "1 lata",
+      "group": "For the latik",
+      "groupFil": "Para sa latik",
+      "note": null,
+      "noteFil": null
+    },
+    {
+      "ingredient": "banana-leaves",
+      "qty": 2,
+      "unit": "piece",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "Wilted, to line the dish",
+      "noteFil": "Nilanta, pang-sapin"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Cook the rinsed glutinous rice in the water, as you would plain rice, until just tender.",
+      "fil": "Lutuin ang hinugasang malagkit sa tubig, gaya ng karaniwang kanin, hanggang bahagyang lumambot.",
+      "timerSeconds": 1200,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Make the latik: simmer the coconut milk for the latik until the oil separates and the curds turn golden brown. Strain and keep the oil and the curds.",
+      "fil": "Gawin ang latik: pakuluan nang mahina ang gata para sa latik hanggang humiwalay ang langis at maging golden brown ang latik. Salain at itabi ang langis at latik.",
+      "timerSeconds": 1800,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "In a wide pan, simmer the other can of coconut milk with the brown sugar and salt until it thickens slightly.",
+      "fil": "Sa malapad na kawali, pakuluan nang mahina ang isa pang lata ng gata kasama ang asukal na pula at asin hanggang bahagyang lumapot.",
+      "timerSeconds": 600,
+      "tip": null,
+      "tipFil": null
+    },
+    {
+      "en": "Add the cooked rice and keep stirring over low heat until very thick and sticky and it pulls away from the pan.",
+      "fil": "Idagdag ang nilutong malagkit at haluin nang tuloy-tuloy sa mahinang apoy hanggang napakalapot at malagkit, at humiwalay na sa kawali.",
+      "timerSeconds": 1200,
+      "tip": "Use a wooden spoon and fold from the bottom. It gets heavy, so take turns.",
+      "tipFil": "Gumamit ng sandok na kahoy at itiklop mula sa ilalim. Bumibigat ito, kaya maghalinhinan."
+    },
+    {
+      "en": "Line a dish with banana leaves, brush with latik oil and spread the biko evenly. Sprinkle with latik and let it set before slicing.",
+      "fil": "Sapinan ng dahon ng saging ang lalagyan, pahiran ng langis ng latik at ikalat nang pantay ang biko. Budburan ng latik at hayaang tumigas bago hiwain.",
+      "timerSeconds": 1800,
+      "tip": null,
+      "tipFil": null
+    }
+  ],
+  "todo": ["verify origin", "review Filipino text with a native speaker"]
+}
