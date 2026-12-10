@@ -35,7 +35,13 @@
     "lagunaBody": "Pasalubong favourites people bring home from Laguna.",
     "lagunaCta": "Tingnan ang Laguna",
     "paskoTitle": "Pang-Pasko na panghimagas",
-    "cookIt": "Lutuin na"
+    "cookIt": "Lutuin na",
+    "heroOver": "Lasang",
+    "heroScript": "Pinoy",
+    "categoriesScript": "Saan tayo?",
+    "featuredScript": "Paborito sa pista",
+    "dotdSticker": "Ngayong araw",
+    "paskoEyebrow": "Pagkatapos ng Simbang Gabi"
   },
   "recipes": {
     "title": "Mga Recipe",

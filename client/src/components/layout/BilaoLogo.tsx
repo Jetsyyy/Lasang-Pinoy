@@ -1,17 +1,14 @@
+import { BilaoTray, LeafLiner } from '../fiesta/Bilao';
+
+/** The logo: a tiny bilao with a banana leaf and a scoop of ube. */
 export function BilaoLogo({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 36 36" className={className} aria-hidden="true">
-      <circle cx="18" cy="18" r="16" fill="#E9D6B4" stroke="#A47148" strokeWidth="2" />
-      <circle
-        cx="18"
-        cy="18"
-        r="11"
-        fill="none"
-        stroke="#A47148"
-        strokeWidth="1"
-        strokeDasharray="2 2"
-      />
-      <circle cx="18" cy="18" r="5" fill="#6B3FA0" />
+    <svg viewBox="0 0 200 200" className={className} aria-hidden="true">
+      <BilaoTray>
+        <LeafLiner rotate={-12} />
+        <circle cx="100" cy="100" r="34" fill="#6B3FA0" />
+        <ellipse cx="90" cy="88" rx="14" ry="6" fill="#fff" fillOpacity="0.4" />
+      </BilaoTray>
     </svg>
   );
 }

@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { UNIT_SYSTEMS, type RecipeDetail, type UnitSystem } from '@lasang-pinoy/shared';
 import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
-import { DessertArt } from '../components/DessertArt';
 import { IngredientTile } from '../components/IngredientTile';
 import { useDuration } from '../components/RecipeMeta';
 import { Seo } from '../components/Seo';
@@ -12,6 +11,9 @@ import { ServingScaler } from '../components/ServingScaler';
 import { Skeleton } from '../components/Skeleton';
 import { ErrorState } from '../components/StatusViews';
 import { Timer } from '../components/Timer';
+import { DessertIllustration } from '../components/fiesta/DessertIllustration';
+import { FallingLeaves } from '../components/fiesta/FallingLeaves';
+import { FiestaStage } from '../components/fiesta/FiestaStage';
 import { UnitToggle } from '../components/UnitToggle';
 import { displayIngredients } from '../features/recipes/ingredientDisplay';
 import { useRecipe } from '../features/recipes/queries';
@@ -122,110 +124,120 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
         {t('recipe.back')}
       </Link>
 
-      {/* Hero */}
-      <section className="grid gap-6 rounded-[2rem] bg-niyog-50 p-3.5 shadow-[var(--shadow-card)] md:grid-cols-[1.05fr_1fr] md:p-5">
-        <div className="relative">
-          <DessertArt
-            category={recipe.category.slug}
-            label={t('recipe.illustration', { name })}
-            className="h-64 rounded-3xl md:h-full md:min-h-80"
-          />
-          <Button
-            variant="secondary"
-            size="icon"
-            onClick={() => void share()}
-            aria-label={t('recipe.share')}
-            className="no-print absolute top-3 right-3 border-0"
+      {/* Hero: the dessert on a bilao, on a fiesta table by the capiz window */}
+      <FiestaStage className="rounded-[2rem] shadow-[var(--shadow-lift)]">
+        <FallingLeaves className="opacity-70" />
+        <Button
+          variant="secondary"
+          size="icon"
+          onClick={() => void share()}
+          aria-label={t('recipe.share')}
+          className="no-print absolute top-4 right-4 z-10 border-0 shadow-lg"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
           >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
+            <path
+              d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </Button>
+        <span className="sr-only" aria-live="polite">
+          {shareNote}
+        </span>
+        <div className="relative grid items-end gap-2 pt-20 md:grid-cols-[1fr_1.1fr] md:pt-24">
+          <div className="relative order-2 md:order-1">
+            <DessertIllustration
+              slug={recipe.slug}
+              category={recipe.category.slug}
+              label={t('recipe.illustration', { name })}
+              className="relative z-10 mx-auto -mb-16 w-[78%] max-w-sm drop-shadow-[0_22px_22px_rgb(0_0_0/0.5)] md:-mb-20"
+            />
+            <div
               aria-hidden="true"
-            >
-              <path
-                d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Button>
-          <span className="sr-only" aria-live="polite">
-            {shareNote}
-          </span>
-        </div>
-
-        <div className="flex flex-col justify-center gap-4 px-2 pb-3 md:py-6">
-          <div className="flex flex-wrap gap-1.5">
-            <Badge tone="ube">{place}</Badge>
-            <Badge>{pick(lang, recipe.category.nameEn, recipe.category.nameFil)}</Badge>
-            <Badge>{t(`difficulty.${recipe.difficulty}`)}</Badge>
+              className="bg-kahoy h-24 border-t-8 border-[#7a4a2c] shadow-[inset_0_10px_20px_rgb(0_0_0/0.35)] md:h-28"
+            />
           </div>
-          <div>
-            <h1 className="text-4xl leading-[1.05] font-black tracking-tight sm:text-5xl">
-              {name}
-            </h1>
-            {recipe.localName && recipe.localName.toLowerCase() !== name.toLowerCase() && (
-              <p className="mt-1 font-serif text-lg text-kape-muted italic">{recipe.localName}</p>
+
+          <div className="order-1 flex flex-col gap-4 px-5 pb-4 sm:px-8 md:order-2 md:pb-10">
+            <div className="flex flex-wrap gap-1.5">
+              <Badge tone="mangga">{place}</Badge>
+              <Badge tone="onDark">
+                {pick(lang, recipe.category.nameEn, recipe.category.nameFil)}
+              </Badge>
+              <Badge tone="onDark">{t(`difficulty.${recipe.difficulty}`)}</Badge>
+            </div>
+            <div>
+              <h1 className="font-script text-[clamp(3rem,7vw,4.75rem)] leading-[1] font-normal text-shadow-poster">
+                {name}
+              </h1>
+              {recipe.localName && recipe.localName.toLowerCase() !== name.toLowerCase() && (
+                <p className="mt-1 font-serif text-lg text-mangga-200 italic">{recipe.localName}</p>
+              )}
+            </div>
+            <p className="text-[17px] leading-relaxed text-niyog">{description}</p>
+            <dl className="flex flex-wrap gap-2 text-[15px]">
+              {(
+                [
+                  ['prep', recipe.prepMinutes],
+                  ['cook', recipe.cookMinutes],
+                  ['rest', recipe.restMinutes],
+                ] as const
+              )
+                .filter(([, m]) => m > 0)
+                .map(([key, m]) => (
+                  <div key={key} className="flex gap-1 rounded-2xl bg-black/30 px-3 py-1.5">
+                    <dt className="order-2 text-niyog">{t(`recipe.${key}`)}</dt>
+                    <dd className="order-1 font-bold text-white">{duration(m)}</dd>
+                  </div>
+                ))}
+              <div className="flex gap-1 rounded-2xl bg-mangga px-3 py-1.5 text-kape">
+                <dt>{t('recipe.totalTime')}:</dt>
+                <dd className="font-bold">{duration(recipe.totalMinutes)}</dd>
+              </div>
+            </dl>
+            {/* Wrapper, because Button's own inline-flex would override `hidden`. */}
+            <div className="no-print hidden lg:block">
+              <Button variant="accent" size="lg" onClick={startCooking} className="shadow-lg">
+                {t('recipe.startCooking')}
+                <PlayIcon />
+              </Button>
+            </div>
+            {recipe.isTested ? (
+              <Badge tone="pandan" className="self-start" icon={<CheckIcon />}>
+                {t('recipe.tested')}
+              </Badge>
+            ) : (
+              <p className="flex items-center gap-2 text-sm text-niyog">
+                <InfoIcon />
+                {t('recipe.untested')}
+              </p>
             )}
           </div>
-          <p className="text-[17px] leading-relaxed">{description}</p>
-          <dl className="flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-kape-muted">
-            {(
-              [
-                ['prep', recipe.prepMinutes],
-                ['cook', recipe.cookMinutes],
-                ['rest', recipe.restMinutes],
-              ] as const
-            )
-              .filter(([, m]) => m > 0)
-              .map(([key, m]) => (
-                <div key={key} className="flex gap-1">
-                  <dt className="order-2">{t(`recipe.${key}`)}</dt>
-                  <dd className="order-1 font-bold text-kape">{duration(m)}</dd>
-                </div>
-              ))}
-            <div className="flex gap-1">
-              <dt>{t('recipe.totalTime')}:</dt>
-              <dd className="font-bold text-kape">{duration(recipe.totalMinutes)}</dd>
-            </div>
-          </dl>
-          {/* Wrapper, because Button's own inline-flex would override `hidden`. */}
-          <div className="no-print hidden lg:block">
-            <Button size="lg" onClick={startCooking}>
-              {t('recipe.startCooking')}
-              <PlayIcon />
-            </Button>
-          </div>
-          {recipe.isTested ? (
-            <Badge tone="pandan" className="self-start" icon={<CheckIcon />}>
-              {t('recipe.tested')}
-            </Badge>
-          ) : (
-            <p className="flex items-center gap-2 text-sm text-kape-muted">
-              <InfoIcon />
-              {t('recipe.untested')}
-            </p>
-          )}
         </div>
-      </section>
+      </FiestaStage>
 
       {/* Origin story */}
       <section
         aria-labelledby="origin"
-        className="mt-6 rounded-[var(--radius-card)] bg-ube p-6 text-white sm:p-8"
+        className="bg-dahon relative mt-6 overflow-hidden rounded-[var(--radius-card)] p-6 text-white shadow-[var(--shadow-card)] sm:p-8"
       >
-        <h2 id="origin" className="text-2xl font-bold sm:text-3xl">
+        <h2 id="origin" className="font-script text-4xl font-normal text-mangga sm:text-5xl">
           {t('recipe.whyProud')}
         </h2>
         <p className="mt-3 max-w-3xl text-[17px] leading-relaxed">
           {pick(lang, recipe.originStoryEn, recipe.originStoryFil)}
         </p>
         {!recipe.originVerified && (
-          <p className="mt-3 text-sm text-ube-100">{t('recipe.originUnverified')}</p>
+          <p className="mt-3 text-sm text-mangga-200">{t('recipe.originUnverified')}</p>
         )}
       </section>
 
@@ -234,10 +246,10 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
         <div className="space-y-6 lg:sticky lg:top-4">
           <section
             aria-labelledby="ingredients"
-            className="space-y-4 rounded-[var(--radius-card)] bg-niyog-50 p-5 shadow-[var(--shadow-card)]"
+            className="space-y-4 rounded-[var(--radius-card)] border-[6px] border-[#d7ae6e] bg-niyog-50 p-5 shadow-[var(--shadow-card)]"
           >
             <div className="flex items-baseline justify-between gap-2">
-              <h2 id="ingredients" className="text-2xl font-bold">
+              <h2 id="ingredients" className="font-script text-4xl font-normal text-ube">
                 {t('recipe.ingredients')}
               </h2>
               <span className="text-sm text-kape-muted" aria-live="polite">
@@ -322,7 +334,7 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
         {/* Steps */}
         <div className="space-y-6">
           <section aria-labelledby="steps" className="space-y-3">
-            <h2 id="steps" className="px-1 text-2xl font-bold">
+            <h2 id="steps" className="px-1 font-script text-4xl font-normal text-ube">
               {t('recipe.steps')}
             </h2>
             <ol ref={stepsRef} className="space-y-3">
@@ -330,11 +342,11 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
                 <li
                   key={step.stepNumber}
                   tabIndex={-1}
-                  className="flex scroll-mt-4 gap-4 rounded-3xl bg-niyog-50 p-5 shadow-[var(--shadow-card)]"
+                  className="flex scroll-mt-4 gap-4 rounded-3xl border-l-8 border-pandan bg-niyog-50 p-5 shadow-[var(--shadow-card)]"
                 >
                   <span
                     aria-hidden="true"
-                    className="flex size-10 flex-none items-center justify-center rounded-full bg-mangga font-serif text-lg font-black"
+                    className="flex size-11 flex-none items-center justify-center rounded-full bg-mangga font-serif text-lg font-black shadow-[0_0_0_4px_#fdf1d3,0_0_0_6px_#f4b400]"
                   >
                     {step.stepNumber}
                   </span>
