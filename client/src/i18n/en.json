@@ -2,7 +2,8 @@
   "app": {
     "name": "Lasang Pinoy",
     "tagline": "Panghimagas na Pinagmamalaki ng Bawat Probinsya",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "shortTagline": "Panghimagas ng probinsya"
   },
   "nav": {
     "main": "Main",
@@ -11,7 +12,8 @@
     "byIngredient": "Search by ingredient",
     "language": "Language",
     "glossary": "Ingredient glossary",
-    "map": "Map"
+    "map": "Map",
+    "credits": "Photo credits"
   },
   "status": {
     "loading": "Hinahalo pa…",
@@ -46,6 +48,7 @@
     "paskoEyebrow": "Pagkatapos ng Simbang Gabi"
   },
   "recipes": {
+    "eyebrow": "From every province",
     "title": "Mga Recipe",
     "intro": "Find a dessert by name, province, category or occasion.",
     "searchLabel": "Search recipes",
@@ -175,7 +178,8 @@
   },
   "footer": {
     "about": "Recipes are seeded from common home-cooking methods and marked once tested in a real kitchen.",
-    "rights": "Made with love for Filipino desserts."
+    "rights": "Made with love for Filipino desserts.",
+    "photos": "Photos: Wikimedia Commons contributors, free licenses."
   },
   "glossary": {
     "title": "Ingredient glossary",
@@ -237,5 +241,19 @@
     "allRecipes": "See all recipes",
     "from": "Galing sa {{name}}",
     "unknown": "We don't have recipes for that province yet."
+  },
+  "photo": {
+    "alt": "{{name}}, photographed",
+    "missing": "{{name}}: photo coming soon",
+    "soon": "Larawan, paparating",
+    "credit": "Photo: {{author}} · {{license}}"
+  },
+  "credits": {
+    "title": "Mga Larawan",
+    "intro": "Every dessert photo on this site is by a Wikimedia Commons contributor and used under a free license. Thank you, and salamat!",
+    "by": "by {{author}}",
+    "modified": "cropped and resized",
+    "source": "Original on Wikimedia Commons",
+    "none": "No photo yet for: {{names}}. Have one you took yourself? It could be here."
   }
 }

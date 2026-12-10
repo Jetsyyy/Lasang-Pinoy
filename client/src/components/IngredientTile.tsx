@@ -38,15 +38,16 @@ export function IngredientTile({
       <label
         htmlFor={id}
         className={cx(
-          'flex h-full min-h-24 cursor-pointer flex-col gap-1 rounded-2xl border-[1.5px] p-3 pr-10 pb-4 transition-colors print:min-h-0 print:p-2',
+          'flex h-full min-h-20 cursor-pointer flex-col gap-0.5 border-b border-kape/15 py-3.5 pr-10 pl-10 transition-colors print:min-h-0 print:py-1.5',
           'peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ube',
-          checked
-            ? 'border-pandan bg-niyog-200'
-            : 'border-niyog-300 bg-niyog hover:border-latik-700',
+          checked ? 'bg-pandan/[0.06]' : 'hover:bg-kape/[0.03]',
         )}
       >
         <span
-          className={cx('text-[17px] font-bold', checked && 'text-kape-muted line-through')}
+          className={cx(
+            'font-display text-[1.35rem] leading-tight',
+            checked && 'text-kape-muted line-through',
+          )}
           data-testid="ingredient-amount"
         >
           {amount}
@@ -63,8 +64,8 @@ export function IngredientTile({
       <span
         aria-hidden="true"
         className={cx(
-          'pointer-events-none absolute top-3 right-3 flex size-6 items-center justify-center rounded-full',
-          checked ? 'bg-pandan-700' : 'bg-niyog-300',
+          'pointer-events-none absolute top-4 left-1 flex size-6 items-center justify-center rounded-full transition-colors',
+          checked ? 'bg-pandan-700' : 'border-[1.5px] border-kape/35 [&>svg]:opacity-0',
         )}
       >
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="4">

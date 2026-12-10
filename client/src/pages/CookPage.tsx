@@ -6,7 +6,6 @@ import { UNIT_SYSTEMS, type RecipeDetail, type UnitSystem } from '@lasang-pinoy/
 import { Button, ButtonLink } from '../components/Button';
 import { Seo } from '../components/Seo';
 import { ErrorState, LoadingState } from '../components/StatusViews';
-import { Banderitas } from '../components/fiesta/Banderitas';
 import { parseServings, parseStep, swipeDirection } from '../features/cooking/stepNav';
 import {
   activeTimers,
@@ -148,16 +147,15 @@ function CookView({ recipe }: { recipe: RecipeDetail }) {
   const progress = finished ? 100 : Math.round(((current - 1) / total) * 100);
 
   return (
-    <div className="flex min-h-[100svh] flex-col bg-kahoy text-white">
+    <div className="grain bg-gabi-glow relative flex min-h-[100svh] flex-col text-capiz">
       <Seo
         title={t('cooking.title', { name })}
         description={pick(lang, recipe.shortDescriptionEn, recipe.shortDescriptionFil)}
         path={`${recipePath}/cook`}
       />
-      <Banderitas count={14} className="pointer-events-none -mb-1 opacity-90 sm:-mb-6" />
 
       {/* Top bar */}
-      <header className="on-dark mx-auto flex w-full max-w-4xl items-center gap-3 px-4 pt-2 sm:px-6">
+      <header className="on-dark mx-auto flex w-full max-w-4xl items-center gap-3 px-4 pt-4 sm:px-6">
         <ButtonLink
           to={recipePath}
           variant="onDark"
@@ -231,7 +229,7 @@ function CookView({ recipe }: { recipe: RecipeDetail }) {
             exit={{ opacity: 0, x: direction * -48 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
             aria-labelledby="cook-step-heading"
-            className="flex-1 rounded-[2rem] bg-niyog-50 p-6 text-kape shadow-[var(--shadow-lift)] sm:p-10"
+            className="photo-frame flex-1 bg-niyog-50 p-6 text-kape sm:p-10"
           >
             {finished ? (
               <div className="flex h-full flex-col items-center justify-center gap-5 text-center">
@@ -323,7 +321,7 @@ function CookView({ recipe }: { recipe: RecipeDetail }) {
       {/* Prev / next */}
       <nav
         aria-label={t('cooking.stepNav')}
-        className="on-dark sticky bottom-0 z-10 mx-auto flex w-full max-w-4xl gap-3 bg-kahoy px-4 pt-3 pb-5 shadow-[0_-12px_20px_-12px_rgb(0_0_0/0.5)] sm:px-6"
+        className="on-dark sticky bottom-0 z-10 mx-auto flex w-full max-w-4xl gap-3 bg-gabi/95 px-4 pt-3 pb-5 backdrop-blur shadow-[0_-12px_20px_-12px_rgb(0_0_0/0.5)] sm:px-6"
       >
         <Button
           variant="onDark"

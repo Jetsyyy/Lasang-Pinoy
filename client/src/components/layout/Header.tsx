@@ -1,27 +1,32 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { cx } from '../../lib/content';
-import { BilaoLogo } from './BilaoLogo';
 import { LanguageToggle } from './LanguageToggle';
+import { SunMark } from './SunMark';
 
 export function Header() {
   const { t } = useTranslation();
   const link = ({ isActive }: { isActive: boolean }) =>
     cx(
-      'rounded-full px-3 py-2.5 text-[15px] font-semibold text-niyog hover:bg-white/10',
-      isActive && 'bg-white/15',
+      'relative px-2.5 py-3 text-[14px] font-medium tracking-wide text-capiz/80 transition-colors hover:text-white',
+      "after:absolute after:inset-x-2.5 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-mangga after:transition-transform after:content-['']",
+      'hover:after:scale-x-100',
+      isActive && 'text-white after:scale-x-100',
     );
   return (
-    <header className="no-print bg-kahoy relative z-30 border-b-4 border-[#7a4a2c] shadow-[0_6px_20px_rgb(0_0_0/0.3)]">
+    <header className="no-print on-dark sticky top-0 z-40 border-b border-white/10 bg-gabi/95 backdrop-blur-xl backdrop-saturate-150">
       <nav
         aria-label={t('nav.main')}
-        className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-8"
+        className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-1.5 sm:px-8"
       >
-        <Link to="/" className="flex items-center gap-2.5 rounded-lg">
-          <BilaoLogo className="size-10" />
-          <span className="font-script text-[28px] leading-none text-mangga">{t('app.name')}</span>
+        <Link to="/" className="group flex items-center gap-3 rounded-sm py-1.5">
+          <SunMark className="size-8 text-mangga transition-transform duration-700 group-hover:rotate-45 motion-reduce:transition-none" />
+          <span className="flex flex-col leading-none">
+            <span className="font-script text-[24px] text-capiz">{t('app.name')}</span>
+            <span className="eyebrow mt-1 text-[9px] text-capiz/70">{t('app.shortTagline')}</span>
+          </span>
         </Link>
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="flex flex-wrap items-center gap-x-1">
           <NavLink to="/recipes" className={link}>
             {t('nav.recipes')}
           </NavLink>
@@ -34,7 +39,7 @@ export function Header() {
           <NavLink to="/ingredients" className={link}>
             {t('nav.glossary')}
           </NavLink>
-          <LanguageToggle />
+          <LanguageToggle className="ml-2" />
         </div>
       </nav>
     </header>

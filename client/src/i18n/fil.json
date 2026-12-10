@@ -2,7 +2,8 @@
   "app": {
     "name": "Lasang Pinoy",
     "tagline": "Panghimagas na Pinagmamalaki ng Bawat Probinsya",
-    "skipToContent": "Lumaktaw sa nilalaman"
+    "skipToContent": "Lumaktaw sa nilalaman",
+    "shortTagline": "Panghimagas ng probinsya"
   },
   "nav": {
     "main": "Pangunahing nabigasyon",
@@ -11,7 +12,8 @@
     "byIngredient": "Hanap ayon sa sangkap",
     "language": "Wika",
     "glossary": "Talahuluganan ng sangkap",
-    "map": "Mapa"
+    "map": "Mapa",
+    "credits": "Pinagmulan ng mga larawan"
   },
   "status": {
     "loading": "Hinahalo pa…",
@@ -46,6 +48,7 @@
     "paskoEyebrow": "Pagkatapos ng Simbang Gabi"
   },
   "recipes": {
+    "eyebrow": "Mula sa bawat probinsya",
     "title": "Mga Recipe",
     "intro": "Maghanap ayon sa pangalan, probinsya, uri o okasyon.",
     "searchLabel": "Maghanap ng recipe",
@@ -175,7 +178,8 @@
   },
   "footer": {
     "about": "Ang mga recipe ay batay sa karaniwang paraan ng pagluluto sa bahay, at minamarkahan kapag nasubukan na sa totoong kusina.",
-    "rights": "Ginawa nang may pagmamahal sa panghimagas na Pilipino."
+    "rights": "Ginawa nang may pagmamahal sa panghimagas na Pilipino.",
+    "photos": "Mga larawan: mga contributor ng Wikimedia Commons, malayang lisensya."
   },
   "glossary": {
     "title": "Talahuluganan ng sangkap",
@@ -237,5 +241,19 @@
     "allRecipes": "Tingnan ang lahat ng recipe",
     "from": "Galing sa {{name}}",
     "unknown": "Wala pa kaming recipe para sa probinsyang iyan."
+  },
+  "photo": {
+    "alt": "Larawan ng {{name}}",
+    "missing": "{{name}}: paparating ang larawan",
+    "soon": "Larawan, paparating",
+    "credit": "Larawan: {{author}} · {{license}}"
+  },
+  "credits": {
+    "title": "Mga Larawan",
+    "intro": "Ang bawat larawan ng panghimagas dito ay kuha ng isang contributor ng Wikimedia Commons at ginamit sa ilalim ng malayang lisensya. Maraming salamat!",
+    "by": "kuha ni {{author}}",
+    "modified": "tinabas at binago ang laki",
+    "source": "Orihinal sa Wikimedia Commons",
+    "none": "Wala pang larawan para sa: {{names}}. May kuha ka ba? Puwede itong mapunta rito."
   }
 }

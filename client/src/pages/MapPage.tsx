@@ -5,7 +5,7 @@ import { RecipeCard } from '../components/RecipeCard';
 import { Seo } from '../components/Seo';
 import { RecipeCardSkeleton, Skeleton } from '../components/Skeleton';
 import { ErrorState } from '../components/StatusViews';
-import { PageBanner } from '../components/fiesta/PageBanner';
+import { PageBanner } from '../components/layout/PageBanner';
 import { joinMap, type MapEntry } from '../features/map/mapData';
 import { PH_MAP_VIEWBOX, PH_PROVINCES } from '../features/map/phMap.generated';
 import { useProvinceRecipes, useRegions } from '../features/recipes/queries';
@@ -40,7 +40,7 @@ export default function MapPage() {
       <div className="mx-auto grid max-w-7xl gap-8 px-4 pt-8 pb-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <figure
           style={{ backgroundImage: WAVES }}
-          className="relative self-start rounded-[2rem] bg-langit-50 p-4 shadow-[var(--shadow-card)] sm:p-6 lg:sticky lg:top-4"
+          className="photo-frame relative self-start bg-langit-50 p-4 sm:p-6 lg:sticky lg:top-20"
         >
           {/* Mouse/touch shortcut; the list beside it is the keyboard and screen-reader route. */}
           <svg

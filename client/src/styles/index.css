@@ -1,7 +1,7 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
 @import '@fontsource-variable/inter';
-@import '@fontsource/kaushan-script/latin-400.css';
 
 /*
  * Lasang Pinoy design tokens. This @theme block is the single source of truth:
@@ -41,8 +41,15 @@
   --color-dahon: #1f4417;
   --color-kahoy: #4a2e1c;
 
+  /* Immersive night surfaces: narra wood after dark */
+  --color-gabi: #15100c;
+  --color-gabi-800: #211813;
+  --color-gabi-700: #2e231b;
+  --color-capiz: #f3ecdf;
+
   --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
-  --font-script: 'Kaushan Script', 'Brush Script MT', cursive;
+  /* Display italic (was a brush script): Fraunces italic at display optical size. */
+  --font-script: 'Fraunces Variable', Georgia, serif;
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --radius-card: 1.5rem;
@@ -72,10 +79,7 @@
     border-radius: 0.375rem;
   }
 
-  /* On dark wood, leaf, capiz or night surfaces the ube ring is too faint: use mangga. */
-  .bg-kahoy :focus-visible,
-  .bg-dahon :focus-visible,
-  .bg-capiz :focus-visible,
+  /* On night surfaces the ube ring is too faint: use mangga. */
   .on-dark :focus-visible {
     outline-color: var(--color-mangga);
   }
@@ -96,16 +100,6 @@
   }
 }
 
-@utility bg-banig {
-  background-image: url('../assets/patterns/banig.svg');
-  background-size: 28px 28px;
-}
-
-@utility bg-banig-light {
-  background-image: url('../assets/patterns/banig-light.svg');
-  background-size: 28px 28px;
-}
-
 @utility band-slant {
   clip-path: polygon(0 6%, 100% 0, 100% 94%, 0 100%);
 }
@@ -123,45 +117,6 @@
     height: auto;
     clip: auto;
   }
-}
-
-@utility bg-capiz {
-  background-image: url('../assets/patterns/capiz.svg');
-  background-size: 132px 132px;
-}
-
-@utility bg-kahoy {
-  background-color: var(--color-kahoy);
-  background-image: url('../assets/patterns/kahoy.svg');
-  background-size: 320px 64px;
-}
-
-/* Banana leaf: dark leaf green with fine parallel veins and a lighter sheen. */
-@utility bg-dahon {
-  background-color: var(--color-dahon);
-  background-image:
-    radial-gradient(120% 80% at 80% 0%, rgb(140 190 70 / 0.35), transparent 60%),
-    repeating-linear-gradient(
-      62deg,
-      rgb(255 255 255 / 0.07) 0 2px,
-      transparent 2px 9px,
-      rgb(0 0 0 / 0.12) 9px 10px,
-      transparent 10px 16px
-    ),
-    linear-gradient(160deg, #3d7a24, #1f4417 55%, #16330f);
-}
-
-/* Warm sunlight falling on a wall. */
-@utility glow-araw {
-  background-image:
-    radial-gradient(60% 55% at 22% 8%, rgb(255 214 120 / 0.55), transparent 70%),
-    linear-gradient(180deg, rgb(43 26 15 / 0.15), rgb(43 26 15 / 0.75));
-}
-
-@utility text-shadow-poster {
-  text-shadow:
-    0 2px 0 rgb(43 26 15 / 0.55),
-    0 6px 24px rgb(0 0 0 / 0.45);
 }
 
 @utility font-script {
@@ -244,11 +199,175 @@
   .no-print {
     display: none !important;
   }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   /* Dark fiesta surfaces print as plain black-on-white to save ink. */
   .print-plain,
   .print-plain * {
     background: transparent !important;
     color: #000 !important;
     border-color: #999 !important;
+  }
+}
+
+/* ───────────── Immersive layer (Filipino modern) ───────────── */
+
+/* `font-script` is now Fraunces italic at display size: editorial, not cartoon. */
+@utility font-script {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 144;
+  letter-spacing: -0.015em;
+}
+
+/* Big editorial display type. */
+@utility font-display {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-variation-settings: 'opsz' 144;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+/* Small tracked label above headings, like a museum caption. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Film grain over dark surfaces, so they read as material instead of flat fill. */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Night narra surface: deep brown with a warm lamp glow. */
+@utility bg-gabi-glow {
+  background-color: var(--color-gabi);
+  background-image:
+    radial-gradient(60% 50% at 75% 10%, rgb(244 180 0 / 0.14), transparent 70%),
+    radial-gradient(50% 60% at 10% 90%, rgb(107 63 160 / 0.18), transparent 70%);
+}
+
+/* Capiz-shell window: translucent pearl panes in a thin lattice. */
+@utility capiz-glass {
+  background-color: rgb(243 236 223 / 0.08);
+  /* Capiz shell: a faint pearly sheen, not a grid. */
+  background-image: linear-gradient(
+    115deg,
+    rgb(255 255 255 / 0.1),
+    transparent 40%,
+    rgb(244 180 0 / 0.06)
+  );
+  border: 1px solid rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+/* A printed photograph: crisp edge, layered depth shadow. */
+@utility photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: var(--color-gabi-800);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.06) inset,
+    0 2px 4px rgb(20 12 8 / 0.25),
+    0 24px 48px -16px rgb(20 12 8 / 0.55);
+}
+
+/* 3D tilt (see components/immersive/Tilt.tsx). */
+.tilt-scene {
+  perspective: 1000px;
+}
+.tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+.tilt[data-active] {
+  transition-duration: 0.12s;
+}
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 0%),
+    rgb(255 255 255 / 0.28),
+    transparent 55%
+  );
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  transition: opacity 0.4s;
+}
+.tilt[data-active] .tilt-glare {
+  opacity: 1;
+}
+/* Children that float above the card when it tilts. */
+.depth-1 {
+  transform: translateZ(28px);
+}
+.depth-2 {
+  transform: translateZ(56px);
+}
+
+/* 3D photo carousel on the home hero. */
+@keyframes ring-spin {
+  from {
+    transform: translateZ(calc(var(--ring-r) * -1)) rotateY(0deg);
+  }
+  to {
+    transform: translateZ(calc(var(--ring-r) * -1)) rotateY(-360deg);
+  }
+}
+.ring {
+  transform-style: preserve-3d;
+  animation: ring-spin 60s linear infinite;
+}
+.ring:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    animation: none;
+    transform: translateZ(calc(var(--ring-r) * -1));
+  }
+}
+
+/* Scroll reveal: elements rise and un-tilt into place (JS adds data-shown). */
+.reveal {
+  opacity: 0;
+  transform: perspective(900px) translateY(36px) rotateX(10deg);
+  transition:
+    opacity 0.9s ease,
+    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal[data-shown] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

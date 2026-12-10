@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { PageBanner } from '../components/fiesta/PageBanner';
+import { PageBanner } from '../components/layout/PageBanner';
 import { RecipeCard } from '../components/RecipeCard';
 import { Seo } from '../components/Seo';
 import { LoadingState, ErrorState } from '../components/StatusViews';
@@ -35,7 +35,7 @@ export default function IngredientPage() {
         description={description ?? t('glossary.intro')}
         path={`/ingredients/${item.slug}`}
       />
-      <PageBanner title={name} intro={description ?? undefined} />
+      <PageBanner title={name} intro={description ?? undefined} eyebrow={t('glossary.title')} />
       <div className="mx-auto max-w-5xl space-y-6 px-4 pt-6 pb-16 sm:px-8">
         <Link
           to="/ingredients"
@@ -52,22 +52,19 @@ export default function IngredientPage() {
         )}
 
         <div className="grid gap-6 md:grid-cols-2">
-          <section
-            aria-labelledby="where"
-            className="space-y-3 rounded-[var(--radius-card)] bg-niyog-50 p-6 shadow-[var(--shadow-card)]"
-          >
-            <h2 id="where" className="font-script text-3xl font-normal text-ube">
+          <section aria-labelledby="where" className="space-y-3 border-t-2 border-kape pt-5">
+            <h2 id="where" className="font-display text-3xl">
               {t('ingredient.whereToBuy')}
             </h2>
             <dl className="space-y-2 text-[16px] leading-relaxed">
               <div>
-                <dt className="font-semibold">{t('ingredient.inPh')}</dt>
+                <dt className="eyebrow text-kape-muted">{t('ingredient.inPh')}</dt>
                 <dd>
                   {item.whereToBuyPh ? pick(lang, item.whereToBuyPh, item.whereToBuyPhFil) : '—'}
                 </dd>
               </div>
               <div>
-                <dt className="font-semibold">{t('ingredient.abroad')}</dt>
+                <dt className="eyebrow text-kape-muted">{t('ingredient.abroad')}</dt>
                 <dd>
                   {item.whereToBuyAbroad
                     ? pick(lang, item.whereToBuyAbroad, item.whereToBuyAbroadFil)
@@ -77,19 +74,16 @@ export default function IngredientPage() {
             </dl>
           </section>
 
-          <section
-            aria-labelledby="measuring"
-            className="space-y-3 rounded-[var(--radius-card)] bg-mangga-100 p-6"
-          >
-            <h2 id="measuring" className="font-script text-3xl font-normal text-kape">
+          <section aria-labelledby="measuring" className="space-y-3 border-t-2 border-kape pt-5">
+            <h2 id="measuring" className="font-display text-3xl">
               {t('ingredient.measuring')}
             </h2>
             {guide.length ? (
               <>
                 <p className="text-[15px]">{t('ingredient.measuringIntro')}</p>
-                <ul className="grid grid-cols-2 gap-2">
+                <ul className="grid grid-cols-2 gap-x-6">
                   {guide.map((row) => (
-                    <li key={row.unit} className="rounded-2xl bg-niyog-50 px-3 py-2">
+                    <li key={row.unit} className="border-b border-kape/15 py-2.5">
                       <span className="font-bold">
                         1 {row.unit === 'cup' ? t('units.cup_one') : t(`units.${row.unit}`)}
                       </span>{' '}
@@ -105,11 +99,8 @@ export default function IngredientPage() {
         </div>
 
         {item.substitutes.length > 0 && (
-          <section
-            aria-labelledby="subs"
-            className="space-y-3 rounded-[var(--radius-card)] bg-pandan-50 p-6"
-          >
-            <h2 id="subs" className="font-script text-3xl font-normal text-pandan-800">
+          <section aria-labelledby="subs" className="space-y-3 border-t-2 border-kape pt-5">
+            <h2 id="subs" className="font-display text-3xl">
               {t('ingredient.substitutes')}
             </h2>
             <ul className="space-y-2 text-[16px] leading-relaxed">

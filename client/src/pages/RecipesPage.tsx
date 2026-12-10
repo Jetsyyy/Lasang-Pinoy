@@ -12,7 +12,7 @@ import { Chip } from '../components/Chip';
 import { RecipeCard } from '../components/RecipeCard';
 import { useDuration } from '../components/RecipeMeta';
 import { Seo } from '../components/Seo';
-import { PageBanner } from '../components/fiesta/PageBanner';
+import { PageBanner } from '../components/layout/PageBanner';
 import { RecipeCardSkeleton } from '../components/Skeleton';
 import { EmptyState, ErrorState } from '../components/StatusViews';
 import { useCategories, useRecipes, useRegions } from '../features/recipes/queries';
@@ -94,6 +94,8 @@ export default function RecipesPage() {
           </>
         }
         intro={t('recipes.intro')}
+        eyebrow={t('recipes.eyebrow')}
+        photos={['ube-halaya', 'bibingka', 'halo-halo']}
       />
       <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-8">
         <Seo title={t('recipes.title')} description={t('recipes.intro')} path="/recipes" />

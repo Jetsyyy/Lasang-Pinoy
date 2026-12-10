@@ -1,59 +1,44 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Banderitas } from '../fiesta/Banderitas';
-import { Grass } from '../fiesta/Scenery';
-import { BilaoLogo } from './BilaoLogo';
+import { SunMark } from './SunMark';
 
 export function Footer() {
   const { t } = useTranslation();
+  const links = [
+    ['/recipes', t('nav.recipes')],
+    ['/map', t('nav.map')],
+    ['/search/ingredients', t('nav.byIngredient')],
+    ['/ingredients', t('nav.glossary')],
+    ['/credits', t('nav.credits')],
+  ] as const;
   return (
-    <footer className="no-print relative mt-0">
-      <Grass className="relative z-10 -mb-px h-10" />
-      <div className="bg-kahoy relative overflow-hidden text-niyog">
-        <Banderitas className="absolute inset-x-0 top-0 opacity-90" sag={18} count={22} />
-        <div className="relative mx-auto flex max-w-7xl flex-wrap justify-between gap-8 px-4 pt-20 pb-12 sm:px-8">
-          <div className="max-w-md space-y-2">
-            <p className="flex items-center gap-3">
-              <BilaoLogo className="size-12" />
-              <span className="font-script text-4xl text-mangga">{t('app.name')}</span>
+    <footer className="no-print on-dark grain bg-gabi-glow overflow-hidden text-capiz">
+      <div className="mx-auto max-w-7xl px-4 pt-20 pb-10 sm:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-10">
+          <div className="max-w-xl">
+            <SunMark className="size-12 text-mangga" />
+            <p className="font-display mt-6 text-[clamp(3rem,9vw,7rem)] text-capiz">
+              {t('app.name')}
+              <span className="text-mangga">.</span>
             </p>
-            <p className="font-serif text-lg">{t('app.tagline')}</p>
-            <p className="text-sm">{t('footer.about')}</p>
+            <p className="font-script mt-4 text-2xl text-capiz/90">{t('app.tagline')}</p>
           </div>
-          <ul className="flex flex-wrap items-start gap-x-6 gap-y-2">
-            <li>
-              <Link
-                to="/recipes"
-                className="font-semibold text-mangga-200 underline-offset-4 hover:underline"
-              >
-                {t('nav.recipes')}
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/search/ingredients"
-                className="font-semibold text-mangga-200 underline-offset-4 hover:underline"
-              >
-                {t('nav.byIngredient')}
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/map"
-                className="font-semibold text-mangga-200 underline-offset-4 hover:underline"
-              >
-                {t('nav.map')}
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/ingredients"
-                className="font-semibold text-mangga-200 underline-offset-4 hover:underline"
-              >
-                {t('nav.glossary')}
-              </Link>
-            </li>
+          <ul className="grid grid-cols-2 gap-x-10 gap-y-3 text-[15px]">
+            {links.map(([to, label]) => (
+              <li key={to}>
+                <Link
+                  to={to}
+                  className="text-capiz/85 underline-offset-4 hover:text-white hover:underline"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
           </ul>
+        </div>
+        <div className="mt-16 flex flex-wrap justify-between gap-4 border-t border-white/10 pt-6 text-[13px] text-capiz/70">
+          <p className="max-w-2xl">{t('footer.about')}</p>
+          <p>{t('footer.photos')}</p>
         </div>
       </div>
     </footer>

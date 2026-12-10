@@ -2,7 +2,7 @@ import { useId, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { Ingredient } from '@lasang-pinoy/shared';
-import { PageBanner } from '../components/fiesta/PageBanner';
+import { PageBanner } from '../components/layout/PageBanner';
 import { Seo } from '../components/Seo';
 import { Skeleton } from '../components/Skeleton';
 import { EmptyState, ErrorState } from '../components/StatusViews';
@@ -70,7 +70,7 @@ export default function GlossaryPage() {
           </div>
         ) : (
           <>
-            <h2 className="mt-6 text-sm font-semibold text-kape-muted" aria-live="polite">
+            <h2 className="eyebrow mt-8 text-kape-muted" aria-live="polite">
               {t('glossary.count', { count: groups.total })}
             </h2>
             {groups.total === 0 && <EmptyState>{t('glossary.empty')}</EmptyState>}
@@ -78,20 +78,28 @@ export default function GlossaryPage() {
               <section key={letter} aria-labelledby={`letter-${letter}`} className="mt-6">
                 <h3
                   id={`letter-${letter}`}
-                  className="mb-3 font-script text-4xl font-normal text-ube"
+                  className="mb-2 font-display text-6xl leading-none text-ube"
                 >
                   {letter}
                 </h3>
-                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
                   {items.map(({ i, name }) => {
                     const other = pick(lang, i.nameFil, i.nameEn);
                     return (
                       <li key={i.slug}>
                         <Link
                           to={`/ingredients/${i.slug}`}
-                          className="flex h-full flex-col gap-1 rounded-3xl border-l-8 border-pandan bg-niyog-50 p-5 shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-lift)]"
+                          className="group flex h-full flex-col gap-1 border-t border-kape/15 py-5 transition-colors hover:border-ube"
                         >
-                          <span className="font-serif text-xl font-bold">{name}</span>
+                          <span className="flex items-baseline justify-between gap-3 font-display text-2xl leading-tight">
+                            {name}
+                            <span
+                              aria-hidden="true"
+                              className="text-base text-ube opacity-0 transition-opacity group-hover:opacity-100"
+                            >
+                              →
+                            </span>
+                          </span>
                           {other.toLowerCase() !== name.toLowerCase() && (
                             <span className="text-sm text-kape-muted italic">{other}</span>
                           )}

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { UNIT_SYSTEMS, type RecipeDetail, type UnitSystem } from '@lasang-pinoy/shared';
@@ -11,10 +11,11 @@ import { ServingScaler } from '../components/ServingScaler';
 import { Skeleton } from '../components/Skeleton';
 import { ErrorState } from '../components/StatusViews';
 import { Timer } from '../components/Timer';
-import { DessertIllustration } from '../components/fiesta/DessertIllustration';
-import { FallingLeaves } from '../components/fiesta/FallingLeaves';
-import { FiestaStage } from '../components/fiesta/FiestaStage';
+import { DessertPhoto } from '../components/immersive/DessertPhoto';
+import { Reveal } from '../components/immersive/Reveal';
+import { Tilt } from '../components/immersive/Tilt';
 import { UnitToggle } from '../components/UnitToggle';
+import { photoFor } from '../features/photos/photos';
 import { displayIngredients } from '../features/recipes/ingredientDisplay';
 import { useRecipe } from '../features/recipes/queries';
 import { ApiRequestError } from '../lib/api';
@@ -99,334 +100,322 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
     void navigate(`${path}/cook?servings=${servings}`);
   }
 
+  const photo = photoFor(recipe.slug);
+  const times = (
+    [
+      ['prep', recipe.prepMinutes],
+      ['cook', recipe.cookMinutes],
+      ['rest', recipe.restMinutes],
+    ] as const
+  ).filter(([, m]) => m > 0);
+
   return (
-    <article className="mx-auto max-w-6xl px-4 pt-6 pb-28 sm:px-8 lg:pb-0">
+    <article className="pb-28 lg:pb-0">
       <Seo title={name} description={description} path={path} type="article" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
-      <Link
-        to="/recipes"
-        className="no-print mb-4 inline-flex min-h-11 items-center gap-2 rounded-full px-2 font-semibold text-ube"
-      >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          aria-hidden="true"
-        >
-          <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        {t('recipe.back')}
-      </Link>
-
-      {/* Hero: the dessert on a bilao, on a fiesta table by the capiz window */}
-      <FiestaStage className="rounded-[2rem] shadow-[var(--shadow-lift)]">
-        <FallingLeaves className="opacity-70" />
-        <div className="no-print absolute top-4 right-4 z-10 flex gap-2">
-          <Button
-            variant="secondary"
-            size="icon"
-            onClick={() => window.print()}
-            aria-label={t('recipe.print')}
-            title={t('recipe.print')}
-            className="border-0 shadow-lg"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
+      {/* Hero: the photograph, tilting in 3D, beside an editorial title block. */}
+      <header className="print-plain on-dark grain bg-gabi-glow overflow-hidden text-capiz">
+        <div className="mx-auto max-w-7xl px-4 pt-6 pb-16 sm:px-8 lg:pb-24">
+          <div className="no-print flex items-center justify-between gap-3">
+            <Link
+              to="/recipes"
+              className="inline-flex min-h-11 items-center gap-2 text-[14px] text-capiz/80 hover:text-white"
             >
-              <path
-                d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Button>
-          <Button
-            variant="secondary"
-            size="icon"
-            onClick={() => void share()}
-            aria-label={t('recipe.share')}
-            className="border-0 shadow-lg"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path
-                d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Button>
-        </div>
-        <span className="sr-only" aria-live="polite">
-          {shareNote}
-        </span>
-        <div className="relative grid items-end gap-2 pt-20 md:grid-cols-[1fr_1.1fr] md:pt-24 print:block print:pt-0">
-          <div className="relative order-2 md:order-1 print:hidden">
-            <DessertIllustration
-              slug={recipe.slug}
-              category={recipe.category.slug}
-              label={t('recipe.illustration', { name })}
-              className="relative z-10 mx-auto -mb-16 w-[78%] max-w-sm drop-shadow-[0_22px_22px_rgb(0_0_0/0.5)] md:-mb-20"
-            />
-            <div
-              aria-hidden="true"
-              className="bg-kahoy h-24 border-t-8 border-[#7a4a2c] shadow-[inset_0_10px_20px_rgb(0_0_0/0.35)] md:h-28"
-            />
+              <span aria-hidden="true">←</span>
+              {t('recipe.back')}
+            </Link>
+            <div className="flex gap-2">
+              <IconButton label={t('recipe.print')} onClick={() => window.print()}>
+                <path
+                  d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </IconButton>
+              <IconButton label={t('recipe.share')} onClick={() => void share()}>
+                <path
+                  d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </IconButton>
+            </div>
           </div>
+          <span className="sr-only" aria-live="polite">
+            {shareNote}
+          </span>
 
-          <div className="order-1 flex flex-col gap-4 px-5 pb-4 sm:px-8 md:order-2 md:pb-10 print:px-0">
-            <div className="flex flex-wrap gap-1.5">
-              <Badge tone="mangga">{place}</Badge>
-              <Badge tone="onDark">
-                {pick(lang, recipe.category.nameEn, recipe.category.nameFil)}
-              </Badge>
-              <Badge tone="onDark">{t(`difficulty.${recipe.difficulty}`)}</Badge>
-            </div>
-            <div>
-              <h1 className="font-script text-[clamp(3rem,7vw,4.75rem)] leading-[1] font-normal text-shadow-poster">
-                {name}
-              </h1>
-              {recipe.localName && recipe.localName.toLowerCase() !== name.toLowerCase() && (
-                <p className="mt-1 font-serif text-lg text-mangga-200 italic">{recipe.localName}</p>
+          <div className="mt-8 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+            <figure className="print:hidden">
+              <Tilt max={6}>
+                <div className="photo-frame aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]">
+                  <DessertPhoto
+                    slug={recipe.slug}
+                    name={name}
+                    priority
+                    sizes="(min-width: 1024px) 45vw, 100vw"
+                  />
+                </div>
+              </Tilt>
+              {photo && (
+                <figcaption className="mt-3 text-[12px] text-capiz/70">
+                  <a
+                    href={photo.source}
+                    className="underline-offset-4 hover:underline"
+                    rel="noopener"
+                  >
+                    {t('photo.credit', { author: photo.author, license: photo.license })}
+                  </a>
+                </figcaption>
               )}
-            </div>
-            <p className="text-[17px] leading-relaxed text-niyog">{description}</p>
-            <dl className="flex flex-wrap gap-2 text-[15px]">
-              {(
-                [
-                  ['prep', recipe.prepMinutes],
-                  ['cook', recipe.cookMinutes],
-                  ['rest', recipe.restMinutes],
-                ] as const
-              )
-                .filter(([, m]) => m > 0)
-                .map(([key, m]) => (
-                  <div key={key} className="flex gap-1 rounded-2xl bg-black/30 px-3 py-1.5">
-                    <dt className="order-2 text-niyog">{t(`recipe.${key}`)}</dt>
-                    <dd className="order-1 font-bold text-white">{duration(m)}</dd>
+            </figure>
+
+            <div className="space-y-6">
+              <p className="eyebrow flex flex-wrap gap-x-3 gap-y-1 text-mangga-200">
+                <span>{place}</span>
+                <span aria-hidden="true">/</span>
+                <span>{pick(lang, recipe.category.nameEn, recipe.category.nameFil)}</span>
+                <span aria-hidden="true">/</span>
+                <span>{t(`difficulty.${recipe.difficulty}`)}</span>
+              </p>
+              <div>
+                <h1 className="font-display text-[clamp(3.25rem,8vw,7rem)]">{name}</h1>
+                {recipe.localName && recipe.localName.toLowerCase() !== name.toLowerCase() && (
+                  <p className="font-script mt-3 text-2xl text-mangga-200">{recipe.localName}</p>
+                )}
+              </div>
+              <p className="max-w-xl text-lg leading-relaxed text-capiz/85">{description}</p>
+              <dl className="flex flex-wrap border-y border-white/15">
+                {times.map(([key, m]) => (
+                  <div
+                    key={key}
+                    className="flex flex-col-reverse border-r border-white/15 py-4 pr-6 pl-0 [&:not(:first-child)]:pl-6"
+                  >
+                    <dt className="eyebrow mt-1 text-[10px] text-capiz/70">{t(`recipe.${key}`)}</dt>
+                    <dd className="font-display text-3xl">{duration(m)}</dd>
                   </div>
                 ))}
-              <div className="flex gap-1 rounded-2xl bg-mangga px-3 py-1.5 text-kape">
-                <dt>{t('recipe.totalTime')}:</dt>
-                <dd className="font-bold">{duration(recipe.totalMinutes)}</dd>
+                <div className="flex flex-col-reverse py-4 pl-6">
+                  <dt className="eyebrow mt-1 text-[10px] text-mangga-200">
+                    {t('recipe.totalTime')}
+                  </dt>
+                  <dd className="font-display text-3xl text-mangga">
+                    {duration(recipe.totalMinutes)}
+                  </dd>
+                </div>
+              </dl>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                {/* Wrapper, because Button's own inline-flex would override `hidden`. */}
+                <div className="no-print hidden lg:block">
+                  <Button
+                    variant="accent"
+                    size="lg"
+                    onClick={startCooking}
+                    className="text-gabi shadow-[0_18px_40px_-12px_rgb(244_180_0/0.6)]"
+                  >
+                    {t('recipe.startCooking')}
+                    <PlayIcon />
+                  </Button>
+                </div>
+                {recipe.isTested ? (
+                  <Badge tone="pandan" icon={<CheckIcon />}>
+                    {t('recipe.tested')}
+                  </Badge>
+                ) : (
+                  <p className="flex items-center gap-2 text-sm text-capiz/75">
+                    <InfoIcon />
+                    {t('recipe.untested')}
+                  </p>
+                )}
               </div>
-            </dl>
-            {/* Wrapper, because Button's own inline-flex would override `hidden`. */}
-            <div className="no-print hidden lg:block">
-              <Button variant="accent" size="lg" onClick={startCooking} className="shadow-lg">
-                {t('recipe.startCooking')}
-                <PlayIcon />
-              </Button>
             </div>
-            {recipe.isTested ? (
-              <Badge tone="pandan" className="self-start" icon={<CheckIcon />}>
-                {t('recipe.tested')}
-              </Badge>
-            ) : (
-              <p className="flex items-center gap-2 text-sm text-niyog">
-                <InfoIcon />
-                {t('recipe.untested')}
-              </p>
-            )}
           </div>
         </div>
-      </FiestaStage>
+      </header>
 
-      {/* Origin story */}
-      <section
-        aria-labelledby="origin"
-        className="print-plain bg-dahon relative mt-6 overflow-hidden rounded-[var(--radius-card)] p-6 text-white shadow-[var(--shadow-card)] sm:p-8 print:px-0"
-      >
-        <h2 id="origin" className="font-script text-4xl font-normal text-mangga sm:text-5xl">
-          {t('recipe.whyProud')}
-        </h2>
-        <p className="mt-3 max-w-3xl text-[17px] leading-relaxed">
-          {pick(lang, recipe.originStoryEn, recipe.originStoryFil)}
-        </p>
-        {!recipe.originVerified && (
-          <p className="mt-3 text-sm text-mangga-200">{t('recipe.originUnverified')}</p>
-        )}
+      {/* Origin story: an editorial pull-quote. */}
+      <section aria-labelledby="origin" className="bg-niyog px-4 py-20 sm:px-8 print:py-6">
+        <Reveal className="mx-auto max-w-4xl">
+          <h2 id="origin" className="eyebrow text-latik-700">
+            {t('recipe.whyProud')}
+          </h2>
+          <p className="mt-6 font-serif text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.35] text-kape [font-variation-settings:'opsz'_72] first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-[4.5em] first-letter:leading-[0.8] first-letter:text-ube">
+            {pick(lang, recipe.originStoryEn, recipe.originStoryFil)}
+          </p>
+          {!recipe.originVerified && (
+            <p className="mt-6 text-sm text-kape-muted">{t('recipe.originUnverified')}</p>
+          )}
+        </Reveal>
       </section>
 
-      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,26rem)_1fr]">
-        {/* Ingredients */}
-        <div className="space-y-6 lg:sticky lg:top-4">
-          <section
-            aria-labelledby="ingredients"
-            className="space-y-4 rounded-[var(--radius-card)] border-[6px] border-[#d7ae6e] bg-niyog-50 p-5 shadow-[var(--shadow-card)]"
-          >
-            <div className="flex items-baseline justify-between gap-2">
-              <h2 id="ingredients" className="font-script text-4xl font-normal text-ube">
-                {t('recipe.ingredients')}
-              </h2>
-              <span className="text-sm text-kape-muted print:hidden" aria-live="polite">
-                {t('recipe.checkedCount', {
-                  checked: checked.size,
-                  total: recipe.ingredients.length,
-                })}
-              </span>
-            </div>
-            <div className="no-print space-y-3">
-              <UnitToggle value={system} onChange={setSystem} />
-              <ServingScaler
-                baseServings={recipe.baseServings}
-                servings={servings}
-                onChange={setServings}
-              />
-              <p className="text-sm font-semibold" aria-live="polite">
-                {t('recipe.servings', { count: servings })}
-              </p>
-            </div>
-            {groups.map((group, gi) => (
-              <div key={`${group.label ?? 'main'}-${gi}`} className="space-y-2">
-                {group.label && (
-                  <h3 className="font-sans text-[13px] font-bold tracking-wider text-latik-700 uppercase">
-                    {group.label}
-                  </h3>
-                )}
-                <ul className="grid grid-cols-2 gap-2">
-                  {group.items.map((item) => (
-                    <li key={item.id}>
-                      <IngredientTile
-                        amount={item.amount}
-                        name={item.name}
-                        note={item.note}
-                        conversionNote={item.conversionNote}
-                        checked={checked.has(item.id)}
-                        onChange={(on) => toggle(item.id, on)}
-                        about={{
-                          href: `/ingredients/${item.slug}`,
-                          label: t('ingredient.about', { name: item.name }),
-                        }}
-                      />
-                    </li>
-                  ))}
-                </ul>
+      <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-8">
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-14">
+          {/* Ingredients */}
+          <div className="space-y-6 lg:sticky lg:top-4">
+            <section
+              aria-labelledby="ingredients"
+              className="space-y-5 border-t-2 border-kape pt-6"
+            >
+              <div className="flex items-baseline justify-between gap-2">
+                <h2 id="ingredients" className="font-display text-4xl">
+                  {t('recipe.ingredients')}
+                </h2>
+                <span className="text-sm text-kape-muted print:hidden" aria-live="polite">
+                  {t('recipe.checkedCount', {
+                    checked: checked.size,
+                    total: recipe.ingredients.length,
+                  })}
+                </span>
               </div>
-            ))}
-          </section>
-
-          {recipe.substitutes.length > 0 && (
-            <section
-              aria-labelledby="substitutes"
-              className="space-y-3 rounded-[var(--radius-card)] bg-pandan-50 p-5"
-            >
-              <h2 id="substitutes" className="text-xl font-bold text-pandan-800">
-                {t('recipe.substitutes')}
-              </h2>
-              <ul className="space-y-3">
-                {recipe.substitutes.map((s) => (
-                  <li key={s.id} className="text-[15px] leading-relaxed">
-                    <p className="font-semibold text-pandan-800">
-                      {t('recipe.substituteFor', {
-                        name: pick(
-                          lang,
-                          s.forIngredient.nameEn,
-                          s.forIngredient.nameFil,
-                        ).toLowerCase(),
-                      })}
-                    </p>
-                    <p>
-                      <strong>
-                        {s.substitute
-                          ? pick(lang, s.substitute.nameEn, s.substitute.nameFil)
-                          : s.substituteText && pick(lang, s.substituteText, s.substituteTextFil)}
-                      </strong>
-                      {s.ratio && ` (${t('recipe.ratio')} ${s.ratio})`}
-                      {s.tasteImpactNote &&
-                        `. ${pick(lang, s.tasteImpactNote, s.tasteImpactNoteFil)}`}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </div>
-
-        {/* Steps */}
-        <div className="space-y-6">
-          <section aria-labelledby="steps" className="space-y-3">
-            <h2 id="steps" className="px-1 font-script text-4xl font-normal text-ube">
-              {t('recipe.steps')}
-            </h2>
-            <ol className="space-y-3">
-              {recipe.steps.map((step) => (
-                <li
-                  key={step.stepNumber}
-                  tabIndex={-1}
-                  className="flex scroll-mt-4 gap-4 rounded-3xl border-l-8 border-pandan bg-niyog-50 p-5 shadow-[var(--shadow-card)] print:break-inside-avoid print:p-3"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="flex size-11 flex-none items-center justify-center rounded-full bg-mangga font-serif text-lg font-black shadow-[0_0_0_4px_#fdf1d3,0_0_0_6px_#f4b400]"
-                  >
-                    {step.stepNumber}
-                  </span>
-                  <div className="min-w-0 space-y-3">
-                    <p className="text-[17px] leading-relaxed">
-                      <span className="sr-only">{t('recipe.step', { n: step.stepNumber })}: </span>
-                      {pick(lang, step.instructionEn, step.instructionFil)}
-                    </p>
-                    {(step.tipEn || step.tipFil) && (
-                      <p className="rounded-2xl bg-mangga-100 px-4 py-2.5 text-[15px]">
-                        <strong>{t('recipe.tip')}:</strong> {pick(lang, step.tipEn, step.tipFil)}
-                      </p>
-                    )}
-                    {step.timerSeconds && (
-                      <Timer seconds={step.timerSeconds} className="no-print" />
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          {recipe.troubleshooting.length > 0 && (
-            <section
-              aria-labelledby="troubleshooting"
-              className="space-y-4 rounded-[var(--radius-card)] bg-mangga-100 p-6"
-            >
-              <h2 id="troubleshooting" className="text-2xl font-bold">
-                {t('recipe.troubleshooting')}
-              </h2>
-              {recipe.troubleshooting.map((item) => (
-                <div key={item.id} className="space-y-1 print:break-inside-avoid">
-                  <h3 className="text-lg font-bold">
-                    {pick(lang, item.problemEn, item.problemFil)}
-                  </h3>
-                  <p className="text-[15px] leading-relaxed">
-                    <strong>{t('recipe.cause')}:</strong> {pick(lang, item.causeEn, item.causeFil)}
-                  </p>
-                  <p className="text-[15px] leading-relaxed">
-                    <strong>{t('recipe.fix')}:</strong> {pick(lang, item.fixEn, item.fixFil)}
-                  </p>
+              <div className="no-print space-y-3">
+                <UnitToggle value={system} onChange={setSystem} />
+                <ServingScaler
+                  baseServings={recipe.baseServings}
+                  servings={servings}
+                  onChange={setServings}
+                />
+                <p className="text-sm font-semibold" aria-live="polite">
+                  {t('recipe.servings', { count: servings })}
+                </p>
+              </div>
+              {groups.map((group, gi) => (
+                <div key={`${group.label ?? 'main'}-${gi}`} className="space-y-2">
+                  {group.label && (
+                    <h3 className="font-sans text-[13px] font-bold tracking-wider text-latik-700 uppercase">
+                      {group.label}
+                    </h3>
+                  )}
+                  <ul className="grid grid-cols-2 gap-x-4">
+                    {group.items.map((item) => (
+                      <li key={item.id}>
+                        <IngredientTile
+                          amount={item.amount}
+                          name={item.name}
+                          note={item.note}
+                          conversionNote={item.conversionNote}
+                          checked={checked.has(item.id)}
+                          onChange={(on) => toggle(item.id, on)}
+                          about={{
+                            href: `/ingredients/${item.slug}`,
+                            label: t('ingredient.about', { name: item.name }),
+                          }}
+                        />
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </section>
-          )}
-        </div>
-      </div>
 
-      <p className="mt-8 hidden text-sm print:block">
-        {t('recipe.printedFrom', { url: `${origin}${path}` })}
-      </p>
+            {recipe.substitutes.length > 0 && (
+              <section
+                aria-labelledby="substitutes"
+                className="space-y-3 border-t border-niyog-300 pt-6"
+              >
+                <h2 id="substitutes" className="text-xl font-bold text-pandan-800">
+                  {t('recipe.substitutes')}
+                </h2>
+                <ul className="space-y-3">
+                  {recipe.substitutes.map((s) => (
+                    <li key={s.id} className="text-[15px] leading-relaxed">
+                      <p className="font-semibold text-pandan-800">
+                        {t('recipe.substituteFor', {
+                          name: pick(
+                            lang,
+                            s.forIngredient.nameEn,
+                            s.forIngredient.nameFil,
+                          ).toLowerCase(),
+                        })}
+                      </p>
+                      <p>
+                        <strong>
+                          {s.substitute
+                            ? pick(lang, s.substitute.nameEn, s.substitute.nameFil)
+                            : s.substituteText && pick(lang, s.substituteText, s.substituteTextFil)}
+                        </strong>
+                        {s.ratio && ` (${t('recipe.ratio')} ${s.ratio})`}
+                        {s.tasteImpactNote &&
+                          `. ${pick(lang, s.tasteImpactNote, s.tasteImpactNoteFil)}`}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
+
+          {/* Steps */}
+          <div className="space-y-6">
+            <section aria-labelledby="steps" className="space-y-2 border-t-2 border-kape pt-6">
+              <h2 id="steps" className="font-display text-4xl">
+                {t('recipe.steps')}
+              </h2>
+              <ol className="divide-y divide-niyog-300">
+                {recipe.steps.map((step) => (
+                  <li
+                    key={step.stepNumber}
+                    tabIndex={-1}
+                    className="flex scroll-mt-20 gap-6 py-7 print:break-inside-avoid print:py-3"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="font-script w-12 flex-none text-right text-5xl leading-none text-ube"
+                    >
+                      {String(step.stepNumber).padStart(2, '0')}
+                    </span>
+                    <div className="min-w-0 space-y-3">
+                      <p className="text-[18px] leading-relaxed">
+                        <span className="sr-only">
+                          {t('recipe.step', { n: step.stepNumber })}:{' '}
+                        </span>
+                        {pick(lang, step.instructionEn, step.instructionFil)}
+                      </p>
+                      {(step.tipEn || step.tipFil) && (
+                        <p className="border-l-2 border-mangga pl-4 text-[15px] text-kape-muted">
+                          <strong>{t('recipe.tip')}:</strong> {pick(lang, step.tipEn, step.tipFil)}
+                        </p>
+                      )}
+                      {step.timerSeconds && (
+                        <Timer seconds={step.timerSeconds} className="no-print" />
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            {recipe.troubleshooting.length > 0 && (
+              <section
+                aria-labelledby="troubleshooting"
+                className="space-y-5 bg-gabi p-8 text-capiz on-dark print:bg-transparent print:p-0 print:text-black"
+              >
+                <h2 id="troubleshooting" className="font-display text-3xl">
+                  {t('recipe.troubleshooting')}
+                </h2>
+                {recipe.troubleshooting.map((item) => (
+                  <div key={item.id} className="space-y-1 print:break-inside-avoid">
+                    <h3 className="font-script text-xl text-mangga-200">
+                      {pick(lang, item.problemEn, item.problemFil)}
+                    </h3>
+                    <p className="text-[15px] leading-relaxed">
+                      <strong>{t('recipe.cause')}:</strong>{' '}
+                      {pick(lang, item.causeEn, item.causeFil)}
+                    </p>
+                    <p className="text-[15px] leading-relaxed">
+                      <strong>{t('recipe.fix')}:</strong> {pick(lang, item.fixEn, item.fixFil)}
+                    </p>
+                  </div>
+                ))}
+              </section>
+            )}
+          </div>
+        </div>
+
+        <p className="mt-8 hidden text-sm print:block">
+          {t('recipe.printedFrom', { url: `${origin}${path}` })}
+        </p>
+      </div>
 
       {/* Start cooking — sticky at the bottom on phones and tablets */}
       <div className="no-print fixed inset-x-4 bottom-4 z-20 lg:hidden">
@@ -484,16 +473,47 @@ function InfoIcon() {
 
 function RecipeSkeleton() {
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 pt-16 sm:px-8" aria-busy="true">
-      <div className="grid gap-6 md:grid-cols-2">
-        <Skeleton className="h-72" />
-        <div className="space-y-4 py-6">
-          <Skeleton className="h-6 w-40" />
-          <Skeleton className="h-12 w-3/4" />
-          <Skeleton className="h-20" />
+    <div className="bg-gabi px-4 pt-16 pb-24 sm:px-8" aria-busy="true">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
+        <Skeleton className="aspect-[4/5] rounded-[4px] bg-white/10" />
+        <div className="space-y-5 py-10">
+          <Skeleton className="h-4 w-48 bg-white/10" />
+          <Skeleton className="h-24 w-3/4 bg-white/10" />
+          <Skeleton className="h-20 bg-white/10" />
         </div>
       </div>
-      <Skeleton className="h-36" />
     </div>
+  );
+}
+
+function IconButton({
+  label,
+  onClick,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className="flex size-11 items-center justify-center rounded-full border border-white/20 text-capiz transition-colors hover:border-mangga hover:text-white"
+    >
+      <svg
+        width="19"
+        height="19"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        aria-hidden="true"
+      >
+        {children}
+      </svg>
+    </button>
   );
 }

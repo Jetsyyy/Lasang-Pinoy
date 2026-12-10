@@ -6,7 +6,6 @@
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",
     "@fontsource-variable/inter": "^5.3.1",
-    "@fontsource/kaushan-script": "^5.3.1",
     "@lasang-pinoy/shared": "^0.1.0",
     "@tanstack/react-query": "^5.108.7",
     "framer-motion": "^15.0.2",

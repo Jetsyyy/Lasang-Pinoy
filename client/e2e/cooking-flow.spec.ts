@@ -15,6 +15,8 @@ test('search → open recipe → change units → scale servings → cooking mod
   await page.getByRole('searchbox', { name: 'Search desserts' }).fill('leche flan');
   await page.getByRole('button', { name: 'Hanapin' }).click();
   await expect(page).toHaveURL(/\/recipes\?q=leche\+flan|\/recipes\?q=leche%20flan/);
+  // The URL changes before the lazy results page replaces home (which also lists Leche Flan).
+  await expect(page.getByRole('heading', { level: 1, name: /Mga Recipe/ })).toBeVisible();
 
   // Open the recipe.
   await page.getByRole('link', { name: 'Leche Flan', exact: true }).click();

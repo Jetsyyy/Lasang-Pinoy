@@ -28,6 +28,18 @@ const t = (name: string): string => {
   return v;
 };
 
+/** A translucent color (e.g. `text-capiz/70`) as it actually renders over a solid background. */
+function over(fg: string, bg: string, alpha: number): string {
+  const ch = (h: string, i: number) => parseInt(h.slice(i, i + 2), 16);
+  return (
+    '#' +
+    [1, 3, 5]
+      .map((i) => Math.round(ch(fg, i) * alpha + ch(bg, i) * (1 - alpha)))
+      .map((v) => v.toString(16).padStart(2, '0'))
+      .join('')
+  );
+}
+
 /** Every text/background pair the UI uses for normal-size text. AA needs 4.5:1. */
 const TEXT_PAIRS: [string, string, string][] = [
   ['kape on niyog', t('kape'), t('niyog')],
@@ -59,6 +71,16 @@ const TEXT_PAIRS: [string, string, string][] = [
   ['white on gumamela', WHITE, t('gumamela')],
   ['kape on langit-50', t('kape'), t('langit-50')],
   ['ube-700 on langit-50', t('ube-700'), t('langit-50')],
+  // Immersive night surfaces (gabi). The glow only lightens a few corners slightly; gabi-700
+  // stands in for the lightest point.
+  ['capiz on gabi', t('capiz'), t('gabi')],
+  ['capiz on gabi-700', t('capiz'), t('gabi-700')],
+  ['capiz/80 on gabi-700', over(t('capiz'), t('gabi-700'), 0.8), t('gabi-700')],
+  ['capiz/70 on gabi-700', over(t('capiz'), t('gabi-700'), 0.7), t('gabi-700')],
+  ['mangga on gabi-700', t('mangga'), t('gabi-700')],
+  ['mangga-200 on gabi-700', t('mangga-200'), t('gabi-700')],
+  ['gabi on capiz', t('gabi'), t('capiz')],
+  ['kape on mangga (hero button)', t('kape'), t('mangga')],
 ];
 
 describe('WCAG AA contrast for text', () => {

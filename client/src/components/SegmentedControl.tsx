@@ -24,7 +24,8 @@ export function SegmentedControl<T extends string | number>({
   segments: Segment<T>[];
   value: T | null;
   onChange: (value: T) => void;
-  variant?: 'pill' | 'square';
+  /** `onDark`: hairline pill for dark surfaces (header). */
+  variant?: 'pill' | 'square' | 'onDark';
   className?: string;
 }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -50,7 +51,11 @@ export function SegmentedControl<T extends string | number>({
       role="radiogroup"
       aria-label={label}
       className={cx(
-        variant === 'pill' ? 'flex rounded-full bg-niyog-200 p-1' : 'flex gap-1.5',
+        variant === 'pill'
+          ? 'flex rounded-full bg-niyog-200 p-1'
+          : variant === 'onDark'
+            ? 'flex rounded-full border border-white/20 p-0.5'
+            : 'flex gap-1.5',
         className,
       )}
     >
@@ -71,17 +76,22 @@ export function SegmentedControl<T extends string | number>({
             onKeyDown={(e) => onKeyDown(e, i)}
             className={cx(
               'min-h-11 font-semibold transition-colors',
-              variant === 'pill'
+              variant === 'onDark'
                 ? cx(
-                    'flex-1 rounded-full px-3 text-sm',
-                    checked ? 'bg-kape text-white' : 'text-kape hover:bg-niyog-300/60',
+                    'min-h-10 flex-1 rounded-full px-3 text-xs tracking-[0.15em]',
+                    checked ? 'bg-capiz text-gabi' : 'text-capiz/80 hover:text-white',
                   )
-                : cx(
-                    'min-w-11 rounded-2xl border-[1.5px] px-2 text-sm',
-                    checked
-                      ? 'border-ube bg-ube text-white'
-                      : 'border-niyog-300 bg-niyog-50 text-kape hover:border-ube',
-                  ),
+                : variant === 'pill'
+                  ? cx(
+                      'flex-1 rounded-full px-3 text-sm',
+                      checked ? 'bg-kape text-white' : 'text-kape hover:bg-niyog-300/60',
+                    )
+                  : cx(
+                      'min-w-11 rounded-2xl border-[1.5px] px-2 text-sm',
+                      checked
+                        ? 'border-ube bg-ube text-white'
+                        : 'border-niyog-300 bg-niyog-50 text-kape hover:border-ube',
+                    ),
             )}
           >
             {seg.label}

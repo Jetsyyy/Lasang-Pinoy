@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '../components/Button';
 import { RecipeCard } from '../components/RecipeCard';
 import { Seo } from '../components/Seo';
-import { PageBanner } from '../components/fiesta/PageBanner';
+import { PageBanner } from '../components/layout/PageBanner';
 import { RecipeCardSkeleton } from '../components/Skeleton';
 import { EmptyState, ErrorState } from '../components/StatusViews';
 import { useRecipesByIngredient } from '../features/recipes/queries';

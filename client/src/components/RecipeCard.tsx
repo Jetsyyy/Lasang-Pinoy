@@ -1,60 +1,79 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { RecipeCard as RecipeCardData } from '@lasang-pinoy/shared';
 import { pick, placeLabel } from '../lib/content';
-import { Badge } from './Badge';
-import { LeafEdge } from './Card';
-import { DessertIllustration } from './fiesta/DessertIllustration';
+import { DessertPhoto } from './immersive/DessertPhoto';
+import { Tilt } from './immersive/Tilt';
 import { useDuration } from './RecipeMeta';
 
+/**
+ * A dessert as a printed photograph that tilts toward the pointer; its name and province
+ * float above the photo in 3D.
+ */
 export function RecipeCard({
   recipe,
   footer,
+  sizes = '(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw',
 }: {
   recipe: RecipeCardData;
-  footer?: React.ReactNode;
+  footer?: ReactNode;
+  sizes?: string;
 }) {
   const { t, i18n } = useTranslation();
   const duration = useDuration();
   const name = pick(i18n.language, recipe.nameEn, recipe.nameFil);
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] bg-niyog-50 shadow-[var(--shadow-card)] ring-1 ring-niyog-300 transition-[translate,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-      {/* The dessert served on a bilao, on a wooden table. */}
-      <div className="bg-kahoy relative flex h-48 items-center justify-center overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_45%,rgb(255_210_130/0.35),transparent_70%)]"
-        />
-        <DessertIllustration
-          slug={recipe.slug}
-          category={recipe.category.slug}
-          className="relative h-[92%] w-auto drop-shadow-[0_10px_12px_rgb(0_0_0/0.45)] transition-transform duration-300 group-hover:rotate-6 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
-        />
-        <span className="absolute top-3 left-3 rounded-full bg-kape/80 px-2.5 py-1 text-[13px] font-semibold text-white">
-          {duration(recipe.totalMinutes)}
-        </span>
-      </div>
-      <LeafEdge className="-mt-px text-pandan" />
-      <div className="flex flex-1 flex-col gap-2 p-5 pt-3">
-        <div className="flex flex-wrap gap-1.5">
-          <Badge tone="ube">{placeLabel(recipe) ?? t('recipe.nationwide')}</Badge>
-          {recipe.isTested && <Badge tone="pandan">{t('recipe.tested')}</Badge>}
+    <article className="group relative flex h-full flex-col gap-3">
+      <Tilt>
+        <div className="photo-frame aspect-[4/5]">
+          <DessertPhoto
+            slug={recipe.slug}
+            name={name}
+            decorative
+            sizes={sizes}
+            className="transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgb(15_9_6/0.92))]"
+          />
+          <span className="depth-1 absolute top-3 right-3 rounded-sm bg-gabi/75 px-2 py-1 text-[12px] font-semibold tracking-wide text-capiz backdrop-blur-sm">
+            {duration(recipe.totalMinutes)}
+          </span>
+          <div className="depth-1 absolute inset-x-0 bottom-0 p-5 text-white">
+            <p className="eyebrow text-mangga-200">
+              {placeLabel(recipe) ?? t('recipe.nationwide')}
+            </p>
+            <h3 className="font-display mt-2 text-[clamp(1.7rem,2.6vw,2.2rem)]">
+              <Link
+                to={`/recipes/${recipe.slug}`}
+                className="after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none"
+              >
+                {name}
+              </Link>
+            </h3>
+            <p className="mt-2 text-[13px] text-capiz/85">
+              {pick(i18n.language, recipe.category.nameEn, recipe.category.nameFil)}
+              <span aria-hidden="true"> · </span>
+              {t(`difficulty.${recipe.difficulty}`)}
+              {recipe.isTested && (
+                <>
+                  <span aria-hidden="true"> · </span>
+                  {t('recipe.tested')}
+                </>
+              )}
+            </p>
+          </div>
         </div>
-        <h3 className="font-script text-[28px] leading-tight font-normal">
-          <Link
-            to={`/recipes/${recipe.slug}`}
-            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-has-[:focus-visible]:underline"
-          >
-            {name}
-          </Link>
-        </h3>
-        <p className="text-sm text-kape-muted">
-          {pick(i18n.language, recipe.category.nameEn, recipe.category.nameFil)} ·{' '}
-          {t(`difficulty.${recipe.difficulty}`)}
-        </p>
-        {footer}
-      </div>
+      </Tilt>
+      {/* Keyboard focus ring for the whole card (the link's own outline is hidden). */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-1.5 hidden rounded-md outline-3 outline-mangga group-has-[:focus-visible]:block"
+      />
+      {footer && <div className="relative z-20">{footer}</div>}
     </article>
   );
 }
