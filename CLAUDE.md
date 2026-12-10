@@ -1,0 +1,134 @@
+# CLAUDE.md — Lasang Pinoy
+
+Project rules for every Claude session. Read this before touching code.
+
+## What this is
+
+**Lasang Pinoy** — "Panghimagas na Pinagmamalaki ng Bawat Probinsya."
+A bilingual (English + Filipino) recipe system for the Philippines' provincial desserts,
+meant to be the trusted, step-by-step basis for cooking them — for Filipinos at home and abroad
+and for international cooks who don't know the ingredients or measures.
+Every recipe also tells its origin story (province/region and why it's proud of it).
+
+## How we work
+
+1. Build **one phase at a time** (Phase 1 MVP → Phase 2 Experience → Phase 3 Community).
+   Show a short plan and wait for the user's "go" before starting a phase.
+2. If something is unclear or a better approach exists, **ask or propose before changing course**.
+3. At the end of each phase report: what was built, exact commands to run locally, what to test manually.
+4. **One logical change per commit**, clear imperative commit messages (e.g. `feat(server): add recipes route`).
+5. Keep `README.md` current: setup, env vars, scripts, screenshots section.
+6. **Never commit `.env` files or secrets.** Always provide/update `.env.example`.
+
+### Commands given to the user
+
+The user is on **Windows PowerShell**. Every command must:
+- start with an explicit `cd` into the right folder (e.g. `cd client`), and
+- be PowerShell-compatible (no `&&` chaining for PS 5.1 — use `;` or separate lines; no `export`,
+  use `$env:NAME = "value"`; no `rm -rf`, use `Remove-Item -Recurse -Force`).
+
+npm scripts themselves must be cross-platform (use `cross-env`/`rimraf` or Node scripts, not bash).
+
+## Stack (fixed unless a strong reason is raised first)
+
+| Area | Choice |
+|---|---|
+| Layout | npm workspaces monorepo: `client/`, `server/`, `shared/` |
+| Frontend | React + Vite + TypeScript, Tailwind CSS, React Router, TanStack Query, Framer Motion |
+| Backend | Node.js + Express + TypeScript |
+| Database | PostgreSQL on **Neon**, **Drizzle ORM** with migrations |
+| Validation | **Zod**, schemas live in `shared/` and are used by both client and server |
+| i18n | `react-i18next` — `client/src/i18n/en.json`, `fil.json` |
+| Testing | Vitest (unit), Supertest (API), Playwright (E2E) |
+| Lint/format | ESLint + Prettier, `"strict": true` TypeScript |
+| Deploy | Client on Vercel. API: Vercel serverless vs Render — **user decides** (not yet chosen) |
+
+## Folder structure
+
+```
+lasang-pinoy/
+├── client/src/{components,pages,features,lib,i18n,styles,assets}
+├── server/src/{db,routes,controllers,services,middleware,utils}
+├── server/seed/          # recipe seed JSON (version-controlled)
+├── shared/               # Zod schemas + inferred types
+├── README.md
+└── CLAUDE.md
+```
+
+Server layering: `routes` (wiring) → `controllers` (HTTP in/out, validation) → `services` (logic + DB).
+Controllers never touch Drizzle directly.
+
+## Code conventions
+
+- TypeScript strict. **No `any`** unless justified in a comment on the same line.
+- Types come from Zod (`z.infer`) in `shared/` — don't hand-duplicate API types.
+- Pure functions for anything computational (units, scaling, formatting) — and they must be unit-tested.
+- Named exports; one component per file; files `PascalCase.tsx` for components, `camelCase.ts` otherwise.
+- No hardcoded UI strings — everything goes through i18n (en + fil).
+
+## Data rules (critical)
+
+- **Quantities are stored in base units only: `g`, `ml`, or `piece`.** Never store "1 cup" as truth.
+  `display_hint` (e.g. "1 tasa") is a hint, not the source of truth. Convert on display.
+- Weight↔volume conversion uses per-ingredient **density (g/ml)**. No density → show the base unit; **never guess**.
+- Filipino measures: **1 tasa = 240 ml, 1 kutsara = 15 ml, 1 kutsarita = 5 ml.**
+- Scaling "piece" items (eggs) to fractions: round sensibly and show a note.
+- Display fractions friendly (½, ⅓, ¼, ¾), not 0.333.
+
+## Content accuracy rules (very important)
+
+- Seeded recipes: **`is_tested = false`** always. Only the user marks a recipe tested after cooking it.
+- Seeded recipes: **`origin_verified = false`** always, with a `TODO: verify origin` note.
+- **Do not invent** history, dates, founders, or famous-shop claims. Keep origin stories general until verified.
+- Use realistic standard home-cooking quantities; if unsure, leave a `TODO` instead of guessing.
+- Images: local SVG placeholders only. **Never hotlink copyrighted photos.**
+
+## API
+
+- REST, versioned under `/api/v1`.
+- Zod validation on all inputs (query, params, body).
+- Error shape everywhere: `{ "error": { "code": string, "message": string } }` via a central Express error handler.
+- Paginated list endpoints (`page`, `limit`, return totals).
+- `helmet`, rate limiting, CORS locked to `CLIENT_URL`. Config from env vars, validated with Zod at startup.
+
+## Design system
+
+Modern and clean with Filipino details. No flag-color overload, no jeepney clipart.
+
+Tokens (Tailwind theme): `ube #6B3FA0` (primary) · `mangga #F4B400` (accent) · `pandan #4E8D3A` (success) ·
+`niyog #FBF6EC` (background) · `kape #3B2A20` (text) · `latik #A47148` (muted).
+**Check WCAG AA contrast** for every text/background pair (e.g. mangga and latik are not safe as small text on niyog).
+
+- Headings: warm serif (Fraunces). Body/steps: readable sans (Inter). Cooking-mode steps ≥ 18px.
+- Motifs: low-opacity banig SVG pattern in header/footer; banana-leaf accent on cards; bilao framing for featured.
+- Microcopy: loading "Hinahalo pa…", empty favorites "Wala pang laman ang bilao mo",
+  404 "Naku! Naubos na yata ang hinahanap mo.", success "Sarap! Na-save na."
+- Framer Motion, subtle; always respect `prefers-reduced-motion`.
+- Build tokens + component library (Button, Badge, Card, Chip, UnitToggle, ServingScaler, Timer) **before** pages.
+
+### Visual references (from the user, Dec 2026)
+
+Two mood-board images were shared. Take the *ideas*, adapted to our tokens; never copy their photos,
+layouts 1:1, or any site branding/watermarks from them.
+
+1. **Editorial festive banners** (Deviled Eggs / Puto Bumbong / Eggnog poster): big, heavy display type
+   overlapping the food photo; diagonal, angled color bands per dish; warm bokeh/sparkle accents.
+   → Use for **home hero, "Dessert of the Day", and seasonal (Pasko) collections**. One color band per
+   category drawn from our tokens (e.g. ube band for ube/puto bumbong). Keep sparkles subtle and
+   disabled under `prefers-reduced-motion`. Text over images must still pass WCAG AA (use a scrim).
+2. **Soft recipe-detail card UI** (cream background, food-bowl hero): rounded-2xl/3xl cards on `niyog`,
+   soft shadows, title + short description + time chip, round icon buttons (back, favorite, more),
+   one strong pill CTA (we use `ube` or a deep `pandan` instead of their green), and an
+   **ingredient grid of tiles with a check badge** and a "(x/y selected)" counter.
+   → Use for **recipe detail page**: ingredient tiles double as the tick-off checkboxes
+   (real `<input type="checkbox">` under the hood), primary CTA = "Start cooking" (cooking mode),
+   no cart/price — this is not a store.
+
+## Quality bar
+
+- Accessibility: semantic HTML, keyboard navigation, visible focus, alt text, ARIA on custom controls.
+- Performance: lazy images, route code-splitting; Lighthouse ≥ 90 on Perf/A11y/Best Practices/SEO.
+- SEO: per-recipe meta + Open Graph, **schema.org `Recipe` JSON-LD** on every recipe page.
+- UX states: loading skeletons, friendly error states, 404.
+- Tests: unit (units/scaling), API test for every endpoint, E2E:
+  search → open recipe → change units → scale servings → cooking mode.
