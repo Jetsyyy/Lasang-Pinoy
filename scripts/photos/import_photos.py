@@ -34,7 +34,7 @@ for slug, p in picks.items():
     if slug in meta and meta[slug]['title'] == p['title'] and os.path.exists(f'{OUT}/{slug}-1280.webp'):
         continue
     q = urllib.parse.urlencode({'action': 'query', 'titles': p['title'], 'prop': 'imageinfo',
-        'iiprop': 'url|extmetadata', 'iiurlwidth': 1920, 'format': 'json'})
+        'iiprop': 'url|extmetadata|user', 'iiurlwidth': 1920, 'format': 'json'})
     page = next(iter(get('https://commons.wikimedia.org/w/api.php?' + q)['query']['pages'].values()))
     ii = page['imageinfo'][0]; m = ii['extmetadata']
     raw = get(ii.get('thumburl') or ii['url'], binary=True)
@@ -42,13 +42,16 @@ for slug, p in picks.items():
     # Portrait 4:5 crop around the focus point, so every card and hero frames the dessert the same way.
     fx, fy = [float(x.strip('%')) / 100 for x in p.get('focus', '50% 50%').split()]
     w, h = im.size; tw, th = (w, int(w * 5 / 4)) if w * 5 / 4 <= h else (int(h * 4 / 5), h)
+    # "zoom" > 1 crops tighter (e.g. to leave a label or a stranger's hand out of frame).
+    z = float(p.get('zoom', 1)); tw, th = int(tw / z), int(th / z)
     left = min(max(int(fx * w - tw / 2), 0), w - tw); top = min(max(int(fy * h - th / 2), 0), h - th)
     im = im.crop((left, top, left + tw, top + th))
     for size in (1280, 640):
         im.resize((size, size * 5 // 4), Image.LANCZOS).save(f'{OUT}/{slug}-{size}.webp', 'WEBP', quality=78, method=6)
     meta[slug] = {
         'title': p['title'], 'name': names.get(slug, slug),
-        'author': clean(m.get('Artist', {}).get('value')) or 'Unknown',
+        # Some files name no author: credit the uploader, as Commons itself does.
+        'author': clean(m.get('Artist', {}).get('value')) or ii.get('user') or 'Unknown',
         'license': clean(m.get('LicenseShortName', {}).get('value')),
         'licenseUrl': m.get('LicenseUrl', {}).get('value', ''),
         'source': ii['descriptionurl'],

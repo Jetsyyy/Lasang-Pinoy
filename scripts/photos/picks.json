@@ -58,16 +58,14 @@
  },
  "pastel-camiguin": {
   "title": "File:Pastel de camiguin.jpg",
-  "focus": "50% 70%"
+  "focus": "50% 62%",
+  "zoom": 1.3
  },
  "pastillas-de-leche": {
   "title": "File:Wrapped pastillas de leche.JPG"
  },
  "piaya": {
   "title": "File:Piaya flatbread (Philippines) 01.jpg"
- },
- "puto-bumbong": {
-  "title": "File:Puto-bumbong.jpg"
  },
  "sans-rival": {
   "title": "File:Sans rival slice.JPG"
@@ -90,9 +88,6 @@
  },
  "yema": {
   "title": "File:Yema (Philippines).jpg"
- },
- "halo-halo": {
-  "title": "File:A glass of Halo-Halo (shaved or crushed ice dessert in the Philippines).jpg"
  },
  "kutsinta": {
   "title": "File:Puto kutsinta.jpg"
