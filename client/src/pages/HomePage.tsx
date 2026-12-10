@@ -6,10 +6,18 @@ import { RecipeCard } from '../components/RecipeCard';
 import { useDuration } from '../components/RecipeMeta';
 import { Seo } from '../components/Seo';
 import { RecipeCardSkeleton, Skeleton } from '../components/Skeleton';
+import { Embers } from '../components/fx/Embers';
+import { DrumWall } from '../components/fx/DrumWall';
+import { Magnetic } from '../components/fx/Magnetic';
+import { Polaroid } from '../components/fx/Polaroid';
+import { Sticker } from '../components/fx/Sticker';
+import { TapeTicker } from '../components/fx/TapeTicker';
 import { DessertPhoto } from '../components/immersive/DessertPhoto';
 import { Reveal } from '../components/immersive/Reveal';
 import { Tilt } from '../components/immersive/Tilt';
-import { photoFor } from '../features/photos/photos';
+import { Hero3D } from '../features/hero3d/Hero3D';
+import { useCan3D } from '../features/hero3d/useCan3D';
+import { allPhotos, photoFor } from '../features/photos/photos';
 import {
   useCategories,
   useDessertOfTheDay,
@@ -54,9 +62,12 @@ export default function HomePage() {
     <>
       <Seo description={t('home.intro')} path="/" />
       <Hero />
+      <TapeTicker />
       <DessertOfTheDay />
       <Categories />
       <Featured />
+      <Polaroids />
+      <Wall />
       <Laguna />
       <Pasko />
     </>
@@ -72,64 +83,70 @@ function Hero() {
     navigate(q.trim() ? `/recipes?q=${encodeURIComponent(q.trim())}` : '/recipes');
   };
   const ring = RING.filter((s) => photoFor(s)).slice(0, 10);
+  const can3d = useCan3D();
 
+  const copy = (
+    <>
+      <p className="eyebrow text-mangga-200">{t('home.eyebrow')}</p>
+      <p
+        aria-hidden="true"
+        className="font-display mt-6 text-[clamp(4.5rem,13vw,10.5rem)] text-capiz"
+      >
+        {t('home.heroOver')}
+        <br />
+        <span className="font-script -ml-1 text-mangga">{t('home.heroScript')}.</span>
+      </p>
+      <h1 className="font-script mt-6 max-w-xl text-[clamp(1.35rem,2.6vw,1.9rem)] leading-snug text-capiz">
+        {t('app.tagline')}
+      </h1>
+      <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-capiz/80">{t('home.intro')}</p>
+
+      <form
+        role="search"
+        onSubmit={submit}
+        className="capiz-glass mt-8 flex max-w-lg items-center gap-1 rounded-full p-1.5"
+      >
+        <label htmlFor="home-search" className="sr-only">
+          {t('home.searchLabel')}
+        </label>
+        <input
+          id="home-search"
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={t('home.searchPlaceholder')}
+          className="h-12 min-w-0 flex-1 bg-transparent px-5 text-[16px] text-white placeholder:text-capiz/60 focus-visible:outline-none"
+        />
+        <Magnetic>
+          <button
+            type="submit"
+            className="min-h-12 rounded-full bg-mangga px-6 font-semibold text-gabi transition-colors hover:bg-mangga-200"
+          >
+            {t('home.searchButton')}
+          </button>
+        </Magnetic>
+      </form>
+      <div className="mt-5 flex flex-wrap items-center gap-2">
+        <span className="text-[13px] text-capiz/75">{t('home.ingredientPrompt')}</span>
+        {TRY_INGREDIENTS.map((name) => (
+          <Link
+            key={name}
+            to={`/search/ingredients?i=${name}`}
+            className="inline-flex min-h-10 items-center rounded-full border border-white/20 px-4 text-[14px] text-capiz transition-colors hover:border-mangga hover:text-white"
+          >
+            {name}
+          </Link>
+        ))}
+      </div>
+    </>
+  );
+
+  if (can3d) return <Hero3D photos={ring.slice(0, 7)}>{copy}</Hero3D>;
   return (
-    <section className="on-dark grain bg-gabi-glow relative overflow-hidden text-capiz">
-      <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl items-center gap-6 px-4 pt-14 pb-10 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pt-8">
-        <div className="relative z-10">
-          <p className="eyebrow text-mangga-200">{t('home.eyebrow')}</p>
-          <p
-            aria-hidden="true"
-            className="font-display mt-6 text-[clamp(4.5rem,13vw,10.5rem)] text-capiz"
-          >
-            {t('home.heroOver')}
-            <br />
-            <span className="font-script -ml-1 text-mangga">{t('home.heroScript')}.</span>
-          </p>
-          <h1 className="font-script mt-6 max-w-xl text-[clamp(1.35rem,2.6vw,1.9rem)] leading-snug text-capiz">
-            {t('app.tagline')}
-          </h1>
-          <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-capiz/80">
-            {t('home.intro')}
-          </p>
-
-          <form
-            role="search"
-            onSubmit={submit}
-            className="capiz-glass mt-8 flex max-w-lg items-center gap-1 rounded-full p-1.5"
-          >
-            <label htmlFor="home-search" className="sr-only">
-              {t('home.searchLabel')}
-            </label>
-            <input
-              id="home-search"
-              type="search"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder={t('home.searchPlaceholder')}
-              className="h-12 min-w-0 flex-1 bg-transparent px-5 text-[16px] text-white placeholder:text-capiz/60 focus-visible:outline-none"
-            />
-            <button
-              type="submit"
-              className="min-h-12 rounded-full bg-mangga px-6 font-semibold text-gabi transition-colors hover:bg-mangga-200"
-            >
-              {t('home.searchButton')}
-            </button>
-          </form>
-          <div className="mt-5 flex flex-wrap items-center gap-2">
-            <span className="text-[13px] text-capiz/75">{t('home.ingredientPrompt')}</span>
-            {TRY_INGREDIENTS.map((name) => (
-              <Link
-                key={name}
-                to={`/search/ingredients?i=${name}`}
-                className="inline-flex min-h-10 items-center rounded-full border border-white/20 px-4 text-[14px] text-capiz transition-colors hover:border-mangga hover:text-white"
-              >
-                {name}
-              </Link>
-            ))}
-          </div>
-        </div>
-
+    <section className="on-dark grain bg-gabi-glow relative isolate overflow-hidden text-capiz">
+      <Embers />
+      <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl grid-cols-1 items-center gap-6 px-4 pt-36 pb-10 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pt-24">
+        <div className="relative z-10">{copy}</div>
         <PhotoRing slugs={ring} />
       </div>
     </section>
@@ -199,9 +216,12 @@ function DessertOfTheDay() {
           </Tilt>
         </Reveal>
         <Reveal delay={120} className="space-y-6">
-          <h2 id="dotd" className="eyebrow text-latik-700">
-            {t('home.dotdLabel')}
-          </h2>
+          <div className="flex items-center gap-4">
+            <h2 id="dotd" className="eyebrow text-latik-700">
+              {t('home.dotdLabel')}
+            </h2>
+            <Sticker tilt={4}>{t('fx.stickerTry')}</Sticker>
+          </div>
           {isPending || !recipe ? (
             <div className="space-y-4" aria-busy="true">
               <Skeleton className="h-24 w-3/4" />
@@ -268,8 +288,9 @@ function Categories() {
   return (
     <section
       aria-labelledby="cats"
-      className="on-dark grain bg-gabi-glow relative overflow-hidden px-4 py-24 text-capiz sm:px-8"
+      className="on-dark grain bg-gabi-glow relative isolate overflow-hidden px-4 py-24 text-capiz sm:px-8"
     >
+      <Embers density={0.7} />
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_22rem]">
         <div>
           <p className="eyebrow text-mangga-200">{t('home.categoriesScript')}</p>
@@ -360,7 +381,10 @@ function Featured() {
       <div className="mx-auto max-w-7xl space-y-12">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow text-latik-700">{t('home.featuredScript')}</p>
+            <p className="eyebrow flex items-center gap-4 text-latik-700">
+              {t('home.featuredScript')}
+              <Sticker tilt={-5}>{t('fx.stickerFresh')}</Sticker>
+            </p>
             <h2 id="featured" className="font-display mt-3 text-[clamp(2.5rem,5vw,4rem)]">
               {t('home.featured')}
             </h2>
@@ -369,6 +393,81 @@ function Featured() {
         </div>
         <CardGrid recipes={data?.data} loading={isPending} />
       </div>
+    </section>
+  );
+}
+
+const TILTS = [-4, 3, -2, 5, -3, 2];
+
+/** Province desserts as taped polaroids on a cork-coloured board. */
+function Polaroids() {
+  const { t, i18n } = useTranslation();
+  const { data } = useRecipes({ limit: 50 });
+  // One dessert per province, only those with a real photo.
+  const seen = new Set<string>();
+  const picks = (data?.data ?? []).filter((r) => {
+    const key = r.province?.slug;
+    if (!key || seen.has(key) || !photoFor(r.slug)) return false;
+    seen.add(key);
+    return true;
+  });
+  if (picks.length < 3) return null;
+  return (
+    <section
+      aria-labelledby="polaroids"
+      className="relative overflow-hidden bg-[#e9dcc4] px-4 py-24 sm:px-8"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="max-w-2xl">
+          <p className="eyebrow text-latik-700">{t('home.polaroidEyebrow')}</p>
+          <h2 id="polaroids" className="font-display mt-3 text-[clamp(2.5rem,5vw,4rem)]">
+            {t('home.polaroidTitle')}
+          </h2>
+          <p className="mt-4 text-lg text-kape-muted">{t('home.polaroidBody')}</p>
+        </div>
+        <ul className="mt-16 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-6">
+          {picks.slice(0, 6).map((r, i) => (
+            <li key={r.slug} className={i % 2 ? 'lg:mt-10' : undefined}>
+              <Polaroid
+                slug={r.slug}
+                name={pick(i18n.language, r.nameEn, r.nameFil)}
+                place={placeLabel(r) ?? ''}
+                tilt={TILTS[i % TILTS.length] ?? 0}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** The curved, streaming wall of every photo, around a call to browse. */
+function Wall() {
+  const { t } = useTranslation();
+  const slugs = allPhotos().map(([slug]) => slug);
+  return (
+    <section
+      aria-labelledby="wall"
+      className="on-dark grain relative isolate overflow-hidden bg-gabi py-28 text-capiz"
+    >
+      <Embers density={0.6} />
+      <DrumWall slugs={slugs}>
+        <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 text-center">
+          <p className="eyebrow text-mangga-200">{t('home.wallEyebrow')}</p>
+          <h2 id="wall" className="font-display mt-4 text-[clamp(2.5rem,5vw,3.75rem)] leading-[1]">
+            {t('home.wallTitle')}
+          </h2>
+          <p className="mt-5 text-lg text-capiz/80">{t('home.wallBody')}</p>
+          <div className="mt-8">
+            <Magnetic>
+              <ArrowLink to="/recipes" onDark>
+                {t('home.wallCta')}
+              </ArrowLink>
+            </Magnetic>
+          </div>
+        </div>
+      </DrumWall>
     </section>
   );
 }
@@ -453,12 +552,16 @@ function Pasko() {
   return (
     <section
       aria-labelledby="pasko"
-      className="grain relative overflow-hidden bg-[linear-gradient(180deg,#1b1030,#2a1748_55%,#15100c)] px-4 py-24 text-capiz sm:px-8"
+      className="grain relative isolate overflow-hidden bg-[linear-gradient(180deg,#1b1030,#2a1748_55%,#15100c)] px-4 py-24 text-capiz sm:px-8"
     >
       <Bokeh />
+      <Embers density={0.5} />
       <div className="on-dark relative mx-auto max-w-7xl">
         <div className="max-w-2xl">
-          <p className="eyebrow text-mangga-200">{t('home.paskoEyebrow')}</p>
+          <p className="eyebrow flex flex-wrap items-center gap-4 text-mangga-200">
+            {t('home.paskoEyebrow')}
+            <Sticker tilt={-4}>{t('fx.stickerPasko')}</Sticker>
+          </p>
           <h2 id="pasko" className="font-display mt-3 text-[clamp(2.75rem,6vw,5rem)]">
             {t('home.paskoTitle')}
           </h2>

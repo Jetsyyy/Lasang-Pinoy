@@ -23,6 +23,7 @@
     "saved": "Sarap! Na-save na."
   },
   "home": {
+    "scrollHint": "Mag-scroll para buksan ang bilao",
     "eyebrow": "Mga recipe ng panghimagas · English at Filipino",
     "intro": "Hakbang-hakbang na recipe ng mga panghimagas na ipinagmamalaki ng bawat probinsya, na may eksaktong sukat sa gramo, cups, o tasa't kutsara.",
     "searchLabel": "Maghanap ng panghimagas",
@@ -45,7 +46,14 @@
     "categoriesScript": "Saan tayo?",
     "featuredScript": "Paborito sa pista",
     "dotdSticker": "Ngayong araw",
-    "paskoEyebrow": "Pagkatapos ng Simbang Gabi"
+    "paskoEyebrow": "Pagkatapos ng Simbang Gabi",
+    "polaroidEyebrow": "Pasalubong mula sa probinsya",
+    "polaroidTitle": "Mga kuha mula sa probinsya",
+    "polaroidBody": "May matamis na ipinagmamalaki ang bawat probinsya. Heto ang ilan para makapagsimula ka.",
+    "wallEyebrow": "Isang bilao",
+    "wallTitle": "Mahigit tatlumpung panghimagas, iisang mesa",
+    "wallBody": "Mula sa buko pie ng Laguna hanggang sa moron ng Leyte: bawat recipe may eksaktong sukat, sa Ingles at Filipino.",
+    "wallCta": "Tingnan lahat ng recipe"
   },
   "recipes": {
     "eyebrow": "Mula sa bawat probinsya",
@@ -255,5 +263,18 @@
     "modified": "tinabas at binago ang laki",
     "source": "Orihinal sa Wikimedia Commons",
     "none": "Wala pang larawan para sa: {{names}}. May kuha ka ba? Puwede itong mapunta rito."
+  },
+  "fx": {
+    "tape": [
+      "SARAP",
+      "LUTONG BAHAY",
+      "PASALUBONG",
+      "MERIENDA NA",
+      "PANG-PASKO",
+      "GAWANG PROBINSYA"
+    ],
+    "stickerFresh": "bagong luto!",
+    "stickerTry": "tikman mo!",
+    "stickerPasko": "pang-noche buena"
   }
 }

@@ -23,6 +23,7 @@
     "saved": "Sarap! Na-save na."
   },
   "home": {
+    "scrollHint": "Scroll to open the bilao",
     "eyebrow": "Filipino dessert recipes · English at Filipino",
     "intro": "Step-by-step recipes for the desserts each province is proud of, with exact measurements in grams, cups, or tasa't kutsara.",
     "searchLabel": "Search desserts",
@@ -45,7 +46,14 @@
     "categoriesScript": "Saan tayo?",
     "featuredScript": "Paborito sa pista",
     "dotdSticker": "Ngayong araw",
-    "paskoEyebrow": "Pagkatapos ng Simbang Gabi"
+    "paskoEyebrow": "Pagkatapos ng Simbang Gabi",
+    "polaroidEyebrow": "Pasalubong mula sa probinsya",
+    "polaroidTitle": "Snapshots from the provinces",
+    "polaroidBody": "Each province has a sweet it is proud of. Here are a few to start with.",
+    "wallEyebrow": "Isang bilao",
+    "wallTitle": "Thirty-plus desserts, one table",
+    "wallBody": "From Laguna’s buko pie to Leyte’s moron: every recipe with exact measurements, in English and Filipino.",
+    "wallCta": "Browse every recipe"
   },
   "recipes": {
     "eyebrow": "From every province",
@@ -255,5 +263,18 @@
     "modified": "cropped and resized",
     "source": "Original on Wikimedia Commons",
     "none": "No photo yet for: {{names}}. Have one you took yourself? It could be here."
+  },
+  "fx": {
+    "tape": [
+      "SARAP",
+      "LUTONG BAHAY",
+      "PASALUBONG",
+      "MERIENDA NA",
+      "PANG-PASKO",
+      "GAWANG PROBINSYA"
+    ],
+    "stickerFresh": "bagong luto!",
+    "stickerTry": "tikman mo!",
+    "stickerPasko": "pang-noche buena"
   }
 }
