@@ -1,32 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cx, formatClock } from '../lib/content';
+import { playAlarm, primeAudio } from '../lib/sound';
 
 type TimerState = 'idle' | 'running' | 'paused' | 'done';
-
-/** Three short beeps with the Web Audio API. Silent if audio is unavailable. */
-function beep(): void {
-  try {
-    const Ctx = window.AudioContext;
-    if (!Ctx) return;
-    const ctx = new Ctx();
-    [0, 0.35, 0.7].forEach((start) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.frequency.value = 880;
-      gain.gain.setValueAtTime(0.0001, ctx.currentTime + start);
-      gain.gain.exponentialRampToValueAtTime(0.3, ctx.currentTime + start + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + start + 0.25);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(ctx.currentTime + start);
-      osc.stop(ctx.currentTime + start + 0.3);
-    });
-    window.setTimeout(() => void ctx.close(), 1500);
-  } catch {
-    // Audio is a nice-to-have.
-  }
-  navigator.vibrate?.([200, 100, 200]);
-}
 
 /**
  * A countdown for one step. Counts from wall-clock time, so it stays correct
@@ -53,7 +30,7 @@ export function Timer({
     if (left === 0) {
       endsAt.current = null;
       setState('done');
-      beep();
+      playAlarm();
     }
   }, []);
 
@@ -64,6 +41,7 @@ export function Timer({
   }, [state, tick]);
 
   const start = () => {
+    primeAudio();
     endsAt.current = Date.now() + remaining * 1000;
     setState('running');
   };
