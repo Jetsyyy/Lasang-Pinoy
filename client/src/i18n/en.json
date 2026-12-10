@@ -10,7 +10,8 @@
     "recipes": "Recipes",
     "byIngredient": "Search by ingredient",
     "language": "Language",
-    "glossary": "Ingredient glossary"
+    "glossary": "Ingredient glossary",
+    "map": "Map"
   },
   "status": {
     "loading": "Hinahalo pa…",
@@ -219,5 +220,20 @@
     "doneTitle": "Sarap! Tapos na!",
     "doneBody": "Your {{name}} is ready. Let it cool as the recipe says, then share it.",
     "backToRecipe": "Back to the recipe"
+  },
+  "map": {
+    "title": "Mapa ng Panghimagas",
+    "intro": "Tap a province to see the desserts it is proud of.",
+    "pick": "Pick a province",
+    "provinceCount_one": "{{name}}: {{count}} dessert",
+    "provinceCount_other": "{{name}}: {{count}} desserts",
+    "legendHas": "Has recipes",
+    "legendSelected": "Selected",
+    "legendNone": "No recipe yet",
+    "attribution": "Province shapes: Natural Earth (public domain), simplified.",
+    "nationwide": "Many desserts, like Halo-Halo and Leche Flan, are made all over the country.",
+    "allRecipes": "See all recipes",
+    "from": "Galing sa {{name}}",
+    "unknown": "We don't have recipes for that province yet."
   }
 }

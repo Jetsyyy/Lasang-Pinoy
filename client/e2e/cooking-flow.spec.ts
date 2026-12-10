@@ -137,3 +137,14 @@ test('unknown pages show the friendly 404', async ({ page }) => {
   await page.goto('/recipes/inutak'); // a draft
   await expect(page.getByRole('heading', { name: /Naku!/ })).toBeVisible();
 });
+
+test('dessert map: pick a province and see its desserts', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Map' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Mapa ng Panghimagas' })).toBeVisible();
+  await page.getByRole('link', { name: /^Laguna\s*2$/ }).click();
+  await expect(page).toHaveURL(/\/map\?province=laguna/);
+  await expect(page.getByRole('heading', { name: 'Galing sa Laguna' })).toBeFocused();
+  await expect(page.getByRole('link', { name: /Buko Pie/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Espasol/ })).toBeVisible();
+});

@@ -10,7 +10,8 @@
     "recipes": "Mga Recipe",
     "byIngredient": "Hanap ayon sa sangkap",
     "language": "Wika",
-    "glossary": "Talahuluganan ng sangkap"
+    "glossary": "Talahuluganan ng sangkap",
+    "map": "Mapa"
   },
   "status": {
     "loading": "Hinahalo pa…",
@@ -219,5 +220,20 @@
     "doneTitle": "Sarap! Tapos na!",
     "doneBody": "Handa na ang {{name}} mo. Palamigin ayon sa recipe, saka ibahagi.",
     "backToRecipe": "Bumalik sa recipe"
+  },
+  "map": {
+    "title": "Mapa ng Panghimagas",
+    "intro": "Pindutin ang isang probinsya para makita ang mga panghimagas na ipinagmamalaki nito.",
+    "pick": "Pumili ng probinsya",
+    "provinceCount_one": "{{name}}: {{count}} panghimagas",
+    "provinceCount_other": "{{name}}: {{count}} panghimagas",
+    "legendHas": "May recipe",
+    "legendSelected": "Napili",
+    "legendNone": "Wala pang recipe",
+    "attribution": "Hugis ng mga probinsya: Natural Earth (public domain), pinasimple.",
+    "nationwide": "Maraming panghimagas, tulad ng Halo-Halo at Leche Flan, ang ginagawa sa buong bansa.",
+    "allRecipes": "Tingnan ang lahat ng recipe",
+    "from": "Galing sa {{name}}",
+    "unknown": "Wala pa kaming recipe para sa probinsyang iyan."
   }
 }

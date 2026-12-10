@@ -36,6 +36,10 @@ export const router = createBrowserRouter([
         lazy: async () => ({ Component: (await import('./pages/IngredientPage')).default }),
       },
       {
+        path: 'map',
+        lazy: async () => ({ Component: (await import('./pages/MapPage')).default }),
+      },
+      {
         path: '*',
         lazy: async () => ({ Component: (await import('./pages/NotFoundPage')).default }),
       },

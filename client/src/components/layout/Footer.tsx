@@ -39,6 +39,14 @@ export function Footer() {
             </li>
             <li>
               <Link
+                to="/map"
+                className="font-semibold text-mangga-200 underline-offset-4 hover:underline"
+              >
+                {t('nav.map')}
+              </Link>
+            </li>
+            <li>
+              <Link
                 to="/ingredients"
                 className="font-semibold text-mangga-200 underline-offset-4 hover:underline"
               >

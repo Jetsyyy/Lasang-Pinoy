@@ -25,6 +25,9 @@ export function Header() {
           <NavLink to="/recipes" className={link}>
             {t('nav.recipes')}
           </NavLink>
+          <NavLink to="/map" className={link}>
+            {t('nav.map')}
+          </NavLink>
           <NavLink to="/search/ingredients" className={link}>
             {t('nav.byIngredient')}
           </NavLink>
