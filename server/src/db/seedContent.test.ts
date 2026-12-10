@@ -40,6 +40,17 @@ describe('seed content rules', () => {
     }
   });
 
+  it('has Filipino where-to-buy and substitute text wherever there is English', () => {
+    for (const i of seed.ingredients) {
+      if (i.whereToBuyPh) expect(i.whereToBuyPhFil, i.slug).toBeTruthy();
+      if (i.whereToBuyAbroad) expect(i.whereToBuyAbroadFil, i.slug).toBeTruthy();
+      for (const s of i.substitutes) {
+        if (s.text) expect(s.textFil, `${i.slug} substitute`).toBeTruthy();
+        if (s.tasteImpact) expect(s.tasteImpactFil, `${i.slug} substitute`).toBeTruthy();
+      }
+    }
+  });
+
   it('only gives a density to ingredients measured by weight or volume', () => {
     for (const i of seed.ingredients) {
       if (i.densityGPerMl !== null) expect(i.densityGPerMl).toBeGreaterThan(0.2);
