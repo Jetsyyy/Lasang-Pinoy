@@ -19,6 +19,9 @@ const queryClient = new QueryClient({
   },
 });
 
+// Build-time link-preview tags (scripts/prerender.ts) are for scrapers; the app manages <head> itself.
+document.querySelectorAll('[data-prerender]').forEach((el) => el.remove());
+
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root element');
 

@@ -3,8 +3,33 @@ import { formatQuantity } from './units';
 
 const minutes = (n: number) => `PT${n}M`;
 
+type Ingredient = RecipeDetail['ingredients'][number];
+type Step = RecipeDetail['steps'][number];
+
+/**
+ * Just what the structured data needs. RecipeDetail from the API fits it,
+ * and so does a recipe built straight from the seed JSON at build time.
+ */
+export type JsonLdRecipe = Pick<
+  RecipeDetail,
+  | 'nameEn'
+  | 'localName'
+  | 'shortDescriptionEn'
+  | 'occasions'
+  | 'prepMinutes'
+  | 'cookMinutes'
+  | 'totalMinutes'
+  | 'baseServings'
+> & {
+  category: Pick<RecipeDetail['category'], 'nameEn'>;
+  ingredients: (Pick<Ingredient, 'quantityBase' | 'baseUnit'> & {
+    ingredient: Pick<Ingredient['ingredient'], 'nameEn' | 'densityGPerMl'>;
+  })[];
+  steps: Pick<Step, 'stepNumber' | 'instructionEn'>[];
+};
+
 /** Metric line for structured data, e.g. "200 g White sugar". */
-function ingredientLine(item: RecipeDetail['ingredients'][number]): string {
+function ingredientLine(item: JsonLdRecipe['ingredients'][number]): string {
   const name = item.ingredient.nameEn;
   if (item.quantityBase === null) return `${name}, to taste`;
   const q = formatQuantity(
@@ -17,7 +42,7 @@ function ingredientLine(item: RecipeDetail['ingredients'][number]): string {
 }
 
 /** schema.org Recipe, so search engines can show rich results. */
-export function recipeJsonLd(recipe: RecipeDetail, opts: { url: string; image: string }) {
+export function recipeJsonLd(recipe: JsonLdRecipe, opts: { url: string; image: string }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Recipe',
