@@ -36,6 +36,8 @@ export const recipeCardSchema = z.object({
   shortDescriptionFil: z.string().nullable(),
   /** null = enjoyed nationwide, not tied to one province. */
   province: provinceSummarySchema.nullable(),
+  /** Town, city or community, e.g. "Calasiao". Shown with the province. */
+  locality: z.string().nullable(),
   category: categorySummarySchema,
   prepMinutes: z.number().int(),
   cookMinutes: z.number().int(),
