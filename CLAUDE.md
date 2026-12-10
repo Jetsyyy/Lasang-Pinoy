@@ -168,6 +168,15 @@ layouts 1:1, or any site branding/watermarks from them.
    `prefers-reduced-motion` and is `print:hidden`; stickers and tapes are `aria-hidden` decoration
    (about three stickers per page). Keep Lighthouse ≥ 90.
 
+6. **Fiesta colours** (Dec 2026, user: "colorful like a filipino fiesta"; chose a mix of night and day):
+   the hero stays a night scene but is lit like a town fiesta (banderitas strings, multicolour bokeh and
+   sparks, 3D banderitas and bulbs behind the bilao); the home sections below are bright colour bands:
+   Dessert of the Day `mangga`, categories `rosas-800`, featured `langit`, polaroids `dalandan`,
+   photo wall `ube`, Taga-Laguna `dayap`, Pasko night. Banderitas (`components/fx/Banderitas.tsx`) also
+   hang on page banners, the recipe header and the footer. New tokens: `rosas #E8407A`,
+   `rosas-800 #A3154F`, `dayap #8CC63F`, `dalandan #F7941D`, `langit #29A8E0`. On bright bands use solid
+   `kape` text only (`kape-muted` fails AA there); on `rosas-800`/`ube` use `capiz`/`mangga-200`.
+
 ## Quality bar
 
 - Accessibility: semantic HTML, keyboard navigation, visible focus, alt text, ARIA on custom controls.

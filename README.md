@@ -42,7 +42,9 @@ Added in Phase 2:
   Open Graph tags and JSON-LD, so links shared on Facebook or Messenger show the right dessert.
   It also writes `sitemap.xml`. Each recipe page also preloads its hero photo.
 
-The look (Dec 2026): a night-narra and cream "Filipino modern" design with real dessert photos:
+The look (Dec 2026): a colourful Filipino-fiesta design with real dessert photos. The hero is a
+fiesta night (banderitas, string lights, confetti sparks); the sections below are bright colour
+bands: mangga, rosas, langit, dalandan, ube and dayap.
 
 - **3D hero** on desktop: a narra table with a woven bilao on banana leaves and a palayok over
   glowing uling, built in code with three.js. Scroll lowers the camera and the dessert photos
