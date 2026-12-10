@@ -28,6 +28,9 @@ export function Header() {
           <NavLink to="/search/ingredients" className={link}>
             {t('nav.byIngredient')}
           </NavLink>
+          <NavLink to="/ingredients" className={link}>
+            {t('nav.glossary')}
+          </NavLink>
           <LanguageToggle />
         </div>
       </nav>

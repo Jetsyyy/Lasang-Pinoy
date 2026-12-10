@@ -68,3 +68,20 @@ export function useRegions() {
     staleTime: 30 * 60 * 1000,
   });
 }
+
+export function useIngredients() {
+  return useQuery({
+    queryKey: ['ingredients'],
+    queryFn: ({ signal }) => api.ingredients(undefined, signal),
+    select: (res) => res.data,
+    staleTime: 30 * 60 * 1000,
+  });
+}
+
+export function useIngredient(slug: string) {
+  return useQuery({
+    queryKey: ['ingredients', slug],
+    queryFn: ({ signal }) => api.ingredient(slug, signal),
+    select: (res) => res.data,
+  });
+}

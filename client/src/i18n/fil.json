@@ -9,7 +9,8 @@
     "home": "Home",
     "recipes": "Mga Recipe",
     "byIngredient": "Hanap ayon sa sangkap",
-    "language": "Wika"
+    "language": "Wika",
+    "glossary": "Talahuluganan ng sangkap"
   },
   "status": {
     "loading": "Hinahalo pa…",
@@ -172,5 +173,29 @@
   "footer": {
     "about": "Ang mga recipe ay batay sa karaniwang paraan ng pagluluto sa bahay, at minamarkahan kapag nasubukan na sa totoong kusina.",
     "rights": "Ginawa nang may pagmamahal sa panghimagas na Pilipino."
+  },
+  "glossary": {
+    "title": "Talahuluganan ng sangkap",
+    "intro": "Kung ano ang bawat sangkap, ano ang tawag dito sa Filipino, saan ito mabibili rito o sa abroad, at ano ang pamalit kung wala ka nito.",
+    "searchLabel": "Salain ang mga sangkap",
+    "searchPlaceholder": "gata, coconut milk, malagkit…",
+    "count_one": "{{count}} sangkap",
+    "count_other": "{{count}} sangkap",
+    "empty": "Walang tumugmang sangkap. Subukan ang pangalan sa Ingles o Filipino."
+  },
+  "ingredient": {
+    "back": "Bumalik sa talahuluganan",
+    "alsoCalled": "Tinatawag ding",
+    "about": "Tungkol sa {{name}}",
+    "whereToBuy": "Saan mabibili",
+    "inPh": "Sa Pilipinas",
+    "abroad": "Sa abroad",
+    "measuring": "Gaano kabigat?",
+    "measuringIntro": "Sa timbang naka-imbak ang sangkap na ito sa aming mga resipe. Ang isang kapantay na takal ay mga:",
+    "noDensity": "Hindi namin kinokonbert ang sangkap na ito sa pagitan ng tasa at gramo, dahil masyadong iba-iba ang bigat nito bawat tasa. Sa timbang ito ipinapakita sa mga resipe; gumamit ng timbangan.",
+    "substitutes": "Wala ka nito?",
+    "usedIn": "Mga resipeng gumagamit nito",
+    "notUsed": "Wala pang nakalathalang resipe na gumagamit nito.",
+    "notFound": "Hindi namin mahanap ang sangkap na iyan."
   }
 }

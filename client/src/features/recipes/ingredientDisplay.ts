@@ -5,6 +5,7 @@ import { formatDecimal, formatQuantity, scale } from '../../lib/units';
 
 export interface DisplayIngredient {
   id: number;
+  slug: string;
   amount: string;
   name: string;
   note: string | null;
@@ -62,6 +63,7 @@ export function displayIngredients(
 
     group.items.push({
       id: item.id,
+      slug: ing.slug,
       amount,
       name,
       note: pick(lang, item.note, item.noteFil),

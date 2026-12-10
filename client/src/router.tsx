@@ -23,6 +23,14 @@ export const router = createBrowserRouter([
         lazy: async () => ({ Component: (await import('./pages/IngredientSearchPage')).default }),
       },
       {
+        path: 'ingredients',
+        lazy: async () => ({ Component: (await import('./pages/GlossaryPage')).default }),
+      },
+      {
+        path: 'ingredients/:slug',
+        lazy: async () => ({ Component: (await import('./pages/IngredientPage')).default }),
+      },
+      {
         path: '*',
         lazy: async () => ({ Component: (await import('./pages/NotFoundPage')).default }),
       },

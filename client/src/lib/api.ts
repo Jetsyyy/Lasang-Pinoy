@@ -3,6 +3,7 @@ import {
   apiErrorSchema,
   byIngredientResponseSchema,
   categoryListResponseSchema,
+  ingredientDetailResponseSchema,
   ingredientListResponseSchema,
   randomRecipeResponseSchema,
   recipeDetailResponseSchema,
@@ -85,6 +86,8 @@ export const api = {
   categories: (signal?: AbortSignal) => get('/categories', categoryListResponseSchema, {}, signal),
   ingredients: (q?: string, signal?: AbortSignal) =>
     get('/ingredients', ingredientListResponseSchema, { q }, signal),
+  ingredient: (slug: string, signal?: AbortSignal) =>
+    get(`/ingredients/${encodeURIComponent(slug)}`, ingredientDetailResponseSchema, {}, signal),
   provinceRecipes: (slug: string, signal?: AbortSignal) =>
     get(`/provinces/${encodeURIComponent(slug)}/recipes`, recipeListResponseSchema, {}, signal),
 };

@@ -37,6 +37,14 @@ export function Footer() {
                 {t('nav.byIngredient')}
               </Link>
             </li>
+            <li>
+              <Link
+                to="/ingredients"
+                className="font-semibold text-mangga-200 underline-offset-4 hover:underline"
+              >
+                {t('nav.glossary')}
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

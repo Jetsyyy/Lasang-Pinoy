@@ -287,6 +287,10 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
                         conversionNote={item.conversionNote}
                         checked={checked.has(item.id)}
                         onChange={(on) => toggle(item.id, on)}
+                        about={{
+                          href: `/ingredients/${item.slug}`,
+                          label: t('ingredient.about', { name: item.name }),
+                        }}
                       />
                     </li>
                   ))}

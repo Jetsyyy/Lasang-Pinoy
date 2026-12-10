@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { Link } from 'react-router-dom';
 import { cx } from '../lib/content';
 
 /**
@@ -12,6 +13,7 @@ export function IngredientTile({
   conversionNote,
   checked,
   onChange,
+  about,
 }: {
   amount: string;
   name: string;
@@ -19,6 +21,8 @@ export function IngredientTile({
   conversionNote?: string | null;
   checked: boolean;
   onChange: (checked: boolean) => void;
+  /** Link to the ingredient's glossary page; sits above the checkbox, so it stays clickable. */
+  about?: { href: string; label: string };
 }) {
   const id = useId();
   return (
@@ -34,7 +38,7 @@ export function IngredientTile({
       <label
         htmlFor={id}
         className={cx(
-          'flex h-full min-h-24 cursor-pointer flex-col gap-1 rounded-2xl border-[1.5px] p-3 pr-10 transition-colors',
+          'flex h-full min-h-24 cursor-pointer flex-col gap-1 rounded-2xl border-[1.5px] p-3 pr-10 pb-4 transition-colors',
           'peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ube',
           checked
             ? 'border-pandan bg-niyog-200'
@@ -67,6 +71,27 @@ export function IngredientTile({
           <path d="M5 12l5 5 9-10" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>
+      {about && (
+        <Link
+          to={about.href}
+          aria-label={about.label}
+          title={about.label}
+          className="no-print absolute right-1.5 bottom-1.5 z-10 flex size-9 items-center justify-center rounded-full text-ube hover:bg-ube-50"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5M12 8h.01" strokeLinecap="round" />
+          </svg>
+        </Link>
+      )}
     </div>
   );
 }

@@ -9,7 +9,8 @@
     "home": "Home",
     "recipes": "Recipes",
     "byIngredient": "Search by ingredient",
-    "language": "Language"
+    "language": "Language",
+    "glossary": "Ingredient glossary"
   },
   "status": {
     "loading": "Hinahalo pa…",
@@ -172,5 +173,29 @@
   "footer": {
     "about": "Recipes are seeded from common home-cooking methods and marked once tested in a real kitchen.",
     "rights": "Made with love for Filipino desserts."
+  },
+  "glossary": {
+    "title": "Ingredient glossary",
+    "intro": "What each ingredient is, what it's called in Filipino, where to buy it at home or abroad, and what to use if you can't find it.",
+    "searchLabel": "Filter ingredients",
+    "searchPlaceholder": "gata, coconut milk, malagkit…",
+    "count_one": "{{count}} ingredient",
+    "count_other": "{{count}} ingredients",
+    "empty": "No ingredient matches that. Try the English or Filipino name."
+  },
+  "ingredient": {
+    "back": "Back to the glossary",
+    "alsoCalled": "Also called",
+    "about": "About {{name}}",
+    "whereToBuy": "Where to buy",
+    "inPh": "In the Philippines",
+    "abroad": "Abroad",
+    "measuring": "How much does it weigh?",
+    "measuringIntro": "Our recipes store this ingredient by weight. One level measure weighs about:",
+    "noDensity": "We don't convert this ingredient between cups and grams, because its weight per cup varies too much. Recipes show it by weight; use a kitchen scale.",
+    "substitutes": "Can't find it?",
+    "usedIn": "Recipes that use it",
+    "notUsed": "No published recipe uses this yet.",
+    "notFound": "We couldn't find that ingredient."
   }
 }
