@@ -79,7 +79,7 @@ test('filters live in the URL', async ({ page }) => {
   await expect(page).toHaveURL(/category=baked/);
   await expect(page.getByText('1 dessert', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Clear filters' }).click();
-  await expect(page.getByText('15 desserts')).toBeVisible();
+  await expect(page.getByText('33 desserts')).toBeVisible();
 });
 
 test('switches the interface to Filipino', async ({ page }) => {

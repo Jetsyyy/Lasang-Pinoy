@@ -42,7 +42,7 @@ describe('GET /api/v1/recipes', () => {
     expect(res.status).toBe(200);
     const body = recipeListResponseSchema.parse(res.body);
     expect(body.data).toHaveLength(5);
-    expect(body.meta).toMatchObject({ page: 1, limit: 5, total: 15, totalPages: 3 });
+    expect(body.meta).toMatchObject({ page: 1, limit: 5, total: 33, totalPages: 7 });
     expect(body.data.map((r) => r.slug)).not.toContain('inutak'); // a draft
   });
 
@@ -255,7 +255,7 @@ describe('GET /api/v1/categories', () => {
       'steamed',
       'fried',
     ]);
-    expect(data.reduce((sum, c) => sum + c.recipeCount, 0)).toBe(15);
+    expect(data.reduce((sum, c) => sum + c.recipeCount, 0)).toBe(33);
   });
 });
 
