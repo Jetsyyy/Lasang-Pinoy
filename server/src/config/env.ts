@@ -9,6 +9,8 @@ const envSchema = z
     /** pg = a real Postgres such as Neon. pglite = in-process Postgres for local tries and tests. */
     DB_DRIVER: z.enum(['pg', 'pglite']).default('pg'),
     DATABASE_URL: z.string().optional(),
+    /** pg only: max connections per process. Keep low on serverless (use Neon's pooled URL). */
+    DB_POOL_MAX: z.coerce.number().int().min(1).max(50).default(5),
     /** pglite only: folder to keep data in. Leave empty for an in-memory database. */
     PGLITE_DATA_DIR: z.string().optional(),
     RATE_LIMIT_WINDOW_MS: z.coerce

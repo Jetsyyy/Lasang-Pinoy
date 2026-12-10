@@ -18,7 +18,8 @@ export interface DbHandle {
 const migrationsFolder = path.join(path.dirname(fileURLToPath(import.meta.url)), 'migrations');
 
 export async function createDb(
-  env: Pick<Env, 'DB_DRIVER' | 'DATABASE_URL' | 'PGLITE_DATA_DIR'>,
+  env: Pick<Env, 'DB_DRIVER' | 'DATABASE_URL' | 'PGLITE_DATA_DIR'> &
+    Partial<Pick<Env, 'DB_POOL_MAX'>>,
 ): Promise<DbHandle> {
   if (env.DB_DRIVER === 'pglite') {
     const { PGlite } = await import('@electric-sql/pglite');
@@ -36,7 +37,7 @@ export async function createDb(
   const { Pool } = await import('pg');
   const { drizzle } = await import('drizzle-orm/node-postgres');
   const { migrate } = await import('drizzle-orm/node-postgres/migrator');
-  const pool = new Pool({ connectionString: env.DATABASE_URL, max: 5 });
+  const pool = new Pool({ connectionString: env.DATABASE_URL, max: env.DB_POOL_MAX ?? 5 });
   const db = drizzle(pool, { schema });
   return {
     db,
