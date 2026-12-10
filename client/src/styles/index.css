@@ -84,6 +84,11 @@
   background-size: 28px 28px;
 }
 
+@utility bg-banig-light {
+  background-image: url('../assets/patterns/banig-light.svg');
+  background-size: 28px 28px;
+}
+
 @utility band-slant {
   clip-path: polygon(0 6%, 100% 0, 100% 94%, 0 100%);
 }
