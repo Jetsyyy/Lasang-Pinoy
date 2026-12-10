@@ -49,6 +49,16 @@ const TEXT_PAIRS: [string, string, string][] = [
   ['white on kape', WHITE, t('kape')],
   ['mangga-200 on kape', t('mangga-200'), t('kape')],
   ['niyog on kape', t('niyog'), t('kape')],
+  // Fiesta surfaces: wood, banana leaf, signboards.
+  ['niyog on kahoy', t('niyog'), t('kahoy')],
+  ['mangga on kahoy', t('mangga'), t('kahoy')],
+  ['mangga-200 on kahoy', t('mangga-200'), t('kahoy')],
+  ['white on dahon', WHITE, t('dahon')],
+  ['mangga on dahon', t('mangga'), t('dahon')],
+  ['mangga-200 on dahon', t('mangga-200'), t('dahon')],
+  ['white on gumamela', WHITE, t('gumamela')],
+  ['kape on langit-50', t('kape'), t('langit-50')],
+  ['ube-700 on langit-50', t('ube-700'), t('langit-50')],
 ];
 
 describe('WCAG AA contrast for text', () => {
