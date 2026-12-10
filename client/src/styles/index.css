@@ -371,3 +371,142 @@
     transform: none;
   }
 }
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Custom cursor (components/fx/Cursor.tsx). The system cursor stays visible. */
+.cursor-ring,
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  will-change: transform;
+}
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgb(244 180 0 / 0.75);
+  mix-blend-mode: difference;
+  transition:
+    opacity 0.3s,
+    width 0.25s,
+    height 0.25s,
+    background-color 0.25s;
+}
+.cursor-ring[data-hot='true'] {
+  width: 58px;
+  height: 58px;
+  background-color: rgb(244 180 0 / 0.12);
+}
+.cursor-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--color-mangga);
+}
+.cursor-spark {
+  position: fixed;
+  z-index: 61;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: var(--color-mangga);
+  box-shadow: 0 0 8px rgb(255 160 60 / 0.9);
+  animation: spark 0.55s ease-out forwards;
+}
+@keyframes spark {
+  from {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+  to {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* ---- Tape tickers ------------------------------------------------------ */
+.tape {
+  margin-inline: -2rem;
+  padding-block: 0.8rem;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tape-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.tape-reverse {
+  animation-direction: reverse;
+}
+.tape-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-mangga-200);
+}
+
+/* ---- Stickers ----------------------------------------------------------- */
+.sticker {
+  padding: 0.35rem 0.75rem;
+  border-radius: 3px;
+  background: var(--color-mangga-200);
+  color: var(--color-gabi);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow:
+    0 8px 18px -8px rgb(0 0 0 / 0.55),
+    inset 0 0 0 1px rgb(0 0 0 / 0.06);
+  transition: transform 0.25s;
+}
+
+/* ---- Drum wall ---------------------------------------------------------- */
+.drum-col {
+  animation: drum-up 55s linear infinite;
+}
+.drum-down {
+  animation-direction: reverse;
+}
+.drum-row {
+  display: flex;
+  gap: 0.75rem;
+  width: max-content;
+  animation: marquee 60s linear infinite;
+}
+.drum-row-back {
+  animation-direction: reverse;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes drum-up {
+  to {
+    transform: translateY(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tape-track,
+  .drum-col,
+  .drum-row {
+    animation: none;
+  }
+}

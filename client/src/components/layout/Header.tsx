@@ -14,20 +14,21 @@ export function Header() {
       isActive && 'text-white after:scale-x-100',
     );
   return (
-    <header className="no-print on-dark sticky top-0 z-40 border-b border-white/10 bg-gabi/95 backdrop-blur-xl backdrop-saturate-150">
+    <header className="no-print on-dark sticky top-0 z-40 h-0">
+      {/* Floating pill: takes no space, so dark page tops run under it. */}
       <nav
         aria-label={t('nav.main')}
-        className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-0 px-4 py-1.5 sm:px-8"
+        className="absolute inset-x-3 top-3 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-0 rounded-[1.75rem] border border-white/10 bg-gabi/80 py-1 pr-2 pl-4 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.8)] backdrop-blur-xl backdrop-saturate-150 sm:pl-5 md:rounded-full"
       >
-        <Link to="/" className="group order-1 flex items-center gap-3 rounded-sm py-1.5">
-          <SunMark className="size-8 text-mangga transition-transform duration-700 group-hover:rotate-45 motion-reduce:transition-none" />
+        <Link to="/" className="group order-1 flex items-center gap-2 rounded-sm py-1.5 sm:gap-3">
+          <SunMark className="size-7 sm:size-8 text-mangga transition-transform duration-700 group-hover:rotate-45 motion-reduce:transition-none" />
           <span className="flex flex-col leading-none">
             <span className="font-script text-[24px] text-capiz">{t('app.name')}</span>
             <span className="eyebrow mt-1 text-[9px] text-capiz/70">{t('app.shortTagline')}</span>
           </span>
         </Link>
         {/* Phones: one scrollable row under the logo; wider screens: beside it. */}
-        <div className="order-3 -mx-2 flex w-[calc(100%+1rem)] items-center gap-x-1 overflow-x-auto whitespace-nowrap md:order-2 md:mx-0 md:ml-auto md:w-auto md:overflow-visible">
+        <div className="order-3 -ml-2 flex w-[calc(100%+0.5rem)] items-center gap-x-1 overflow-x-auto whitespace-nowrap md:order-2 md:mx-0 md:ml-auto md:w-auto md:overflow-visible">
           <NavLink to="/recipes" className={link}>
             {t('nav.recipes')}
           </NavLink>

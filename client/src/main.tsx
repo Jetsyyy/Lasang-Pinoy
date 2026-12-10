@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from 'react-router-dom';
 import './i18n';
+import 'lenis/dist/lenis.css';
 import './styles/index.css';
 import { queryClient } from './lib/queryClient';
 import { router } from './router';

@@ -9,7 +9,7 @@ export default function CreditsPage() {
   const { t } = useTranslation();
   const photos = allPhotos();
   return (
-    <div className="bg-niyog px-4 py-20 sm:px-8">
+    <div className="bg-niyog px-4 pt-36 pb-20 sm:px-8">
       <Seo title={t('credits.title')} description={t('credits.intro')} path="/credits" />
       <div className="mx-auto max-w-5xl">
         <p className="eyebrow text-latik-700">{t('nav.credits')}</p>
