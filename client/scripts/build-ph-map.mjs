@@ -1,0 +1,177 @@
+/**
+ * Builds the Philippine province map used by the /map page.
+ *
+ *   node scripts/build-ph-map.mjs <ne_10m_admin_1_states_provinces.geojson>
+ *
+ * Source: Natural Earth 1:10m admin-1 states/provinces (public domain),
+ * https://www.naturalearthdata.com/ — download the GeoJSON from
+ * https://github.com/nvkelso/natural-earth-vector/tree/master/geojson
+ *
+ * Natural Earth splits highly urbanized cities from their provinces; we merge each
+ * back into its province (and all NCR cities into Metro Manila), simplify, and
+ * project to SVG coordinates. Output: src/features/map/phMap.generated.ts
+ */
+import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import mapshaper from 'mapshaper';
+
+const [input] = process.argv.slice(2);
+if (!input) {
+  console.error('Usage: node scripts/build-ph-map.mjs <ne_10m_admin_1_states_provinces.geojson>');
+  process.exit(1);
+}
+
+/** City → the province it sits in. */
+const CITY_TO_PROVINCE = {
+  Angeles: 'Pampanga',
+  Bacolod: 'Negros Occidental',
+  Baguio: 'Benguet',
+  Butuan: 'Agusan del Norte',
+  'Cagayan de Oro': 'Misamis Oriental',
+  Cebu: 'Cebu',
+  Cotabato: 'Maguindanao',
+  Dagupan: 'Pangasinan',
+  Davao: 'Davao del Sur',
+  'General Santos': 'South Cotabato',
+  Iligan: 'Lanao del Norte',
+  Iloilo: 'Iloilo',
+  'Lapu-Lapu': 'Cebu',
+  Lucena: 'Quezon',
+  Mandaue: 'Cebu',
+  Naga: 'Camarines Sur',
+  Olongapo: 'Zambales',
+  Ormoc: 'Leyte',
+  'Puerto Princesa': 'Palawan',
+  Santiago: 'Isabela',
+  Tacloban: 'Leyte',
+  Zamboanga: 'Zamboanga del Sur',
+};
+
+const VISAYAS = ['Western Visayas', 'Central Visayas', 'Eastern Visayas'];
+const LUZON = [
+  'National Capital',
+  'Cordillera',
+  'Ilocos',
+  'Cagayan Valley',
+  'Central Luzon',
+  'CALABARZON',
+  'MIMAROPA',
+  'Bicol',
+];
+
+function islandGroup(region) {
+  if (VISAYAS.some((r) => region.startsWith(r))) return 'visayas';
+  if (LUZON.some((r) => region.startsWith(r))) return 'luzon';
+  return 'mindanao';
+}
+
+const slugify = (s) =>
+  s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const all = JSON.parse(await readFile(input, 'utf8'));
+const features = all.features
+  .filter((f) => f.properties.adm0_a3 === 'PHL')
+  .map((f) => {
+    const { name, region, type_en: type } = f.properties;
+    let province = name;
+    if (region === 'National Capital Region') province = 'Metro Manila';
+    else if (type !== 'Province') province = CITY_TO_PROVINCE[name] ?? name;
+    return {
+      type: 'Feature',
+      geometry: f.geometry,
+      properties: { key: slugify(province), name: province, group: islandGroup(region) },
+    };
+  });
+
+const out = await mapshaper.applyCommands(
+  '-i in.json -dissolve key copy-fields=name,group -simplify 15% keep-shapes -filter-islands min-area=2km2 -o out.json format=geojson precision=0.0001',
+  { 'in.json': { type: 'FeatureCollection', features } },
+);
+const simplified = JSON.parse(out['out.json']);
+
+// Equirectangular, corrected for latitude ~12°N. Philippines ≈ 116.9–126.7°E, 4.5–21.2°N.
+const LON0 = 116.8;
+const LAT0 = 21.25;
+const SCALE = 60;
+const K = Math.cos((12 * Math.PI) / 180);
+const px = ([lon, lat]) => [(lon - LON0) * K * SCALE, (LAT0 - lat) * SCALE];
+const r = (n) => Math.round(n * 10) / 10;
+
+function ringPath(ring) {
+  const pts = ring.map(px);
+  return 'M' + pts.map(([x, y]) => `${r(x)} ${r(y)}`).join('L') + 'Z';
+}
+function geometryPath(g) {
+  const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+  return polys.map((poly) => poly.map(ringPath).join('')).join('');
+}
+
+/** Centroid of the province's largest polygon, for its map pin. */
+function labelPoint(g) {
+  const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+  let best = { area: 0, x: 0, y: 0 };
+  for (const poly of polys) {
+    const pts = poly[0].map(px);
+    let a = 0;
+    let cx = 0;
+    let cy = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i];
+      const [x1, y1] = pts[i + 1];
+      const c = x0 * y1 - x1 * y0;
+      a += c;
+      cx += (x0 + x1) * c;
+      cy += (y0 + y1) * c;
+    }
+    if (Math.abs(a) > Math.abs(best.area)) best = { area: a, x: cx / (3 * a), y: cy / (3 * a) };
+  }
+  return [r(best.x), r(best.y)];
+}
+
+let maxX = 0;
+let maxY = 0;
+const provinces = simplified.features
+  .filter((f) => f.geometry)
+  .map((f) => {
+    const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    for (const poly of polys)
+      for (const [x, y] of poly[0].map(px)) {
+        maxX = Math.max(maxX, x);
+        maxY = Math.max(maxY, y);
+      }
+    const [cx, cy] = labelPoint(f.geometry);
+    return {
+      slug: f.properties.key,
+      name: f.properties.name,
+      group: f.properties.group,
+      cx,
+      cy,
+      d: geometryPath(f.geometry),
+    };
+  })
+  .sort((a, b) => a.slug.localeCompare(b.slug));
+
+const ts = `// Generated by scripts/build-ph-map.mjs — do not edit by hand.
+// Province shapes: Natural Earth 1:10m admin-1 (public domain), simplified.
+export interface MapProvince {
+  slug: string;
+  name: string;
+  group: 'luzon' | 'visayas' | 'mindanao';
+  /** Pin position (centroid of the largest island). */
+  cx: number;
+  cy: number;
+  d: string;
+}
+
+export const PH_MAP_VIEWBOX = '0 0 ${Math.ceil(maxX)} ${Math.ceil(maxY)}';
+
+export const PH_PROVINCES: readonly MapProvince[] = ${JSON.stringify(provinces, null, 1)};
+`;
+const dest = fileURLToPath(new URL('../src/features/map/phMap.generated.ts', import.meta.url));
+await writeFile(dest, ts);
+console.log(`Wrote ${provinces.length} provinces (${(ts.length / 1024).toFixed(0)} KB) to ${dest}`);

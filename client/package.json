@@ -27,6 +27,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.0.1",
+    "mapshaper": "^0.8.21",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
@@ -38,6 +39,7 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:map": "node scripts/build-ph-map.mjs"
   }
 }
