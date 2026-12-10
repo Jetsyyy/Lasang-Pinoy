@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/inter';
+
+/*
+ * Lasang Pinoy design tokens. This @theme block is the single source of truth:
+ * Tailwind turns each --color-* into utilities (bg-ube, text-kape, border-latik-700…)
+ * and src/styles/contrast.test.ts checks text pairs against WCAG AA.
+ */
+@theme {
+  --color-ube: #6b3fa0;
+  --color-ube-50: #efe7f8;
+  --color-ube-100: #e4d6f5;
+  --color-ube-700: #4f2d7a;
+
+  --color-mangga: #f4b400;
+  --color-mangga-100: #fdf1d3;
+  --color-mangga-200: #fce3a0;
+
+  --color-pandan: #4e8d3a;
+  --color-pandan-50: #eef4e6;
+  --color-pandan-700: #3c6e2c;
+  --color-pandan-800: #2f5722;
+
+  --color-niyog: #fbf6ec;
+  --color-niyog-50: #fffdf8;
+  --color-niyog-200: #f3eada;
+  --color-niyog-300: #e5d6bc;
+
+  --color-kape: #3b2a20;
+  --color-kape-muted: #6a5140;
+
+  --color-latik: #a47148;
+  --color-latik-700: #7a5230;
+
+  --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-card: 1.5rem;
+  --shadow-card: 0 1px 2px rgb(59 42 32 / 0.06), 0 8px 24px rgb(59 42 32 / 0.07);
+  --shadow-lift: 0 2px 4px rgb(59 42 32 / 0.08), 0 16px 32px rgb(59 42 32 / 0.12);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-niyog);
+    color: var(--color-kape);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ube);
+    outline-offset: 2px;
+    border-radius: 0.375rem;
+  }
+
+  ::selection {
+    background-color: var(--color-mangga-200);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility bg-banig {
+  background-image: url('../assets/patterns/banig.svg');
+  background-size: 28px 28px;
+}
+
+@utility band-slant {
+  clip-path: polygon(0 6%, 100% 0, 100% 94%, 0 100%);
+}
+
+@utility sr-only-focusable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  &:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
