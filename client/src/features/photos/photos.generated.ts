@@ -310,6 +310,18 @@ export const PHOTOS: Readonly<Record<string, Photo>> = {
     source: 'https://commons.wikimedia.org/wiki/File:Sapin-sapin_(Philippines)_02.jpg',
     modified: true,
   },
+  silvanas: {
+    title: 'Silvanas',
+    src: '/photos/silvanas-1280.webp',
+    srcSmall: '/photos/silvanas-640.webp',
+    width: 1280,
+    height: 1600,
+    author: 'Kguirnela',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Close-up_of_silvanas.jpg',
+    modified: true,
+  },
   sorbetes: {
     title: 'Sorbetes',
     src: '/photos/sorbetes-1280.webp',
