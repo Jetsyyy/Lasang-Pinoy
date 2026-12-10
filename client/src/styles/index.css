@@ -248,7 +248,11 @@
   text-transform: uppercase;
 }
 
-/* Film grain over dark surfaces, so they read as material instead of flat fill. */
+/*
+ * Film grain over dark surfaces, so they read as material instead of flat fill. The noise is a
+ * mask over a white fill, not a background image: browsers count large background images as the
+ * page's "largest contentful paint", which made every dark banner score as a slow image.
+ */
 @utility grain {
   position: relative;
   isolation: isolate;
@@ -260,7 +264,9 @@
     pointer-events: none;
     opacity: 0.09;
     mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-color: #fff;
+    mask-size: 160px 160px;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
