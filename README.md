@@ -259,7 +259,7 @@ All endpoints are `GET` under `/api/v1`. Errors always look like
 ## Deployment (Vercel)
 
 One Vercel project serves both the site and the API: `client/dist` as static files, and every
-`/api/*` request goes to one serverless function (`api/[...path].js`) that runs the same Express
+`/api/*` request goes to one serverless function (`api/index.js`; `vercel.json` rewrites `/api/*` to it) that runs the same Express
 app. `vercel.json` has the build settings.
 
 1. **Load the recipes into Neon from your computer** (do this before the first deploy and after

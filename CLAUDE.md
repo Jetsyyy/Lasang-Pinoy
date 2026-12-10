@@ -202,7 +202,7 @@ layouts 1:1, or any site branding/watermarks from them.
 
 ## Phase 2 decisions (Dec 2026)
 
-- **Hosting: Vercel only.** `api/[...path].js` re-exports `server/dist/vercel.js` (the Express app);
+- **Hosting: Vercel only.** `api/index.js` re-exports `server/dist/vercel.js` (the Express app; `vercel.json` rewrites `/api/(.*)` to it, because a `[...path]` filename only matches one segment outside Next.js);
   `vercel.json` rewrites everything else to the SPA. Use Neon's **pooled** URL with `DB_POOL_MAX=1–2`
   on Vercel; run `npm run seed` from a computer with the direct URL.
 - **Bilingual content lives in the seed** as optional `*Fil` fields (DB columns `*_fil`); `pick()` falls
