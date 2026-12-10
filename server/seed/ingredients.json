@@ -8,7 +8,8 @@
     "whereToBuyPh": "Supermarket baking aisle or palengke.",
     "whereToBuyAbroad": "Any supermarket.",
     "densityGPerMl": 0.507,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Karaniwang harina ng trigo para sa crust, masa at batter."
   },
   {
     "slug": "bread-flour",
@@ -19,7 +20,8 @@
     "whereToBuyPh": "Supermarket baking aisle or baking supply stores.",
     "whereToBuyAbroad": "Any supermarket.",
     "densityGPerMl": 0.507,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Harina ng trigo na mataas sa protina, para sa malambot at makunat na tinapay."
   },
   {
     "slug": "glutinous-rice",
@@ -30,7 +32,8 @@
     "whereToBuyPh": "Palengke rice stalls or supermarkets.",
     "whereToBuyAbroad": "Asian grocery stores, sold as 'sweet rice' or 'sticky rice'.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Maikli at malabong butil ng bigas na lumalagkit kapag naluto. Sangkap ng karamihan ng kakanin."
   },
   {
     "slug": "glutinous-rice-flour",
@@ -41,7 +44,8 @@
     "whereToBuyPh": "Supermarket baking aisle or palengke.",
     "whereToBuyAbroad": "Asian grocery stores, sold as 'glutinous rice flour' or 'sweet rice flour' (mochiko).",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Pinong giniling na malagkit. Gumagawa ng makunat at nababanat na kakanin."
   },
   {
     "slug": "rice",
@@ -52,7 +56,8 @@
     "whereToBuyPh": "Anywhere rice is sold.",
     "whereToBuyAbroad": "Any supermarket.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Karaniwang puting bigas."
   },
   {
     "slug": "white-sugar",
@@ -63,7 +68,8 @@
     "whereToBuyPh": "Any supermarket or sari-sari store.",
     "whereToBuyAbroad": "Any supermarket.",
     "densityGPerMl": 0.837,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Pinong puting asukal."
   },
   {
     "slug": "brown-sugar",
@@ -74,7 +80,8 @@
     "whereToBuyPh": "Any supermarket or sari-sari store.",
     "whereToBuyAbroad": "Any supermarket.",
     "densityGPerMl": 0.9,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Asukal na may kaunting molasses. Sukatin nang siksik."
   },
   {
     "slug": "muscovado",
@@ -91,7 +98,8 @@
         "ratio": "1:1",
         "tasteImpact": "Lighter colour and less molasses depth."
       }
-    ]
+    ],
+    "descriptionFil": "Maitim at hindi pinong asukal mula sa tubo na may malalim na lasa ng molasses."
   },
   {
     "slug": "powdered-sugar",
@@ -102,7 +110,8 @@
     "whereToBuyPh": "Supermarket baking aisle.",
     "whereToBuyAbroad": "Any supermarket (icing or confectioners' sugar).",
     "densityGPerMl": 0.48,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Napakapinong asukal na may kaunting gawgaw. Pang-glaze at pambalot."
   },
   {
     "slug": "condensed-milk",
@@ -113,7 +122,8 @@
     "whereToBuyPh": "Any supermarket or sari-sari store.",
     "whereToBuyAbroad": "Any supermarket.",
     "densityGPerMl": 1.3,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Gatas na pinakuluan kasama ang asukal hanggang malapot at matamis."
   },
   {
     "slug": "evaporated-milk",
@@ -130,7 +140,8 @@
         "ratio": "1:1",
         "tasteImpact": "Lighter and less rich."
       }
-    ]
+    ],
+    "descriptionFil": "Gatas na walang dagdag na asukal at nabawasan ng halos kalahati ng tubig."
   },
   {
     "slug": "fresh-milk",
@@ -141,7 +152,8 @@
     "whereToBuyPh": "Supermarkets.",
     "whereToBuyAbroad": "Any supermarket.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Karaniwang full-cream na gatas."
   },
   {
     "slug": "powdered-milk",
@@ -152,7 +164,8 @@
     "whereToBuyPh": "Any supermarket or sari-sari store.",
     "whereToBuyAbroad": "Most supermarkets; Filipino stores carry the brands used at home.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Gatas na pulbos. Iba-iba ang sipsip ng bawat brand, kaya idagdag nang paunti-unti."
   },
   {
     "slug": "coconut-milk",
@@ -163,7 +176,8 @@
     "whereToBuyPh": "Palengke (freshly pressed) or canned at supermarkets.",
     "whereToBuyAbroad": "Canned, in most supermarkets.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Katas na piniga mula sa kinayod na niyog na magulang. Puwede ang de-lata."
   },
   {
     "slug": "coconut-water",
@@ -180,7 +194,8 @@
         "ratio": "1:1",
         "tasteImpact": "Less coconut flavour."
       }
-    ]
+    ],
+    "descriptionFil": "Malinaw na sabaw sa loob ng buko."
   },
   {
     "slug": "young-coconut",
@@ -197,7 +212,8 @@
         "ratio": "1:1",
         "tasteImpact": "Slightly softer texture."
       }
-    ]
+    ],
+    "descriptionFil": "Malambot na laman ng buko, ginayat nang pahaba."
   },
   {
     "slug": "butter",
@@ -214,7 +230,8 @@
         "ratio": "1:1",
         "tasteImpact": "Less rich, a little saltier."
       }
-    ]
+    ],
+    "descriptionFil": "Gumamit ng unsalted maliban kung iba ang sinasabi ng resipe."
   },
   {
     "slug": "shortening",
@@ -225,7 +242,8 @@
     "whereToBuyPh": "Supermarket baking aisle.",
     "whereToBuyAbroad": "Any supermarket.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Solidong taba mula sa gulay na nagpapa-flaky sa pastry."
   },
   {
     "slug": "egg",
@@ -236,7 +254,8 @@
     "whereToBuyPh": "Any supermarket or sari-sari store.",
     "whereToBuyAbroad": "Any supermarket.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Buong malaking itlog, mga 50 g kapag walang balat."
   },
   {
     "slug": "egg-yolk",
@@ -247,7 +266,8 @@
     "whereToBuyPh": "Any supermarket or sari-sari store.",
     "whereToBuyAbroad": "Any supermarket.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Ang dilaw na bahagi ng malaking itlog."
   },
   {
     "slug": "egg-white",
@@ -258,7 +278,8 @@
     "whereToBuyPh": "Any supermarket or sari-sari store.",
     "whereToBuyAbroad": "Any supermarket.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Ang malinaw na bahagi ng malaking itlog. Mas umaalsa kapag nasa temperatura ng kuwarto."
   },
   {
     "slug": "vanilla-extract",
@@ -269,7 +290,8 @@
     "whereToBuyPh": "Supermarket baking aisle.",
     "whereToBuyAbroad": "Any supermarket.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Pampalasang gawa sa vanilla beans."
   },
   {
     "slug": "salt",
@@ -280,7 +302,8 @@
     "whereToBuyPh": "Any supermarket or sari-sari store.",
     "whereToBuyAbroad": "Any supermarket.",
     "densityGPerMl": 1.22,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Pinong asin."
   },
   {
     "slug": "cornstarch",
@@ -291,7 +314,8 @@
     "whereToBuyPh": "Supermarket baking aisle.",
     "whereToBuyAbroad": "Any supermarket (cornflour in the UK).",
     "densityGPerMl": 0.47,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Pampalapot ng custard at palaman."
   },
   {
     "slug": "cream-of-tartar",
@@ -302,7 +326,8 @@
     "whereToBuyPh": "Baking supply stores.",
     "whereToBuyAbroad": "Supermarket baking aisle.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Tumutulong para maging matatag ang binating puti ng itlog."
   },
   {
     "slug": "instant-yeast",
@@ -313,7 +338,8 @@
     "whereToBuyPh": "Supermarket baking aisle.",
     "whereToBuyAbroad": "Any supermarket.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Tuyong yeast na puwedeng ihalo agad sa harina."
   },
   {
     "slug": "water",
@@ -324,7 +350,8 @@
     "whereToBuyPh": null,
     "whereToBuyAbroad": null,
     "densityGPerMl": 1.0,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": null
   },
   {
     "slug": "ube",
@@ -341,7 +368,8 @@
         "ratio": "1:1",
         "tasteImpact": "Same flavour; colour may be less deep."
       }
-    ]
+    ],
+    "descriptionFil": "Malapulbos na ube na may banayad na lasang parang mani at vanilla. Iba ito sa gabi."
   },
   {
     "slug": "banana-leaves",
@@ -358,7 +386,8 @@
         "ratio": "1:1",
         "tasteImpact": "No leaf aroma."
       }
-    ]
+    ],
+    "descriptionFil": "Pambalot at pang-sapin ng kakanin. Ilanta sa apoy para matupi nang hindi napupunit."
   },
   {
     "slug": "pili-nuts",
@@ -375,7 +404,8 @@
         "ratio": "1:1",
         "tasteImpact": "Milder and less buttery."
       }
-    ]
+    ],
+    "descriptionFil": "Malinamnam at malangis na mani mula sa puno ng pili."
   },
   {
     "slug": "cashew-nuts",
@@ -386,7 +416,8 @@
     "whereToBuyPh": "Supermarkets and pasalubong shops.",
     "whereToBuyAbroad": "Any supermarket.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Gumamit ng walang asin, tinosta man o hilaw."
   },
   {
     "slug": "sesame-seeds",
@@ -397,7 +428,8 @@
     "whereToBuyPh": "Supermarkets.",
     "whereToBuyAbroad": "Any supermarket.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Maliliit na buto na may lasang parang mani."
   },
   {
     "slug": "tablea",
@@ -413,7 +445,8 @@
         "text": "Unsweetened dark chocolate",
         "tasteImpact": "Smoother, less grainy, slightly sweeter."
       }
-    ]
+    ],
+    "descriptionFil": "Purong giniling na kakaw na hinulma nang tableta."
   },
   {
     "slug": "puff-pastry",
@@ -424,7 +457,8 @@
     "whereToBuyPh": "Supermarket freezer section.",
     "whereToBuyAbroad": "Any supermarket freezer section.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Handa nang patong-patong na masa. Tunawin sa loob ng ref."
   },
   {
     "slug": "shaved-ice",
@@ -435,7 +469,8 @@
     "whereToBuyPh": "Make it with an ice shaver or blender.",
     "whereToBuyAbroad": "Make it with an ice shaver or blender.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Yelong kinayod nang pino na parang niyebe."
   },
   {
     "slug": "sweetened-saba",
@@ -446,7 +481,8 @@
     "whereToBuyPh": "Palengke or in jars at supermarkets.",
     "whereToBuyAbroad": "Jars at Filipino stores.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Saging na saba na niluto sa arnibal ng asukal na pula."
   },
   {
     "slug": "sweetened-red-beans",
@@ -457,7 +493,8 @@
     "whereToBuyPh": "Jars at supermarkets.",
     "whereToBuyAbroad": "Jars at Filipino or Asian stores.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Pulang beans na niluto nang malambot sa arnibal."
   },
   {
     "slug": "nata-de-coco",
@@ -468,7 +505,8 @@
     "whereToBuyPh": "Jars at supermarkets.",
     "whereToBuyAbroad": "Jars at Filipino or Asian stores.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Makunat na cube ng gel mula sa sabaw ng niyog, nasa arnibal."
   },
   {
     "slug": "kaong",
@@ -479,7 +517,8 @@
     "whereToBuyPh": "Jars at supermarkets.",
     "whereToBuyAbroad": "Jars at Filipino or Asian stores.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Makunat at maaninag na bunga ng palma, nasa arnibal."
   },
   {
     "slug": "gulaman",
@@ -490,7 +529,8 @@
     "whereToBuyPh": "Make from agar bars or powder, sold in supermarkets.",
     "whereToBuyAbroad": "Agar powder in Asian stores.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Buong gulaman na hiniwa nang pa-cube."
   },
   {
     "slug": "sweetened-langka",
@@ -501,7 +541,8 @@
     "whereToBuyPh": "Jars at supermarkets.",
     "whereToBuyAbroad": "Jars or cans at Asian stores.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Ginayat na hinog na langka sa arnibal."
   },
   {
     "slug": "ube-halaya",
@@ -512,7 +553,8 @@
     "whereToBuyPh": "Supermarkets and pasalubong shops.",
     "whereToBuyAbroad": "Jars at Filipino stores.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Halayang ube. Tingnan ang aming resipe ng Ube Halaya."
   },
   {
     "slug": "leche-flan",
@@ -523,7 +565,8 @@
     "whereToBuyPh": "Bakeshops or make your own.",
     "whereToBuyAbroad": "Make your own.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Custard na may caramel. Tingnan ang aming resipe ng Leche Flan."
   },
   {
     "slug": "pinipig",
@@ -534,16 +577,303 @@
     "whereToBuyPh": "Palengke and supermarkets.",
     "whereToBuyAbroad": "Filipino stores or online.",
     "densityGPerMl": null,
-    "substitutes": []
+    "substitutes": [],
+    "descriptionFil": "Batang palay na pinitpit at tinosta. Nagbibigay ng lutong."
   },
   {
     "slug": "ube-ice-cream",
     "nameEn": "Ube ice cream",
     "nameFil": "Ube ice cream",
     "localName": null,
-    "descriptionEn": null,
+    "descriptionEn": "Ube-flavoured ice cream.",
     "whereToBuyPh": "Supermarkets.",
     "whereToBuyAbroad": "Filipino or Asian stores.",
+    "densityGPerMl": null,
+    "substitutes": [],
+    "descriptionFil": "Ice cream na lasang ube."
+  },
+  {
+    "slug": "rice-flour",
+    "nameEn": "Rice flour",
+    "nameFil": "Harinang bigas",
+    "localName": "galapong",
+    "descriptionEn": "Finely ground regular (non-glutinous) rice. Gives bibingka and puto a soft, cakey crumb.",
+    "descriptionFil": "Pinong giniling na karaniwang bigas (hindi malagkit). Nagbibigay ng malambot na tekstura sa bibingka at puto.",
+    "whereToBuyPh": "Supermarket baking aisle or palengke.",
+    "whereToBuyAbroad": "Asian grocery stores; check it says rice flour, not glutinous.",
+    "densityGPerMl": null,
+    "substitutes": []
+  },
+  {
+    "slug": "baking-powder",
+    "nameEn": "Baking powder",
+    "nameFil": "Baking powder",
+    "localName": null,
+    "descriptionEn": "Leavening that makes batters rise. Replace it if it's more than a few months open.",
+    "descriptionFil": "Pampaalsa ng batter. Palitan kung ilang buwan nang bukas.",
+    "whereToBuyPh": "Supermarket baking aisle.",
+    "whereToBuyAbroad": "Any supermarket.",
+    "densityGPerMl": null,
+    "substitutes": []
+  },
+  {
+    "slug": "salted-egg",
+    "nameEn": "Salted duck egg",
+    "nameFil": "Itlog na maalat",
+    "localName": "itlog na pula",
+    "descriptionEn": "Duck egg cured in salt or salted clay, sold cooked and often dyed red.",
+    "descriptionFil": "Itlog ng pato na binabad sa asin o maalat na putik, ibinebentang luto at kadalasang kinulayan ng pula.",
+    "whereToBuyPh": "Palengke and supermarkets.",
+    "whereToBuyAbroad": "Asian grocery stores, often near the eggs or in the chiller.",
+    "densityGPerMl": null,
+    "substitutes": [
+      {
+        "text": "Leave it out, or use extra cheese",
+        "tasteImpact": "Loses the salty, savoury contrast."
+      }
+    ]
+  },
+  {
+    "slug": "cheese",
+    "nameEn": "Cheese (Filipino-style processed or cheddar)",
+    "nameFil": "Keso",
+    "localName": null,
+    "descriptionEn": "Mild processed cheese is the classic Filipino topping; a sharp cheddar also works.",
+    "descriptionFil": "Banayad na processed cheese ang klasikong pampatong ng Pilipino; puwede rin ang cheddar.",
+    "whereToBuyPh": "Any supermarket.",
+    "whereToBuyAbroad": "Any supermarket; mild cheddar is closest.",
+    "densityGPerMl": null,
+    "substitutes": []
+  },
+  {
+    "slug": "grated-coconut",
+    "nameEn": "Grated mature coconut",
+    "nameFil": "Kinayod na niyog",
+    "localName": "niyog",
+    "descriptionEn": "Freshly grated white meat of a mature coconut, for topping kakanin. Keep it chilled; it spoils fast.",
+    "descriptionFil": "Bagong kayod na puting laman ng niyog na magulang, pampatong sa kakanin. Panatilihing malamig; mabilis itong mapanis.",
+    "whereToBuyPh": "Palengke (ask for kinayod na niyog).",
+    "whereToBuyAbroad": "Frozen grated coconut in Asian grocery stores.",
+    "densityGPerMl": null,
+    "substitutes": [
+      {
+        "text": "Unsweetened desiccated coconut, soaked in a little warm water",
+        "ratio": "1:1",
+        "tasteImpact": "Drier and less fresh-tasting."
+      }
+    ]
+  },
+  {
+    "slug": "ube-extract",
+    "nameEn": "Ube extract (flavouring)",
+    "nameFil": "Ube flavoring",
+    "localName": null,
+    "descriptionEn": "Concentrated ube flavour and purple colour. A little goes a long way.",
+    "descriptionFil": "Puro na lasa at kulay ng ube. Kaunti lang ang kailangan.",
+    "whereToBuyPh": "Supermarket baking aisle.",
+    "whereToBuyAbroad": "Asian grocery stores or online.",
+    "densityGPerMl": null,
+    "substitutes": []
+  },
+  {
+    "slug": "tapioca-starch",
+    "nameEn": "Tapioca starch",
+    "nameFil": "Tapioca starch",
+    "localName": null,
+    "descriptionEn": "Fine starch from cassava. Adds chewiness to kakanin.",
+    "descriptionFil": "Pinong gawgaw mula sa kamoteng-kahoy. Nagpapakunat sa kakanin.",
+    "whereToBuyPh": "Supermarket baking aisle.",
+    "whereToBuyAbroad": "Asian grocery stores; sometimes labelled tapioca flour.",
+    "densityGPerMl": null,
+    "substitutes": []
+  },
+  {
+    "slug": "annatto-powder",
+    "nameEn": "Annatto powder",
+    "nameFil": "Atsuete",
+    "localName": "atsuete",
+    "descriptionEn": "Ground annatto seeds, used for its orange-red colour.",
+    "descriptionFil": "Giniling na buto ng atsuete, pangkulay na pula-kahel.",
+    "whereToBuyPh": "Palengke or supermarket spice aisle.",
+    "whereToBuyAbroad": "Latin American or Asian grocery stores (achiote).",
+    "densityGPerMl": null,
+    "substitutes": []
+  },
+  {
+    "slug": "lye-water",
+    "nameEn": "Lye water",
+    "nameFil": "Lihiya",
+    "localName": "lihiya",
+    "descriptionEn": "A strongly alkaline solution that gives kutsinta and pichi-pichi their bouncy chew. Measure exactly, keep away from children and don't let it touch your skin.",
+    "descriptionFil": "Matapang na alkaline na likido na nagbibigay ng makunat na tekstura sa kutsinta. Sukating mabuti, ilayo sa mga bata at huwag hayaang dumikit sa balat.",
+    "whereToBuyPh": "Supermarket baking aisle.",
+    "whereToBuyAbroad": "Asian grocery stores (sold as lye water or kansui).",
+    "densityGPerMl": null,
+    "substitutes": []
+  },
+  {
+    "slug": "corn-kernels",
+    "nameEn": "Sweet corn kernels",
+    "nameFil": "Mais",
+    "localName": null,
+    "descriptionEn": "Canned sweet corn kernels, drained, or fresh kernels cooked until tender.",
+    "descriptionFil": "Mais na de-lata, pinatulo, o sariwang butil na niluto hanggang lumambot.",
+    "whereToBuyPh": "Any supermarket.",
+    "whereToBuyAbroad": "Any supermarket.",
+    "densityGPerMl": null,
+    "substitutes": []
+  },
+  {
+    "slug": "gulaman-powder",
+    "nameEn": "Agar powder (gulaman)",
+    "nameFil": "Gulaman (pulbos)",
+    "localName": "gulaman",
+    "descriptionEn": "Seaweed-based gelling powder that sets firm at room temperature. Packs differ, so check how much liquid one pack sets.",
+    "descriptionFil": "Pulbos na pampabuo mula sa damong-dagat na tumitigas kahit sa temperatura ng kuwarto. Iba-iba ang pakete, kaya tingnan kung gaano karaming likido ang kaya ng isa.",
+    "whereToBuyPh": "Supermarket.",
+    "whereToBuyAbroad": "Asian grocery stores (agar agar powder).",
+    "densityGPerMl": null,
+    "substitutes": []
+  },
+  {
+    "slug": "pandan-extract",
+    "nameEn": "Pandan extract (flavouring)",
+    "nameFil": "Pandan flavoring",
+    "localName": null,
+    "descriptionEn": "Concentrated flavour and green colour from pandan leaves.",
+    "descriptionFil": "Puro na lasa at berdeng kulay mula sa dahon ng pandan.",
+    "whereToBuyPh": "Supermarket baking aisle.",
+    "whereToBuyAbroad": "Asian grocery stores.",
+    "densityGPerMl": null,
+    "substitutes": [
+      {
+        "text": "Juice from blended fresh pandan leaves",
+        "tasteImpact": "More natural flavour; paler colour."
+      }
+    ]
+  },
+  {
+    "slug": "all-purpose-cream",
+    "nameEn": "All-purpose cream (table cream)",
+    "nameFil": "All-purpose cream",
+    "localName": null,
+    "descriptionEn": "Shelf-stable light cream sold in small packs or cans in the Philippines. Chill it well before using.",
+    "descriptionFil": "Light cream na ibinebenta sa maliliit na pakete o lata. Palamiging mabuti bago gamitin.",
+    "whereToBuyPh": "Any supermarket.",
+    "whereToBuyAbroad": "Asian grocery stores (table cream), or use whipping cream.",
+    "densityGPerMl": null,
+    "substitutes": [
+      {
+        "ingredient": "whipping-cream",
+        "ratio": "1:1",
+        "tasteImpact": "Richer and holds its shape better when whipped."
+      }
+    ]
+  },
+  {
+    "slug": "whipping-cream",
+    "nameEn": "Whipping cream",
+    "nameFil": "Whipping cream",
+    "localName": null,
+    "descriptionEn": "Cream with enough fat (about 30–36%) to whip into soft peaks.",
+    "descriptionFil": "Cream na sapat ang taba (mga 30–36%) para umalsa kapag binati.",
+    "whereToBuyPh": "Supermarket chiller.",
+    "whereToBuyAbroad": "Any supermarket (whipping or heavy cream).",
+    "densityGPerMl": null,
+    "substitutes": []
+  },
+  {
+    "slug": "sago-pearls",
+    "nameEn": "Sago pearls (cooked)",
+    "nameFil": "Sago",
+    "localName": "sago",
+    "descriptionEn": "Chewy tapioca pearls. Boil until translucent, then keep them in syrup.",
+    "descriptionFil": "Makunat na bilog na tapioca. Pakuluan hanggang maaninag, saka itago sa arnibal.",
+    "whereToBuyPh": "Palengke (often sold cooked) or supermarket.",
+    "whereToBuyAbroad": "Asian grocery stores (small or large tapioca pearls).",
+    "densityGPerMl": null,
+    "substitutes": []
+  },
+  {
+    "slug": "silken-tofu",
+    "nameEn": "Silken tofu",
+    "nameFil": "Malambot na tokwa",
+    "localName": null,
+    "descriptionEn": "Very soft, smooth tofu. Taho uses it warm.",
+    "descriptionFil": "Napakalambot at makinis na tokwa. Mainit itong ginagamit sa taho.",
+    "whereToBuyPh": "Supermarket chiller.",
+    "whereToBuyAbroad": "Any supermarket or Asian grocery store.",
+    "densityGPerMl": null,
+    "substitutes": []
+  },
+  {
+    "slug": "saba",
+    "nameEn": "Saba banana",
+    "nameFil": "Saging na saba",
+    "localName": "saba",
+    "descriptionEn": "Short, stout cooking banana that stays firm when fried or simmered.",
+    "descriptionFil": "Maikli at matabang saging na pangluto na hindi lumalambot nang husto kapag piniprito o nilaga.",
+    "whereToBuyPh": "Palengke and supermarkets.",
+    "whereToBuyAbroad": "Asian grocery stores; frozen saba is common.",
+    "densityGPerMl": null,
+    "substitutes": [
+      {
+        "text": "Firm, slightly underripe plantain",
+        "tasteImpact": "Less sweet; cook a little longer."
+      }
+    ]
+  },
+  {
+    "slug": "lumpia-wrapper",
+    "nameEn": "Spring roll wrapper",
+    "nameFil": "Lumpia wrapper",
+    "localName": null,
+    "descriptionEn": "Thin wheat wrappers for lumpia and turon. Keep covered so they don't dry out.",
+    "descriptionFil": "Manipis na balot na gawa sa harina para sa lumpia at turon. Takpan para hindi matuyo.",
+    "whereToBuyPh": "Supermarket or palengke.",
+    "whereToBuyAbroad": "Frozen spring roll wrappers in Asian grocery stores.",
+    "densityGPerMl": null,
+    "substitutes": []
+  },
+  {
+    "slug": "cooking-oil",
+    "nameEn": "Cooking oil",
+    "nameFil": "Mantika",
+    "localName": null,
+    "descriptionEn": "Neutral oil for frying, such as vegetable, canola or coconut oil.",
+    "descriptionFil": "Neutral na mantika pamprito, gaya ng vegetable, canola o langis ng niyog.",
+    "whereToBuyPh": "Any store.",
+    "whereToBuyAbroad": "Any supermarket.",
+    "densityGPerMl": 0.92,
+    "substitutes": []
+  },
+  {
+    "slug": "graham-crackers",
+    "nameEn": "Graham crackers",
+    "nameFil": "Graham crackers",
+    "localName": null,
+    "descriptionEn": "Lightly sweet wholemeal crackers, the base of mango float.",
+    "descriptionFil": "Bahagyang matamis na biskwit, ang pundasyon ng mango float.",
+    "whereToBuyPh": "Any supermarket.",
+    "whereToBuyAbroad": "Any supermarket.",
+    "densityGPerMl": null,
+    "substitutes": [
+      {
+        "text": "Digestive biscuits",
+        "ratio": "1:1",
+        "tasteImpact": "Slightly richer and crumblier."
+      }
+    ]
+  },
+  {
+    "slug": "ripe-mango",
+    "nameEn": "Ripe mango",
+    "nameFil": "Hinog na mangga",
+    "localName": "mangga",
+    "descriptionEn": "Sweet, fully ripe mango. Philippine carabao mangoes are ideal.",
+    "descriptionFil": "Matamis at hinog na hinog na mangga. Pinakamainam ang manggang kalabaw.",
+    "whereToBuyPh": "Palengke and supermarkets, best in summer.",
+    "whereToBuyAbroad": "Ataulfo or honey mangoes are closest; frozen slices also work.",
     "densityGPerMl": null,
     "substitutes": []
   }
