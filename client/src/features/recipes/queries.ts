@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, queryOptions, useQuery } from '@tanstack/react-query';
 import { api, type RecipeFilters } from '../../lib/api';
 
 export const recipeKeys = {
@@ -17,12 +17,15 @@ export function useRecipes(filters: RecipeFilters) {
   });
 }
 
-export function useRecipe(slug: string) {
-  return useQuery({
+/** Shared with the router, which starts this fetch while the page's code downloads. */
+export const recipeQuery = (slug: string) =>
+  queryOptions({
     queryKey: recipeKeys.detail(slug),
     queryFn: ({ signal }) => api.recipe(slug, signal),
-    select: (res) => res.data,
   });
+
+export function useRecipe(slug: string) {
+  return useQuery({ ...recipeQuery(slug), select: (res) => res.data });
 }
 
 export function useDessertOfTheDay() {
