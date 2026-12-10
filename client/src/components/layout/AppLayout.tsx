@@ -16,7 +16,7 @@ export function AppLayout() {
         {t('app.skipToContent')}
       </a>
       <Header />
-      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+      <main id="main" tabIndex={-1} className="min-h-[100svh] flex-1 focus:outline-none">
         <Suspense fallback={<LoadingState />}>
           <Outlet />
         </Suspense>

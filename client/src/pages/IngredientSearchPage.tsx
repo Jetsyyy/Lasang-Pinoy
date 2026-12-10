@@ -97,6 +97,7 @@ export default function IngredientSearchPage() {
         </ul>
       )}
 
+      <h2 className="sr-only">{t('byIngredient.results')}</h2>
       <div className="mt-8" aria-live="polite" aria-busy={isFetching}>
         {list.length === 0 ? (
           <EmptyState>{t('byIngredient.prompt')}</EmptyState>

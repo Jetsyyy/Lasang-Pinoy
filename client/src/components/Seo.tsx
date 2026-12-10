@@ -1,6 +1,9 @@
 import { useTranslation } from 'react-i18next';
 
-const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') ?? '';
+/** Absolute URLs are required for canonical and og: tags. */
+const SITE_URL =
+  (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') ??
+  (typeof window === 'undefined' ? '' : window.location.origin);
 
 /**
  * Per-page title, description and Open Graph tags.

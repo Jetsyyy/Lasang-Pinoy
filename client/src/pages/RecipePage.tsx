@@ -193,14 +193,13 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
               <dd className="font-bold text-kape">{duration(recipe.totalMinutes)}</dd>
             </div>
           </dl>
-          <Button
-            size="lg"
-            onClick={startCooking}
-            className="no-print hidden self-start lg:inline-flex"
-          >
-            {t('recipe.startCooking')}
-            <PlayIcon />
-          </Button>
+          {/* Wrapper, because Button's own inline-flex would override `hidden`. */}
+          <div className="no-print hidden lg:block">
+            <Button size="lg" onClick={startCooking}>
+              {t('recipe.startCooking')}
+              <PlayIcon />
+            </Button>
+          </div>
           {recipe.isTested ? (
             <Badge tone="pandan" className="self-start" icon={<CheckIcon />}>
               {t('recipe.tested')}

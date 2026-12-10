@@ -109,7 +109,8 @@
     "remove": "Remove {{name}}",
     "uses": "Uses",
     "prompt": "Add at least one ingredient to start.",
-    "empty": "No desserts use those yet. Try a different name, like \"gata\" or \"coconut milk\"."
+    "empty": "No desserts use those yet. Try a different name, like \"gata\" or \"coconut milk\".",
+    "results": "Matching desserts"
   },
   "timer": {
     "start": "Start {{time}} timer",

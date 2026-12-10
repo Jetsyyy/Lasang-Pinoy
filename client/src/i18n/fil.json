@@ -109,7 +109,8 @@
     "remove": "Alisin ang {{name}}",
     "uses": "Gumagamit ng",
     "prompt": "Magdagdag ng kahit isang sangkap para magsimula.",
-    "empty": "Wala pang panghimagas na gumagamit nito. Subukan ang ibang pangalan, gaya ng \"gata\" o \"coconut milk\"."
+    "empty": "Wala pang panghimagas na gumagamit nito. Subukan ang ibang pangalan, gaya ng \"gata\" o \"coconut milk\".",
+    "results": "Mga tugmang panghimagas"
   },
   "timer": {
     "start": "Simulan ang {{time}} na timer",

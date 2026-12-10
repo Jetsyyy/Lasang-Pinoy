@@ -167,9 +167,13 @@ export default function RecipesPage() {
         </div>
       </section>
 
-      <p className="mt-8 mb-4 font-semibold" aria-live="polite" aria-busy={isFetching}>
-        {!isPending && t('recipes.results', { count: total })}
-      </p>
+      <h2
+        className="mt-8 mb-4 font-sans text-base font-semibold"
+        aria-live="polite"
+        aria-busy={isFetching}
+      >
+        {isPending ? t('status.loading') : t('recipes.results', { count: total })}
+      </h2>
 
       {error ? (
         <ErrorState message={error.message} onRetry={() => void refetch()} />
