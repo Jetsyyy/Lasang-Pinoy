@@ -8,7 +8,7 @@ Philippines and abroad, including people who don't know the ingredients or measu
 
 ![Home page](docs/screenshots/home.png)
 
-## Features (Phase 1)
+## Features
 
 - **Home**: tagline hero with search, Dessert of the Day, categories, featured desserts,
   a Taga-Laguna highlight and a Pang-Pasko collection.
@@ -22,9 +22,33 @@ Philippines and abroad, including people who don't know the ingredients or measu
 - English/Filipino interface, mobile-first, keyboard and screen-reader friendly, and
   schema.org `Recipe` data for search engines.
 
+Added in Phase 2:
+
+- **38 desserts** (33 published): the original 20 plus Bibingka, Puto Bumbong, Kutsinta,
+  Sapin-sapin, Biko, Palitaw, Mais con Yelo, Buko Pandan, Mango Float, Sorbetes, Taho, Turon,
+  Banana Cue / Camote Cue, Ensaymada, Silvanas, Brazo de Mercedes, Polvoron and Yema.
+  All recipe, ingredient, substitute and "where to buy" text is in English **and** Filipino.
+- **Cooking mode** (`/recipes/<slug>/cook`): full screen, one big step at a time; swipe or use
+  ← → keys; timers keep running when you move between steps and ring with sound and vibration;
+  the screen stays on while you cook (where the browser supports it); ingredients drawer for
+  your chosen servings and units.
+- **Dessert map** (`/map`): tap a province to see its desserts. The list beside the map does the
+  same for keyboard and screen-reader users.
+- **Ingredient glossary** (`/ingredients`): what each ingredient is, other names, where to buy
+  it in the Philippines and abroad, cup/spoon weights, substitutes and the recipes that use it.
+  Ingredient tiles on a recipe link to it.
+- **Print view**: a print button on every recipe and an ink-friendly black-on-white layout.
+- **Link previews**: the build writes a page per recipe with its own title, description,
+  Open Graph tags and JSON-LD, so links shared on Facebook or Messenger show the right dessert.
+  It also writes `sitemap.xml`.
+
 | Recipe (mobile)                                         | Recipe (desktop)                                          | Recipes list                                 |
 | ------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------- |
 | ![Recipe on mobile](docs/screenshots/recipe-mobile.png) | ![Recipe on desktop](docs/screenshots/recipe-desktop.png) | ![Recipe list](docs/screenshots/recipes.png) |
+
+| Cooking mode                                       | Dessert map                              | Ingredient glossary                               |
+| -------------------------------------------------- | ---------------------------------------- | ------------------------------------------------- |
+| ![Cooking mode](docs/screenshots/cooking-mode.png) | ![Dessert map](docs/screenshots/map.png) | ![Ingredient page](docs/screenshots/glossary.png) |
 
 ## Tech stack
 
@@ -97,6 +121,7 @@ Open http://localhost:5173. The API is at http://localhost:4000/api/v1.
 | `CLIENT_URL`           | `http://localhost:5173` | The only origin CORS allows (comma-separate several) |
 | `DB_DRIVER`            | `pg`                    | `pg` for Neon/Postgres, `pglite` for in-process      |
 | `DATABASE_URL`         | (none)                  | Neon connection string; required when `DB_DRIVER=pg` |
+| `DB_POOL_MAX`          | `5`                     | Connections per process (`pg` only); 1–2 on Vercel   |
 | `PGLITE_DATA_DIR`      | (empty)                 | Folder to keep PGlite data; empty = in-memory        |
 | `RATE_LIMIT_WINDOW_MS` | `900000`                | Rate-limit window (15 min)                           |
 | `RATE_LIMIT_MAX`       | `300`                   | Requests per window per IP                           |
@@ -107,6 +132,12 @@ Open http://localhost:5173. The API is at http://localhost:4000/api/v1.
 | --------------- | ---------------------------------------------------- |
 | `VITE_API_URL`  | API base URL when it isn't served from the same site |
 | `VITE_SITE_URL` | Public site URL for canonical and Open Graph links   |
+
+**Build time** (set in Vercel, or before `npm run build`)
+
+| Name       | What it does                                                                           |
+| ---------- | -------------------------------------------------------------------------------------- |
+| `SITE_URL` | Site URL for link previews and `sitemap.xml`; on Vercel defaults to the project domain |
 
 Never commit `.env` files. They are in `.gitignore`.
 
@@ -134,6 +165,12 @@ From `cd lasang-pinoy\server`:
 | `npm run db:migrate`  | Apply migrations                                       |
 | `npm run db:studio`   | Browse the database in Drizzle Studio                  |
 
+From `cd lasang-pinoy\client`:
+
+| Command             | What it does                                                      |
+| ------------------- | ----------------------------------------------------------------- |
+| `npm run build:map` | Rebuild the province map from Natural Earth data (see the script) |
+
 The first time you run E2E tests on your computer, install the browser:
 
 ```powershell
@@ -154,6 +191,12 @@ substitutes) in `server/seed/ingredients.json`.
 - After you cook a recipe, set `"isTested": true`. After you check its story, set
   `"originVerified": true` and remove `"verify origin"` from its `todo` list.
 - `"status": "draft"` hides a recipe from the site.
+- Every English text has a Filipino partner: `shortDescriptionFil`, `originStoryFil`, step
+  `fil` and `tipFil`, ingredient `noteFil`, troubleshooting `problemFil`/`causeFil`/`fixFil`;
+  in `ingredients.json` `descriptionFil`, `whereToBuyPhFil`, `whereToBuyAbroadFil` and
+  substitute `textFil`/`tasteImpactFil`. A test fails if a published recipe is missing one.
+  The Filipino text was written by Claude: have a native speaker review it (each recipe has a
+  `todo` for this).
 - Run `npm run seed` in `server` to load your changes.
 
 ## API
@@ -174,7 +217,33 @@ All endpoints are `GET` under `/api/v1`. Errors always look like
 | `/ingredients/:slug`       | With substitutes and recipes that use it                                              |
 | `/health`                  |                                                                                       |
 
-## Deployment
+## Deployment (Vercel)
 
-The client deploys to **Vercel**. Where the API runs (Vercel serverless functions or Render)
-is still to be decided; see the Phase 1 notes.
+One Vercel project serves both the site and the API: `client/dist` as static files, and every
+`/api/*` request goes to one serverless function (`api/[...path].js`) that runs the same Express
+app. `vercel.json` has the build settings.
+
+1. **Load the recipes into Neon from your computer** (do this before the first deploy and after
+   every seed change). Use Neon's _direct_ connection string in `server\.env`:
+
+   ```powershell
+   cd lasang-pinoy\server
+   npm run seed
+   ```
+
+2. **Import the repo in Vercel** (Add New → Project → pick the GitHub repo). Keep the root
+   directory as the repo root and the framework preset as "Other"; `vercel.json` sets the rest.
+3. **Add environment variables** (Project → Settings → Environment Variables):
+
+   | Name           | Value                                                             |
+   | -------------- | ----------------------------------------------------------------- |
+   | `DATABASE_URL` | Neon's **pooled** connection string (the host contains `-pooler`) |
+   | `DB_POOL_MAX`  | `1`                                                               |
+   | `CLIENT_URL`   | Your site URL, e.g. `https://lasang-pinoy.vercel.app`             |
+   | `NODE_ENV`     | `production`                                                      |
+   | `SITE_URL`     | Only if you use a custom domain, e.g. `https://lasangpinoy.ph`    |
+
+4. **Deploy**, then check:
+   - `https://<your-site>/api/v1/health` answers `{"data":{"status":"ok"}}`.
+   - A recipe link such as `https://<your-site>/recipes/bibingka` shows the Bibingka title and
+     description in [Facebook's Sharing Debugger](https://developers.facebook.com/tools/debug/).
