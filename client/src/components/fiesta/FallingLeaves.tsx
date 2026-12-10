@@ -45,7 +45,7 @@ export function FallingLeaves({ className }: { className?: string }) {
     <div
       aria-hidden="true"
       className={cx(
-        'pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden',
+        'pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden print:hidden',
         className,
       )}
     >

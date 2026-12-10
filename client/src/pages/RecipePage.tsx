@@ -125,34 +125,60 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
       {/* Hero: the dessert on a bilao, on a fiesta table by the capiz window */}
       <FiestaStage className="rounded-[2rem] shadow-[var(--shadow-lift)]">
         <FallingLeaves className="opacity-70" />
-        <Button
-          variant="secondary"
-          size="icon"
-          onClick={() => void share()}
-          aria-label={t('recipe.share')}
-          className="no-print absolute top-4 right-4 z-10 border-0 shadow-lg"
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden="true"
+        <div className="no-print absolute top-4 right-4 z-10 flex gap-2">
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={() => window.print()}
+            aria-label={t('recipe.print')}
+            title={t('recipe.print')}
+            className="border-0 shadow-lg"
           >
-            <path
-              d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </Button>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </Button>
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={() => void share()}
+            aria-label={t('recipe.share')}
+            className="border-0 shadow-lg"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </Button>
+        </div>
         <span className="sr-only" aria-live="polite">
           {shareNote}
         </span>
-        <div className="relative grid items-end gap-2 pt-20 md:grid-cols-[1fr_1.1fr] md:pt-24">
-          <div className="relative order-2 md:order-1">
+        <div className="relative grid items-end gap-2 pt-20 md:grid-cols-[1fr_1.1fr] md:pt-24 print:block print:pt-0">
+          <div className="relative order-2 md:order-1 print:hidden">
             <DessertIllustration
               slug={recipe.slug}
               category={recipe.category.slug}
@@ -165,7 +191,7 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
             />
           </div>
 
-          <div className="order-1 flex flex-col gap-4 px-5 pb-4 sm:px-8 md:order-2 md:pb-10">
+          <div className="order-1 flex flex-col gap-4 px-5 pb-4 sm:px-8 md:order-2 md:pb-10 print:px-0">
             <div className="flex flex-wrap gap-1.5">
               <Badge tone="mangga">{place}</Badge>
               <Badge tone="onDark">
@@ -226,7 +252,7 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
       {/* Origin story */}
       <section
         aria-labelledby="origin"
-        className="bg-dahon relative mt-6 overflow-hidden rounded-[var(--radius-card)] p-6 text-white shadow-[var(--shadow-card)] sm:p-8"
+        className="print-plain bg-dahon relative mt-6 overflow-hidden rounded-[var(--radius-card)] p-6 text-white shadow-[var(--shadow-card)] sm:p-8 print:px-0"
       >
         <h2 id="origin" className="font-script text-4xl font-normal text-mangga sm:text-5xl">
           {t('recipe.whyProud')}
@@ -250,7 +276,7 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
               <h2 id="ingredients" className="font-script text-4xl font-normal text-ube">
                 {t('recipe.ingredients')}
               </h2>
-              <span className="text-sm text-kape-muted" aria-live="polite">
+              <span className="text-sm text-kape-muted print:hidden" aria-live="polite">
                 {t('recipe.checkedCount', {
                   checked: checked.size,
                   total: recipe.ingredients.length,
@@ -344,7 +370,7 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
                 <li
                   key={step.stepNumber}
                   tabIndex={-1}
-                  className="flex scroll-mt-4 gap-4 rounded-3xl border-l-8 border-pandan bg-niyog-50 p-5 shadow-[var(--shadow-card)]"
+                  className="flex scroll-mt-4 gap-4 rounded-3xl border-l-8 border-pandan bg-niyog-50 p-5 shadow-[var(--shadow-card)] print:break-inside-avoid print:p-3"
                 >
                   <span
                     aria-hidden="true"
@@ -380,7 +406,7 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
                 {t('recipe.troubleshooting')}
               </h2>
               {recipe.troubleshooting.map((item) => (
-                <div key={item.id} className="space-y-1">
+                <div key={item.id} className="space-y-1 print:break-inside-avoid">
                   <h3 className="text-lg font-bold">
                     {pick(lang, item.problemEn, item.problemFil)}
                   </h3>
@@ -396,6 +422,10 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
           )}
         </div>
       </div>
+
+      <p className="mt-8 hidden text-sm print:block">
+        {t('recipe.printedFrom', { url: `${origin}${path}` })}
+      </p>
 
       {/* Start cooking — sticky at the bottom on phones and tablets */}
       <div className="no-print fixed inset-x-4 bottom-4 z-20 lg:hidden">

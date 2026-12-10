@@ -106,7 +106,9 @@
     "share": "Share",
     "copied": "Link copied",
     "notFound": "We couldn't find that recipe.",
-    "illustration": "Illustration of {{name}}"
+    "illustration": "Illustration of {{name}}",
+    "print": "Print recipe",
+    "printedFrom": "From Lasang Pinoy: {{url}}"
   },
   "byIngredient": {
     "title": "May sangkap ka, ano pwede?",

@@ -226,7 +226,29 @@
 }
 
 @media print {
+  @page {
+    margin: 14mm 16mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  *,
+  *::before,
+  *::after {
+    text-shadow: none !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
   .no-print {
     display: none !important;
+  }
+  /* Dark fiesta surfaces print as plain black-on-white to save ink. */
+  .print-plain,
+  .print-plain * {
+    background: transparent !important;
+    color: #000 !important;
+    border-color: #999 !important;
   }
 }

@@ -16,10 +16,12 @@ export function FiestaStage({
   flags?: boolean;
 }) {
   return (
-    <div className={cx('relative isolate overflow-hidden bg-capiz text-white', className)}>
+    <div
+      className={cx('print-plain relative isolate overflow-hidden bg-capiz text-white', className)}
+    >
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10"
+        className="absolute inset-0 -z-10 print:hidden"
         style={{
           background:
             'radial-gradient(45% 55% at 12% 5%, rgb(255 226 150 / 0.45), transparent 70%),' +
@@ -29,7 +31,7 @@ export function FiestaStage({
         }}
       />
       {flags && (
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 print:hidden">
           <Banderitas />
           <Banderitas className="-mt-[max(2.5rem,5%)] opacity-90" sag={40} offset={3} count={14} />
         </div>

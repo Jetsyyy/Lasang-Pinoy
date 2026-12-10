@@ -26,7 +26,7 @@ export function IngredientTile({
 }) {
   const id = useId();
   return (
-    <div className="relative">
+    <div className="relative print:break-inside-avoid">
       <input
         id={id}
         type="checkbox"
@@ -38,7 +38,7 @@ export function IngredientTile({
       <label
         htmlFor={id}
         className={cx(
-          'flex h-full min-h-24 cursor-pointer flex-col gap-1 rounded-2xl border-[1.5px] p-3 pr-10 pb-4 transition-colors',
+          'flex h-full min-h-24 cursor-pointer flex-col gap-1 rounded-2xl border-[1.5px] p-3 pr-10 pb-4 transition-colors print:min-h-0 print:p-2',
           'peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ube',
           checked
             ? 'border-pandan bg-niyog-200'

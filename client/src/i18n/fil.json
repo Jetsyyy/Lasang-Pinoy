@@ -106,7 +106,9 @@
     "share": "Ibahagi",
     "copied": "Nakopya ang link",
     "notFound": "Hindi namin mahanap ang recipe na iyan.",
-    "illustration": "Larawan ng {{name}}"
+    "illustration": "Larawan ng {{name}}",
+    "print": "I-print ang recipe",
+    "printedFrom": "Mula sa Lasang Pinoy: {{url}}"
   },
   "byIngredient": {
     "title": "May sangkap ka, ano pwede?",
