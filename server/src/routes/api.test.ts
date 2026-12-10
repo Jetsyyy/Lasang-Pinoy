@@ -87,6 +87,7 @@ describe('GET /api/v1/recipes', () => {
     ],
     ['difficulty=easy', (r: { difficulty: string }) => r.difficulty === 'easy'],
     ['occasion=pasko', (r: { occasions: string[] }) => r.occasions.includes('pasko')],
+    ['featured=true', (r: { isFeatured: boolean }) => r.isFeatured],
     ['maxTime=60', (r: { totalMinutes: number }) => r.totalMinutes <= 60],
   ])('filters by %s', async (qs, predicate) => {
     const body = recipeListResponseSchema.parse(

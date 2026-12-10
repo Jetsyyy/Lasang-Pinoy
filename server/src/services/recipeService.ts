@@ -51,6 +51,7 @@ export function recipeFilters(q: Omit<RecipeListQuery, 'page' | 'limit'>): SQL |
   if (q.province) conditions.push(eq(provinces.slug, q.province));
   if (q.difficulty) conditions.push(eq(recipes.difficulty, q.difficulty));
   if (q.maxTime) conditions.push(sql`${totalMinutesSql} <= ${q.maxTime}`);
+  if (q.featured !== undefined) conditions.push(eq(recipes.isFeatured, q.featured));
   if (q.occasion) conditions.push(sql`${q.occasion}::occasion = ANY(${recipes.occasions})`);
   return and(...conditions);
 }

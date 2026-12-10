@@ -19,6 +19,8 @@ export const recipeListQuerySchema = paginationQuerySchema.extend({
   /** Maximum total time (prep + cook + rest) in minutes. */
   maxTime: z.coerce.number().int().min(1).max(10_000).optional(),
   occasion: occasionSchema.optional(),
+  /** "true" → only recipes picked for the home page. */
+  featured: z.stringbool().optional(),
 });
 export type RecipeListQuery = z.infer<typeof recipeListQuerySchema>;
 
