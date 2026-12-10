@@ -1,0 +1,108 @@
+{
+  "localName": null,
+  "locality": null,
+  "restMinutes": 120,
+  "occasions": ["pasko", "fiesta", "everyday"],
+  "isFeatured": true,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "Why is my leche flan full of holes (butas-butas)?",
+      "cause": "The steam was too strong, or the mixture was whisked and full of air.",
+      "fix": "Stir gently, strain twice, cover with foil, and keep the heat low."
+    },
+    {
+      "problem": "The caramel turned bitter.",
+      "cause": "It cooked past amber.",
+      "fix": "Take it off the heat as soon as it reaches a deep honey colour."
+    }
+  ],
+  "slug": "leche-flan",
+  "nameEn": "Leche Flan",
+  "nameFil": "Leche Flan",
+  "category": "steamed",
+  "province": null,
+  "shortDescriptionEn": "Silky egg-yolk custard under a layer of amber caramel, steamed low and slow for a smooth, bubble-free finish.",
+  "originStoryEn": "Leche flan is found on fiesta and Noche Buena tables across the Philippines. Many families have their own version, often steamed in an oval llanera.",
+  "prepMinutes": 15,
+  "cookMinutes": 45,
+  "baseServings": 8,
+  "difficulty": "medium",
+  "ingredients": [
+    {
+      "ingredient": "white-sugar",
+      "qty": 200,
+      "unit": "g",
+      "hint": "1 tasa",
+      "group": "For the caramel",
+      "groupFil": "Para sa caramel",
+      "note": null
+    },
+    {
+      "ingredient": "egg-yolk",
+      "qty": 10,
+      "unit": "piece",
+      "hint": null,
+      "group": "For the flan",
+      "groupFil": "Para sa flan",
+      "note": null
+    },
+    {
+      "ingredient": "condensed-milk",
+      "qty": 390,
+      "unit": "g",
+      "hint": "1 lata (300 ml)",
+      "group": "For the flan",
+      "groupFil": "Para sa flan",
+      "note": null
+    },
+    {
+      "ingredient": "evaporated-milk",
+      "qty": 370,
+      "unit": "ml",
+      "hint": "1 lata",
+      "group": "For the flan",
+      "groupFil": "Para sa flan",
+      "note": null
+    },
+    {
+      "ingredient": "vanilla-extract",
+      "qty": 5,
+      "unit": "ml",
+      "hint": "1 kutsarita",
+      "group": "For the flan",
+      "groupFil": "Para sa flan",
+      "note": null
+    }
+  ],
+  "steps": [
+    {
+      "en": "Melt the sugar in a llanera over low heat without stirring until it turns amber. Tilt to coat the bottom, then let it cool and harden.",
+      "timerSeconds": 480,
+      "tip": "Swirl the pan instead of stirring so the sugar doesn't crystallise."
+    },
+    {
+      "en": "Gently mix the yolks, condensed milk, evaporated milk and vanilla. Stir, don't whisk, to avoid bubbles.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Strain the mixture twice into the llanera and cover tightly with foil.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Steam over low heat until set and a toothpick comes out clean.",
+      "timerSeconds": 2400,
+      "tip": "The water should barely simmer."
+    },
+    {
+      "en": "Cool, then chill. Run a knife around the edge and invert onto a plate.",
+      "timerSeconds": 7200,
+      "tip": null
+    }
+  ],
+  "todo": ["verify origin"]
+}

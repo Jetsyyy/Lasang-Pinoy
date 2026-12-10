@@ -1,0 +1,111 @@
+{
+  "localName": null,
+  "locality": null,
+  "restMinutes": 30,
+  "occasions": ["fiesta", "merienda", "pasko"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [],
+  "slug": "moron",
+  "nameEn": "Moron",
+  "nameFil": "Moron",
+  "province": "leyte",
+  "category": "kakanin",
+  "shortDescriptionEn": "A steamed rice cake swirled with chocolate, rolled in banana leaves.",
+  "originStoryEn": "Moron is a kakanin from Leyte, recognisable by its swirl of plain and chocolate rice dough wrapped in banana leaves.",
+  "prepMinutes": 40,
+  "cookMinutes": 60,
+  "baseServings": 12,
+  "difficulty": "medium",
+  "ingredients": [
+    {
+      "ingredient": "glutinous-rice-flour",
+      "qty": 300,
+      "unit": "g",
+      "hint": "2½ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "coconut-milk",
+      "qty": 400,
+      "unit": "ml",
+      "hint": "1 lata",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 150,
+      "unit": "g",
+      "hint": "¾ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "salt",
+      "qty": 1,
+      "unit": "g",
+      "hint": "isang kurot",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "tablea",
+      "qty": 50,
+      "unit": "g",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "2 to 3 tablets, melted in 2 tbsp hot water"
+    },
+    {
+      "ingredient": "banana-leaves",
+      "qty": 12,
+      "unit": "piece",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "Wilted, about 20 × 25 cm"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Mix the flour, coconut milk, sugar and salt in a pan. Cook over low heat, stirring, until it becomes a thick, sticky dough.",
+      "timerSeconds": 900,
+      "tip": null
+    },
+    {
+      "en": "Divide the dough in half. Knead the melted tablea into one half until evenly brown.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Take a spoonful of each dough, roll into ropes and twist them together into a log about 12 cm long.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Roll each log tightly in a wilted banana leaf and fold the ends.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Steam until firm and cooked through.",
+      "timerSeconds": 2700,
+      "tip": null
+    },
+    {
+      "en": "Let cool slightly before unwrapping.",
+      "timerSeconds": 1800,
+      "tip": null
+    }
+  ],
+  "todo": ["verify origin", "some Leyte recipes grind soaked rice instead of using flour — verify"]
+}

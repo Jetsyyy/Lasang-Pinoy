@@ -1,0 +1,99 @@
+{
+  "localName": "pastillas",
+  "locality": null,
+  "restMinutes": 30,
+  "occasions": ["pasko", "fiesta", "merienda"],
+  "isFeatured": true,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "The dough is too sticky to roll.",
+      "cause": "Not enough powdered milk for your brand.",
+      "fix": "Knead in more powdered milk, a tablespoon at a time."
+    },
+    {
+      "problem": "The pastillas crack.",
+      "cause": "Too much powdered milk.",
+      "fix": "Knead in a teaspoon of condensed milk until smooth again."
+    }
+  ],
+  "slug": "pastillas-de-leche",
+  "nameEn": "Pastillas de Leche",
+  "nameFil": "Pastillas de Leche",
+  "province": "bulacan",
+  "category": "minatamis",
+  "shortDescriptionEn": "Soft, melt-in-your-mouth milk candies rolled in sugar and wrapped in paper.",
+  "originStoryEn": "Pastillas de leche is closely tied to Bulacan, where it is a well-loved pasalubong. Older recipes slowly cook fresh carabao's milk down with sugar. This home version uses condensed and powdered milk so anyone can make it, anywhere.",
+  "prepMinutes": 30,
+  "cookMinutes": 0,
+  "baseServings": 30,
+  "difficulty": "easy",
+  "ingredients": [
+    {
+      "ingredient": "condensed-milk",
+      "qty": 390,
+      "unit": "g",
+      "hint": "1 lata (300 ml)",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "powdered-milk",
+      "qty": 250,
+      "unit": "g",
+      "hint": "about 2 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Add gradually; brands absorb differently"
+    },
+    {
+      "ingredient": "butter",
+      "qty": 14,
+      "unit": "g",
+      "hint": "1 kutsara",
+      "group": null,
+      "groupFil": null,
+      "note": "Softened, optional"
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 100,
+      "unit": "g",
+      "hint": "½ tasa",
+      "group": "For rolling",
+      "groupFil": "Pang-gulong",
+      "note": null
+    }
+  ],
+  "steps": [
+    {
+      "en": "Pour the condensed milk into a bowl and add the butter.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Add the powdered milk a little at a time, mixing with a spatula and then your hands, until you have a smooth dough that is no longer sticky.",
+      "timerSeconds": null,
+      "tip": "Brands differ. Stop adding milk once the dough holds its shape."
+    },
+    {
+      "en": "Cover and chill so the dough firms up and is easier to shape.",
+      "timerSeconds": 1800,
+      "tip": null
+    },
+    {
+      "en": "Pinch off about 1 tablespoon and roll into a small log. Repeat with the rest.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Roll each log in sugar. Wrap in small squares of paper or cellophane, twisting the ends.",
+      "timerSeconds": null,
+      "tip": null
+    }
+  ],
+  "todo": ["verify origin"]
+}

@@ -1,0 +1,103 @@
+{
+  "localName": null,
+  "locality": null,
+  "restMinutes": 0,
+  "occasions": ["merienda"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "They crack when I roll them.",
+      "cause": "They cooled before rolling.",
+      "fix": "Bake fewer at a time and roll each one straight out of the oven."
+    }
+  ],
+  "slug": "barquillos",
+  "nameEn": "Barquillos",
+  "nameFil": "Barquillos",
+  "province": "iloilo",
+  "category": "baked",
+  "shortDescriptionEn": "Thin, crisp rolled wafers with a light butter and vanilla taste.",
+  "originStoryEn": "Barquillos are crisp rolled wafers enjoyed in Iloilo and other parts of the Visayas, often sold as pasalubong. Traditional makers bake them on special irons; this home version uses the oven.",
+  "prepMinutes": 20,
+  "cookMinutes": 40,
+  "baseServings": 24,
+  "difficulty": "hard",
+  "ingredients": [
+    {
+      "ingredient": "egg-white",
+      "qty": 2,
+      "unit": "piece",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "Room temperature"
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 60,
+      "unit": "g",
+      "hint": "¼ tasa + 1 kutsara",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "all-purpose-flour",
+      "qty": 60,
+      "unit": "g",
+      "hint": "½ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "butter",
+      "qty": 60,
+      "unit": "g",
+      "hint": "¼ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Melted and cooled"
+    },
+    {
+      "ingredient": "vanilla-extract",
+      "qty": 2.5,
+      "unit": "ml",
+      "hint": "½ kutsarita",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    }
+  ],
+  "steps": [
+    {
+      "en": "Heat the oven to 180°C (350°F) and line a tray with baking paper.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Whisk the egg whites and sugar until foamy, then stir in the flour, melted butter and vanilla to make a smooth, thin batter.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Spread a teaspoon of batter into a very thin 10 cm circle. Bake only 2 or 3 at a time.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Bake until the edges are golden.",
+      "timerSeconds": 420,
+      "tip": null
+    },
+    {
+      "en": "Working fast, lift each one and roll it around a wooden spoon handle. Let it cool on the handle until crisp.",
+      "timerSeconds": null,
+      "tip": "They harden in seconds. If they do, return them to the oven for 30 seconds."
+    }
+  ],
+  "todo": ["verify origin", "home-oven adaptation; confirm against a traditional Iloilo recipe"]
+}

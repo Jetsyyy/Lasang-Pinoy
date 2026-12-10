@@ -1,0 +1,108 @@
+{
+  "localName": "halayang ube",
+  "locality": "Baguio City",
+  "restMinutes": 60,
+  "occasions": ["pasko", "fiesta", "merienda"],
+  "isFeatured": true,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "My halaya tastes burnt.",
+      "cause": "The heat was too high or the bottom wasn't scraped.",
+      "fix": "Use low heat, a heavy pan and stir constantly; don't scrape up any scorched layer."
+    },
+    {
+      "problem": "It's too soft after cooling.",
+      "cause": "Not cooked long enough.",
+      "fix": "Return it to the pan and cook until it holds a trail when you drag the spoon through."
+    }
+  ],
+  "slug": "ube-halaya",
+  "nameEn": "Ube Halaya",
+  "nameFil": "Ube Halaya",
+  "province": "benguet",
+  "category": "minatamis",
+  "shortDescriptionEn": "Purple yam slowly cooked with milk and butter until thick, glossy and spoonable.",
+  "originStoryEn": "Ube halaya is loved all over the Philippines, and it is a favourite pasalubong from Baguio, where jars of it are sold to visitors. It is a must on many Christmas tables and a key layer in halo-halo.",
+  "prepMinutes": 20,
+  "cookMinutes": 60,
+  "baseServings": 12,
+  "difficulty": "medium",
+  "ingredients": [
+    {
+      "ingredient": "ube",
+      "qty": 1000,
+      "unit": "g",
+      "hint": "about 4 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Boiled, peeled and finely grated"
+    },
+    {
+      "ingredient": "condensed-milk",
+      "qty": 390,
+      "unit": "g",
+      "hint": "1 lata (300 ml)",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "evaporated-milk",
+      "qty": 370,
+      "unit": "ml",
+      "hint": "1 lata",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "butter",
+      "qty": 115,
+      "unit": "g",
+      "hint": "½ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 50,
+      "unit": "g",
+      "hint": "¼ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Optional, to taste"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Melt the butter in a large, heavy pan over low heat.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Add the grated ube, condensed milk, evaporated milk and sugar. Stir until smooth.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Cook over low heat, stirring and scraping the bottom constantly, until very thick and the mixture pulls away from the pan.",
+      "timerSeconds": 3600,
+      "tip": "Use a wooden spoon and keep it moving. Ube catches and burns easily."
+    },
+    {
+      "en": "Spread into a buttered llanera or dish and smooth the top.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Let it cool completely before serving or putting into jars.",
+      "timerSeconds": 3600,
+      "tip": null
+    }
+  ],
+  "todo": ["verify origin"]
+}

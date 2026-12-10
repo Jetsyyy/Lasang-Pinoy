@@ -1,0 +1,150 @@
+{
+  "localName": null,
+  "locality": "Dumaguete City",
+  "restMinutes": 120,
+  "occasions": ["pasko", "fiesta"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "The meringue layers are chewy, not crisp.",
+      "cause": "Under-baked or exposed to humid air.",
+      "fix": "Bake a little longer at low heat and assemble soon after they cool."
+    },
+    {
+      "problem": "The buttercream curdled.",
+      "cause": "The butter was too cold or the yolk mixture too warm.",
+      "fix": "Keep beating; if it still looks broken, warm the bowl briefly and beat again."
+    }
+  ],
+  "slug": "sans-rival",
+  "nameEn": "Sans Rival",
+  "nameFil": "Sans Rival",
+  "province": "negros-oriental",
+  "category": "baked",
+  "shortDescriptionEn": "Layers of crisp cashew meringue and rich buttercream, covered in more cashews.",
+  "originStoryEn": "Sans rival is a celebration cake made of cashew meringue and buttercream. It is especially associated with Dumaguete, where it is a popular pasalubong.",
+  "prepMinutes": 60,
+  "cookMinutes": 90,
+  "baseServings": 16,
+  "difficulty": "hard",
+  "ingredients": [
+    {
+      "ingredient": "egg-white",
+      "qty": 10,
+      "unit": "piece",
+      "hint": null,
+      "group": "For the meringue",
+      "groupFil": "Para sa meringue",
+      "note": "Room temperature"
+    },
+    {
+      "ingredient": "cream-of-tartar",
+      "qty": 1.5,
+      "unit": "g",
+      "hint": "½ kutsarita",
+      "group": "For the meringue",
+      "groupFil": "Para sa meringue",
+      "note": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 200,
+      "unit": "g",
+      "hint": "1 tasa",
+      "group": "For the meringue",
+      "groupFil": "Para sa meringue",
+      "note": null
+    },
+    {
+      "ingredient": "cashew-nuts",
+      "qty": 250,
+      "unit": "g",
+      "hint": "2 tasa",
+      "group": "For the meringue",
+      "groupFil": "Para sa meringue",
+      "note": "Toasted and finely chopped; keep ½ cup for the sides"
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 200,
+      "unit": "g",
+      "hint": "1 tasa",
+      "group": "For the buttercream",
+      "groupFil": "Para sa buttercream",
+      "note": null
+    },
+    {
+      "ingredient": "water",
+      "qty": 120,
+      "unit": "ml",
+      "hint": "½ tasa",
+      "group": "For the buttercream",
+      "groupFil": "Para sa buttercream",
+      "note": null
+    },
+    {
+      "ingredient": "egg-yolk",
+      "qty": 10,
+      "unit": "piece",
+      "hint": null,
+      "group": "For the buttercream",
+      "groupFil": "Para sa buttercream",
+      "note": null
+    },
+    {
+      "ingredient": "butter",
+      "qty": 450,
+      "unit": "g",
+      "hint": "2 tasa",
+      "group": "For the buttercream",
+      "groupFil": "Para sa buttercream",
+      "note": "Softened"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Heat the oven to 150°C (300°F). Line three 23 × 33 cm trays with greased baking paper.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Beat the egg whites with the cream of tartar until foamy, then add the sugar gradually and beat to stiff, glossy peaks.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Fold in most of the chopped cashews. Spread evenly on the three trays.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Bake until golden and crisp.",
+      "timerSeconds": 2700,
+      "tip": "Let them cool in the turned-off oven so they stay crisp."
+    },
+    {
+      "en": "For the buttercream, boil the sugar and water until it forms a thread (about 112°C). Beat the yolks, then pour in the hot syrup in a thin stream while beating, until thick and cool.",
+      "timerSeconds": 600,
+      "tip": null
+    },
+    {
+      "en": "Beat in the softened butter a little at a time until smooth and fluffy.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Stack the meringue layers with buttercream between them. Cover the top and sides with buttercream and press on the remaining cashews.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Chill until firm before slicing.",
+      "timerSeconds": 7200,
+      "tip": null
+    }
+  ],
+  "todo": ["verify origin"]
+}

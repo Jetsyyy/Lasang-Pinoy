@@ -1,0 +1,63 @@
+{
+  "localName": null,
+  "locality": "Maranao and Tausug communities",
+  "restMinutes": 0,
+  "occasions": ["fiesta", "merienda"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "draft",
+  "troubleshooting": [],
+  "slug": "panyalam",
+  "nameEn": "Panyalam",
+  "nameFil": "Panyalam",
+  "province": null,
+  "category": "fried",
+  "shortDescriptionEn": "A fried rice-flour pancake, crisp at the edges and soft in the middle.",
+  "originStoryEn": "Panyalam is a native delicacy of Muslim communities in Mindanao, including the Maranao and Tausug.",
+  "prepMinutes": 20,
+  "cookMinutes": 30,
+  "baseServings": 10,
+  "difficulty": "medium",
+  "ingredients": [
+    {
+      "ingredient": "glutinous-rice-flour",
+      "qty": null,
+      "unit": "g",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "TODO: confirm flour type and amount"
+    },
+    {
+      "ingredient": "coconut-milk",
+      "qty": null,
+      "unit": "ml",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "TODO: amount"
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": null,
+      "unit": "g",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "TODO: amount"
+    }
+  ],
+  "steps": [
+    {
+      "en": "TODO: write the method with guidance from Maranao or Tausug cooks.",
+      "timerSeconds": null,
+      "tip": null
+    }
+  ],
+  "todo": [
+    "verify origin",
+    "DRAFT: verify ingredients and method with community sources",
+    "pick a province (e.g. Lanao del Sur or Sulu) once verified"
+  ]
+}

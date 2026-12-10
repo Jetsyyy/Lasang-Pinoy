@@ -1,0 +1,153 @@
+{
+  "localName": "pastel ng Camiguin",
+  "locality": null,
+  "restMinutes": 90,
+  "occasions": ["merienda", "everyday"],
+  "isFeatured": true,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "The dough didn't rise.",
+      "cause": "The yeast was old or the milk too hot.",
+      "fix": "Use fresh yeast and milk that feels only warm on your wrist."
+    }
+  ],
+  "slug": "pastel-camiguin",
+  "nameEn": "Pastel",
+  "nameFil": "Pastel",
+  "province": "camiguin",
+  "category": "baked",
+  "shortDescriptionEn": "Soft, pillowy buns filled with sweet yema custard.",
+  "originStoryEn": "Pastel is the best-known pasalubong of Camiguin: small soft buns with a sweet custard filling.",
+  "prepMinutes": 40,
+  "cookMinutes": 20,
+  "baseServings": 16,
+  "difficulty": "medium",
+  "ingredients": [
+    {
+      "ingredient": "bread-flour",
+      "qty": 500,
+      "unit": "g",
+      "hint": "4 tasa",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": null
+    },
+    {
+      "ingredient": "instant-yeast",
+      "qty": 7,
+      "unit": "g",
+      "hint": "2¼ kutsarita",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 75,
+      "unit": "g",
+      "hint": "⅓ tasa",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": null
+    },
+    {
+      "ingredient": "salt",
+      "qty": 5,
+      "unit": "g",
+      "hint": "1 kutsarita",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": null
+    },
+    {
+      "ingredient": "fresh-milk",
+      "qty": 240,
+      "unit": "ml",
+      "hint": "1 tasa",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": "Warm"
+    },
+    {
+      "ingredient": "egg",
+      "qty": 1,
+      "unit": "piece",
+      "hint": null,
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": null
+    },
+    {
+      "ingredient": "butter",
+      "qty": 60,
+      "unit": "g",
+      "hint": "¼ tasa",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": "Softened"
+    },
+    {
+      "ingredient": "condensed-milk",
+      "qty": 390,
+      "unit": "g",
+      "hint": "1 lata (300 ml)",
+      "group": "For the yema filling",
+      "groupFil": "Para sa yema",
+      "note": null
+    },
+    {
+      "ingredient": "egg-yolk",
+      "qty": 4,
+      "unit": "piece",
+      "hint": null,
+      "group": "For the yema filling",
+      "groupFil": "Para sa yema",
+      "note": null
+    },
+    {
+      "ingredient": "butter",
+      "qty": 30,
+      "unit": "g",
+      "hint": "2 kutsara",
+      "group": "For the yema filling",
+      "groupFil": "Para sa yema",
+      "note": null
+    }
+  ],
+  "steps": [
+    {
+      "en": "Cook the condensed milk, yolks and butter over low heat, stirring constantly, until thick enough to hold its shape. Cool completely.",
+      "timerSeconds": 900,
+      "tip": null
+    },
+    {
+      "en": "Mix the flour, yeast, sugar and salt. Add the warm milk and egg and knead for 5 minutes, then knead in the butter until smooth and elastic.",
+      "timerSeconds": 600,
+      "tip": null
+    },
+    {
+      "en": "Cover and let rise until doubled.",
+      "timerSeconds": 3600,
+      "tip": null
+    },
+    {
+      "en": "Divide into 16 pieces. Flatten each, add a spoonful of yema, pinch closed and place seam-side down on a lined tray.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Cover and let rise again until puffy.",
+      "timerSeconds": 1800,
+      "tip": null
+    },
+    {
+      "en": "Bake at 180°C (350°F) until lightly golden.",
+      "timerSeconds": 1080,
+      "tip": null
+    }
+  ],
+  "todo": ["verify origin"]
+}

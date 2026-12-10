@@ -1,0 +1,177 @@
+{
+  "localName": null,
+  "locality": null,
+  "restMinutes": 60,
+  "occasions": ["fiesta", "merienda", "everyday"],
+  "isFeatured": true,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "My filling is runny when I slice the pie.",
+      "cause": "The filling was not cooked long enough to thicken, or the pie was sliced while hot.",
+      "fix": "Cook the filling until it coats a spoon thickly, and cool the baked pie for at least an hour."
+    },
+    {
+      "problem": "The bottom crust is soggy.",
+      "cause": "Hot filling went into the crust, or the oven was not hot enough.",
+      "fix": "Cool the filling first and bake on the lowest rack so the bottom gets more heat."
+    }
+  ],
+  "slug": "buko-pie",
+  "nameEn": "Buko Pie",
+  "nameFil": "Buko Pie",
+  "province": "laguna",
+  "category": "baked",
+  "shortDescriptionEn": "A double-crust pie filled with tender young coconut in a creamy, lightly sweet custard.",
+  "originStoryEn": "Buko pie is one of the best-known pasalubong from Laguna, and travellers on the roads through the province often stop to bring one home. Young coconut is plentiful in the area, which is part of why the pie became a local favourite.",
+  "prepMinutes": 40,
+  "cookMinutes": 55,
+  "baseServings": 8,
+  "difficulty": "medium",
+  "ingredients": [
+    {
+      "ingredient": "all-purpose-flour",
+      "qty": 300,
+      "unit": "g",
+      "hint": "2½ tasa",
+      "group": "For the crust",
+      "groupFil": "Para sa crust",
+      "note": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 12,
+      "unit": "g",
+      "hint": "1 kutsara",
+      "group": "For the crust",
+      "groupFil": "Para sa crust",
+      "note": null
+    },
+    {
+      "ingredient": "salt",
+      "qty": 3,
+      "unit": "g",
+      "hint": "½ kutsarita",
+      "group": "For the crust",
+      "groupFil": "Para sa crust",
+      "note": null
+    },
+    {
+      "ingredient": "butter",
+      "qty": 225,
+      "unit": "g",
+      "hint": "1 tasa",
+      "group": "For the crust",
+      "groupFil": "Para sa crust",
+      "note": "Cold, cut into cubes"
+    },
+    {
+      "ingredient": "water",
+      "qty": 90,
+      "unit": "ml",
+      "hint": "6 kutsara",
+      "group": "For the crust",
+      "groupFil": "Para sa crust",
+      "note": "Ice-cold"
+    },
+    {
+      "ingredient": "young-coconut",
+      "qty": 450,
+      "unit": "g",
+      "hint": "3 tasa",
+      "group": "For the filling",
+      "groupFil": "Para sa palaman",
+      "note": "Cut into thin strips"
+    },
+    {
+      "ingredient": "coconut-water",
+      "qty": 240,
+      "unit": "ml",
+      "hint": "1 tasa",
+      "group": "For the filling",
+      "groupFil": "Para sa palaman",
+      "note": null
+    },
+    {
+      "ingredient": "evaporated-milk",
+      "qty": 240,
+      "unit": "ml",
+      "hint": "1 tasa",
+      "group": "For the filling",
+      "groupFil": "Para sa palaman",
+      "note": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 100,
+      "unit": "g",
+      "hint": "½ tasa",
+      "group": "For the filling",
+      "groupFil": "Para sa palaman",
+      "note": null
+    },
+    {
+      "ingredient": "cornstarch",
+      "qty": 40,
+      "unit": "g",
+      "hint": "⅓ tasa",
+      "group": "For the filling",
+      "groupFil": "Para sa palaman",
+      "note": null
+    },
+    {
+      "ingredient": "egg",
+      "qty": 1,
+      "unit": "piece",
+      "hint": null,
+      "group": "For brushing",
+      "groupFil": "Pampahid",
+      "note": "Beaten"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Mix the flour, sugar and salt. Rub in the cold butter with your fingertips until it looks like coarse crumbs with some pea-sized pieces.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Add the ice water a tablespoon at a time and press until the dough just holds together. Split into two discs, wrap and chill.",
+      "timerSeconds": 1800,
+      "tip": "Don't knead. Visible bits of butter make a flaky crust."
+    },
+    {
+      "en": "Stir the cornstarch into the coconut water until smooth. Put it in a pan with the evaporated milk and sugar.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Cook over medium heat, stirring all the time, until thick like pudding. Stir in the coconut strips, then let the filling cool.",
+      "timerSeconds": 600,
+      "tip": null
+    },
+    {
+      "en": "Heat the oven to 190°C (375°F). Roll out one disc and line a 9-inch pie pan. Pour in the cooled filling.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Roll out the second disc, lay it on top, seal and crimp the edges, and cut a few slits for steam. Brush with beaten egg.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Bake until the crust is deep golden.",
+      "timerSeconds": 2700,
+      "tip": null
+    },
+    {
+      "en": "Let it cool at least an hour so the filling sets before slicing.",
+      "timerSeconds": 3600,
+      "tip": null
+    }
+  ],
+  "todo": ["verify origin", "confirm bake time in a home oven"]
+}

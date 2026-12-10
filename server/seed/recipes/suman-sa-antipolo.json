@@ -1,0 +1,111 @@
+{
+  "localName": "suman",
+  "locality": "Antipolo",
+  "restMinutes": 120,
+  "occasions": ["fiesta", "merienda", "everyday"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "The rice is still hard in the middle.",
+      "cause": "Not boiled long enough, or the water dropped below the suman.",
+      "fix": "Keep them covered with water and boil for another 15–20 minutes."
+    }
+  ],
+  "slug": "suman-sa-antipolo",
+  "nameEn": "Suman sa Antipolo",
+  "nameFil": "Suman sa Antipolo",
+  "province": "rizal",
+  "category": "kakanin",
+  "shortDescriptionEn": "Glutinous rice cooked in coconut milk, wrapped in leaves and boiled until soft and sticky.",
+  "originStoryEn": "Antipolo in Rizal is famous for its suman, often bought by visitors as pasalubong. Traditionally it is wrapped in palm leaves, which give it a light, grassy aroma. Banana leaves are an easy alternative at home.",
+  "prepMinutes": 45,
+  "cookMinutes": 75,
+  "baseServings": 12,
+  "difficulty": "medium",
+  "ingredients": [
+    {
+      "ingredient": "glutinous-rice",
+      "qty": 500,
+      "unit": "g",
+      "hint": "2½ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Soaked"
+    },
+    {
+      "ingredient": "coconut-milk",
+      "qty": 400,
+      "unit": "ml",
+      "hint": "1 lata",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "salt",
+      "qty": 5,
+      "unit": "g",
+      "hint": "1 kutsarita",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "banana-leaves",
+      "qty": 12,
+      "unit": "piece",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "About 20 × 25 cm each, wilted"
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": null,
+      "unit": "g",
+      "hint": null,
+      "group": "For serving",
+      "groupFil": "Pang-sawsaw",
+      "note": "To taste"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Rinse the glutinous rice and soak it in water.",
+      "timerSeconds": 7200,
+      "tip": null
+    },
+    {
+      "en": "Drain the rice. Cook it with the coconut milk and salt over medium-low heat, stirring, until the liquid is absorbed and the rice is half-cooked.",
+      "timerSeconds": 900,
+      "tip": "It will finish cooking inside the leaves."
+    },
+    {
+      "en": "Pass the banana leaves over a flame or hot pan until soft and shiny so they fold without tearing.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Put about 3 tablespoons of rice on each leaf, roll tightly and fold the ends under. Tie the rolls in pairs with string.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Arrange in a pot, cover with water and boil until the rice is fully soft. Add hot water if the level drops.",
+      "timerSeconds": 3600,
+      "tip": null
+    },
+    {
+      "en": "Drain and let cool slightly. Serve with sugar, or with ripe mango.",
+      "timerSeconds": null,
+      "tip": null
+    }
+  ],
+  "todo": [
+    "verify origin",
+    "traditional wrapper is buri/ibus palm leaves — confirm with an Antipolo source"
+  ]
+}

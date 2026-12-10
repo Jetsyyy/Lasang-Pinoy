@@ -1,0 +1,130 @@
+{
+  "localName": null,
+  "locality": "Bacolod City",
+  "restMinutes": 0,
+  "occasions": ["merienda", "everyday"],
+  "isFeatured": true,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "The filling leaks out when I roll it.",
+      "cause": "The edges weren't sealed, or the dough was rolled too thin too fast.",
+      "fix": "Pinch the seam firmly, place it seam-side down and roll gently from the centre outwards."
+    }
+  ],
+  "slug": "piaya",
+  "nameEn": "Piaya",
+  "nameFil": "Piaya",
+  "province": "negros-occidental",
+  "category": "baked",
+  "shortDescriptionEn": "Flat, flaky griddle cakes filled with melted muscovado sugar and sprinkled with sesame seeds.",
+  "originStoryEn": "Piaya is closely linked with Negros Occidental, a major sugar-producing province, and is a favourite pasalubong from Bacolod. The filling uses muscovado, the dark unrefined sugar the region is known for.",
+  "prepMinutes": 40,
+  "cookMinutes": 30,
+  "baseServings": 10,
+  "difficulty": "medium",
+  "ingredients": [
+    {
+      "ingredient": "all-purpose-flour",
+      "qty": 250,
+      "unit": "g",
+      "hint": "2 tasa",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": null
+    },
+    {
+      "ingredient": "salt",
+      "qty": 2,
+      "unit": "g",
+      "hint": "¼ kutsarita",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": null
+    },
+    {
+      "ingredient": "shortening",
+      "qty": 60,
+      "unit": "g",
+      "hint": "¼ tasa",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": null
+    },
+    {
+      "ingredient": "water",
+      "qty": 100,
+      "unit": "ml",
+      "hint": "7 kutsara",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": null
+    },
+    {
+      "ingredient": "muscovado",
+      "qty": 150,
+      "unit": "g",
+      "hint": "¾ tasa",
+      "group": "For the filling",
+      "groupFil": "Para sa palaman",
+      "note": null
+    },
+    {
+      "ingredient": "all-purpose-flour",
+      "qty": 30,
+      "unit": "g",
+      "hint": "¼ tasa",
+      "group": "For the filling",
+      "groupFil": "Para sa palaman",
+      "note": null
+    },
+    {
+      "ingredient": "water",
+      "qty": 15,
+      "unit": "ml",
+      "hint": "1 kutsara",
+      "group": "For the filling",
+      "groupFil": "Para sa palaman",
+      "note": null
+    },
+    {
+      "ingredient": "sesame-seeds",
+      "qty": 30,
+      "unit": "g",
+      "hint": "3 kutsara",
+      "group": "For topping",
+      "groupFil": "Pang-ibabaw",
+      "note": null
+    }
+  ],
+  "steps": [
+    {
+      "en": "Mix the flour and salt, rub in the shortening, then add the water and knead into a soft dough. Cover and rest.",
+      "timerSeconds": 900,
+      "tip": null
+    },
+    {
+      "en": "Mix the muscovado, flour and water into a damp, sandy filling.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Divide the dough into 10 balls. Flatten each, add a spoonful of filling, pinch closed and roll out into a thin disc.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Brush one side lightly with water and press into the sesame seeds.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Cook on a dry pan over medium-low heat until both sides are lightly browned and the filling has melted.",
+      "timerSeconds": 360,
+      "tip": "About 3 minutes per side. Press gently with a spatula."
+    }
+  ],
+  "todo": ["verify origin"]
+}

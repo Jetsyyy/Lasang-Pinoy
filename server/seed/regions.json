@@ -1,0 +1,31 @@
+[
+  {
+    "slug": "luzon",
+    "name": "Luzon",
+    "provinces": [
+      { "slug": "benguet", "name": "Benguet" },
+      { "slug": "bulacan", "name": "Bulacan" },
+      { "slug": "laguna", "name": "Laguna" },
+      { "slug": "metro-manila", "name": "Metro Manila" },
+      { "slug": "pangasinan", "name": "Pangasinan" },
+      { "slug": "rizal", "name": "Rizal" }
+    ]
+  },
+  {
+    "slug": "visayas",
+    "name": "Visayas",
+    "provinces": [
+      { "slug": "bohol", "name": "Bohol" },
+      { "slug": "cebu", "name": "Cebu" },
+      { "slug": "iloilo", "name": "Iloilo" },
+      { "slug": "leyte", "name": "Leyte" },
+      { "slug": "negros-occidental", "name": "Negros Occidental" },
+      { "slug": "negros-oriental", "name": "Negros Oriental" }
+    ]
+  },
+  {
+    "slug": "mindanao",
+    "name": "Mindanao",
+    "provinces": [{ "slug": "camiguin", "name": "Camiguin" }]
+  }
+]

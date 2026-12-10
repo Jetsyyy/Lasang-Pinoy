@@ -1,0 +1,62 @@
+{
+  "localName": null,
+  "locality": null,
+  "restMinutes": 60,
+  "occasions": ["merienda"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "draft",
+  "troubleshooting": [],
+  "slug": "otap",
+  "nameEn": "Otap",
+  "nameFil": "Otap",
+  "province": "cebu",
+  "category": "baked",
+  "shortDescriptionEn": "Oval, flaky, sugar-crusted puff biscuits.",
+  "originStoryEn": "Otap is a well-known pasalubong from Cebu: thin, oval, flaky biscuits with a sugary top.",
+  "prepMinutes": 60,
+  "cookMinutes": 25,
+  "baseServings": 30,
+  "difficulty": "hard",
+  "ingredients": [
+    {
+      "ingredient": "all-purpose-flour",
+      "qty": null,
+      "unit": "g",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "TODO: amount"
+    },
+    {
+      "ingredient": "shortening",
+      "qty": null,
+      "unit": "g",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "TODO: amount"
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": null,
+      "unit": "g",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "TODO: amount"
+    }
+  ],
+  "steps": [
+    {
+      "en": "TODO: write the laminating, shaping and baking method from a reliable source.",
+      "timerSeconds": null,
+      "tip": null
+    }
+  ],
+  "todo": [
+    "verify origin",
+    "DRAFT: laminated dough method and all quantities need a reliable source"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "localName": "calamay",
+  "locality": null,
+  "restMinutes": 60,
+  "occasions": ["fiesta", "merienda"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "It is grainy.",
+      "cause": "The heat was too high, so the sugar caught before the flour cooked.",
+      "fix": "Keep the heat low and stir constantly through the whole cooking time."
+    }
+  ],
+  "slug": "calamay",
+  "nameEn": "Calamay",
+  "nameFil": "Kalamay",
+  "province": "bohol",
+  "category": "kakanin",
+  "shortDescriptionEn": "A thick, sticky, glossy sweet of glutinous rice, coconut milk and brown sugar.",
+  "originStoryEn": "Calamay is a well-known delicacy of Bohol, traditionally packed in coconut shells sealed with red tape and bought as pasalubong.",
+  "prepMinutes": 15,
+  "cookMinutes": 75,
+  "baseServings": 12,
+  "difficulty": "medium",
+  "ingredients": [
+    {
+      "ingredient": "glutinous-rice-flour",
+      "qty": 250,
+      "unit": "g",
+      "hint": "2 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "water",
+      "qty": 240,
+      "unit": "ml",
+      "hint": "1 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "coconut-milk",
+      "qty": 800,
+      "unit": "ml",
+      "hint": "2 lata",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "brown-sugar",
+      "qty": 300,
+      "unit": "g",
+      "hint": "1½ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Packed"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Mix the glutinous rice flour and water into a smooth, lump-free slurry.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Heat the coconut milk and brown sugar in a wide, heavy pan until the sugar dissolves.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Lower the heat and pour in the slurry, stirring constantly.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Keep cooking over low heat, stirring and folding, until very thick, dark and glossy, and it comes away from the pan in one mass.",
+      "timerSeconds": 3600,
+      "tip": "This takes time and arm strength. Share the stirring!"
+    },
+    {
+      "en": "Spoon into a greased dish or clean coconut shells and let it cool.",
+      "timerSeconds": 3600,
+      "tip": null
+    }
+  ],
+  "todo": ["verify origin", "check ratios with a Bohol calamay recipe"]
+}

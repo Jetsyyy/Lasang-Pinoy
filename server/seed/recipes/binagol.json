@@ -1,0 +1,50 @@
+{
+  "localName": null,
+  "locality": null,
+  "restMinutes": 0,
+  "occasions": ["fiesta"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "draft",
+  "troubleshooting": [],
+  "slug": "binagol",
+  "nameEn": "Binagol",
+  "nameFil": "Binagol",
+  "province": "leyte",
+  "category": "steamed",
+  "shortDescriptionEn": "A sweet, sticky taro pudding cooked in a coconut shell and wrapped in banana leaves.",
+  "originStoryEn": "Binagol is a delicacy from Leyte, made with a giant taro called talyan and cooked inside a coconut shell.",
+  "prepMinutes": 60,
+  "cookMinutes": 90,
+  "baseServings": 6,
+  "difficulty": "hard",
+  "ingredients": [
+    {
+      "ingredient": "coconut-milk",
+      "qty": null,
+      "unit": "ml",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "TODO: amount"
+    },
+    {
+      "ingredient": "brown-sugar",
+      "qty": null,
+      "unit": "g",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "TODO: amount"
+    }
+  ],
+  "steps": [
+    {
+      "en": "TODO: write the method once talyan (giant taro) handling and quantities are confirmed.",
+      "timerSeconds": null,
+      "tip": null
+    }
+  ],
+  "todo": ["verify origin", "DRAFT: needs talyan as an ingredient and a reliable method"]
+}

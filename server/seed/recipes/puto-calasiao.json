@@ -1,0 +1,73 @@
+{
+  "localName": null,
+  "locality": "Calasiao",
+  "restMinutes": 720,
+  "occasions": ["fiesta", "merienda"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "draft",
+  "troubleshooting": [],
+  "slug": "puto-calasiao",
+  "nameEn": "Puto Calasiao",
+  "nameFil": "Puto Calasiao",
+  "province": "pangasinan",
+  "category": "steamed",
+  "shortDescriptionEn": "Small, soft, slightly tangy steamed rice cakes.",
+  "originStoryEn": "Puto Calasiao comes from the town of Calasiao in Pangasinan, where the small steamed rice cakes are a well-known local product.",
+  "prepMinutes": 30,
+  "cookMinutes": 20,
+  "baseServings": 40,
+  "difficulty": "hard",
+  "ingredients": [
+    {
+      "ingredient": "rice",
+      "qty": 500,
+      "unit": "g",
+      "hint": "2½ tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "TODO: confirm rice type and amount"
+    },
+    {
+      "ingredient": "water",
+      "qty": null,
+      "unit": "ml",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "TODO: amount for grinding"
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": null,
+      "unit": "g",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "TODO: amount"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Soak the rice, then grind it with water into a smooth batter (galapong).",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "TODO: write the fermentation step — time, temperature and starter.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Sweeten the batter, pour into small moulds and steam until set.",
+      "timerSeconds": null,
+      "tip": null
+    }
+  ],
+  "todo": [
+    "verify origin",
+    "DRAFT: the traditional batter is fermented; get a reliable method before publishing",
+    "all quantities"
+  ]
+}

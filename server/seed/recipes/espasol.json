@@ -1,0 +1,117 @@
+{
+  "localName": null,
+  "locality": null,
+  "restMinutes": 30,
+  "occasions": ["fiesta", "merienda"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "published",
+  "troubleshooting": [
+    {
+      "problem": "My espasol is too soft to shape.",
+      "cause": "The dough was not cooked long enough.",
+      "fix": "Return it to the pan and keep stirring over low heat until it is stiff and pulls away cleanly."
+    }
+  ],
+  "slug": "espasol",
+  "nameEn": "Espasol",
+  "nameFil": "Espasol",
+  "province": "laguna",
+  "category": "kakanin",
+  "shortDescriptionEn": "Chewy logs of toasted rice flour cooked with coconut milk and young coconut, dusted with more toasted flour.",
+  "originStoryEn": "Espasol is a classic kakanin from Laguna, often sold side by side with buko pie as pasalubong. Its soft, powdery coat comes from glutinous rice flour toasted until lightly golden.",
+  "prepMinutes": 20,
+  "cookMinutes": 35,
+  "baseServings": 20,
+  "difficulty": "medium",
+  "ingredients": [
+    {
+      "ingredient": "glutinous-rice-flour",
+      "qty": 240,
+      "unit": "g",
+      "hint": "2 tasa",
+      "group": "For the dough",
+      "groupFil": "Para sa masa",
+      "note": "Toasted"
+    },
+    {
+      "ingredient": "coconut-milk",
+      "qty": 400,
+      "unit": "ml",
+      "hint": "1 lata",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": 200,
+      "unit": "g",
+      "hint": "1 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": null
+    },
+    {
+      "ingredient": "young-coconut",
+      "qty": 150,
+      "unit": "g",
+      "hint": "1 tasa",
+      "group": null,
+      "groupFil": null,
+      "note": "Finely shredded"
+    },
+    {
+      "ingredient": "vanilla-extract",
+      "qty": 5,
+      "unit": "ml",
+      "hint": "1 kutsarita",
+      "group": null,
+      "groupFil": null,
+      "note": "Optional"
+    },
+    {
+      "ingredient": "glutinous-rice-flour",
+      "qty": 120,
+      "unit": "g",
+      "hint": "1 tasa",
+      "group": "For dusting",
+      "groupFil": "Pang-alikabok",
+      "note": "Toasted"
+    }
+  ],
+  "steps": [
+    {
+      "en": "Toast all the glutinous rice flour in a dry pan over low heat, stirring all the time, until it smells nutty and turns light beige. Set aside one portion for dusting.",
+      "timerSeconds": 900,
+      "tip": "Keep the heat low. Flour scorches quickly."
+    },
+    {
+      "en": "In a wide pan, simmer the coconut milk, sugar and shredded young coconut until the sugar dissolves.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Add the toasted flour for the dough a little at a time, stirring hard to keep it smooth.",
+      "timerSeconds": null,
+      "tip": null
+    },
+    {
+      "en": "Keep cooking and folding over low heat until it becomes a thick, sticky dough that pulls away from the pan. Stir in the vanilla.",
+      "timerSeconds": 900,
+      "tip": null
+    },
+    {
+      "en": "Dust a board with toasted flour. Turn out the dough, let it cool enough to handle, then roll into logs about 2 cm thick.",
+      "timerSeconds": 1800,
+      "tip": null
+    },
+    {
+      "en": "Roll the logs in more toasted flour and cut into 8 cm pieces.",
+      "timerSeconds": null,
+      "tip": null
+    }
+  ],
+  "todo": ["verify origin", "check flour amount against a Laguna family recipe"]
+}

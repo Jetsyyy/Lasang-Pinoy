@@ -1,0 +1,59 @@
+{
+  "localName": null,
+  "locality": "Pasig",
+  "restMinutes": 60,
+  "occasions": ["fiesta", "merienda"],
+  "isFeatured": false,
+  "isTested": false,
+  "originVerified": false,
+  "status": "draft",
+  "troubleshooting": [],
+  "slug": "inutak",
+  "nameEn": "Inutak",
+  "nameFil": "Inutak",
+  "province": "metro-manila",
+  "category": "kakanin",
+  "shortDescriptionEn": "A soft, layered kakanin made with glutinous rice and coconut milk.",
+  "originStoryEn": "Inutak is associated with Pasig, where it is known as a local kakanin.",
+  "prepMinutes": 30,
+  "cookMinutes": 60,
+  "baseServings": 12,
+  "difficulty": "medium",
+  "ingredients": [
+    {
+      "ingredient": "glutinous-rice-flour",
+      "qty": null,
+      "unit": "g",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "TODO: amount"
+    },
+    {
+      "ingredient": "coconut-milk",
+      "qty": null,
+      "unit": "ml",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "TODO: amount"
+    },
+    {
+      "ingredient": "white-sugar",
+      "qty": null,
+      "unit": "g",
+      "hint": null,
+      "group": null,
+      "groupFil": null,
+      "note": "TODO: amount"
+    }
+  ],
+  "steps": [
+    {
+      "en": "TODO: write the full method once a reliable Pasig recipe is confirmed.",
+      "timerSeconds": null,
+      "tip": null
+    }
+  ],
+  "todo": ["verify origin", "DRAFT: ingredients, layers and cooking method need a reliable source"]
+}
