@@ -158,6 +158,16 @@ layouts 1:1, or any site branding/watermarks from them.
    pointer-tracked 3D `Tilt` (off for touch and reduced motion), a 3D photo ring on the home hero,
    `Reveal` on scroll. Components live in `client/src/components/immersive/`. Avoid rounded "card soup".
 
+5. **Portfolio-style layer** (Dec 2026, modelled on the user's own portfolio, keeping our palette
+   instead of its ember orange): a code-built R3F 3D hero (`client/src/features/hero3d/`: narra table,
+   bilao on banana leaves, palayok over uling, photos that rise on scroll; pure pose math in `motion.ts`,
+   unit-tested) and effects in `client/src/components/fx/` (Embers, Cursor, Magnetic, Lenis smooth
+   scroll, TapeTicker, Sticker, Polaroid, DrumWall); the header is a floating pill.
+   Rules: 3D only for fine pointer + ≥1024px + WebGL + no reduced motion, lazy-loaded (phones keep the
+   PhotoRing hero); cursor, magnetic and smooth scroll are mouse-only; every animation stops under
+   `prefers-reduced-motion` and is `print:hidden`; stickers and tapes are `aria-hidden` decoration
+   (about three stickers per page). Keep Lighthouse ≥ 90.
+
 ## Quality bar
 
 - Accessibility: semantic HTML, keyboard navigation, visible focus, alt text, ARIA on custom controls.

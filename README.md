@@ -40,7 +40,20 @@ Added in Phase 2:
 - **Print view**: a print button on every recipe and an ink-friendly black-on-white layout.
 - **Link previews**: the build writes a page per recipe with its own title, description,
   Open Graph tags and JSON-LD, so links shared on Facebook or Messenger show the right dessert.
-  It also writes `sitemap.xml`.
+  It also writes `sitemap.xml`. Each recipe page also preloads its hero photo.
+
+The look (Dec 2026): a night-narra and cream "Filipino modern" design with real dessert photos:
+
+- **3D hero** on desktop: a narra table with a woven bilao on banana leaves and a palayok over
+  glowing uling, built in code with three.js. Scroll lowers the camera and the dessert photos
+  rise out of the bilao to face you. Phones, touch screens and "reduce motion" get a lighter
+  photo-ring hero instead; the 3D code only downloads when it will be shown.
+- **Atmosphere**: rising ember sparks (faster while you scroll), steam, film grain, smooth
+  scrolling, a custom cursor with click sparks and magnetic buttons (mouse only).
+- **Personality**: packing-tape banners ("SARAP ✦ LUTONG BAHAY ✦ PASALUBONG…"), small paper
+  stickers you can drag around, province desserts as taped polaroids, and a curved, moving wall
+  of every dessert photo.
+- Everything that moves stops under the system's "reduce motion" setting and is left out of print.
 
 | Recipe (mobile)                                         | Recipe (desktop)                                          | Recipes list                                 |
 | ------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------- |
@@ -52,13 +65,13 @@ Added in Phase 2:
 
 ## Tech stack
 
-| Part     | Tools                                                                                   |
-| -------- | --------------------------------------------------------------------------------------- |
-| Client   | React 19, Vite, TypeScript, Tailwind CSS 4, React Router, TanStack Query, react-i18next |
-| Server   | Node.js, Express 5, TypeScript, Zod, helmet, express-rate-limit                         |
-| Database | PostgreSQL on Neon, Drizzle ORM + migrations (PGlite for local tries and tests)         |
-| Shared   | Zod schemas and types used by both client and server (`shared/`)                        |
-| Tests    | Vitest, Supertest, Testing Library, Playwright                                          |
+| Part     | Tools                                                                                                                                                  |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Client   | React 19, Vite, TypeScript, Tailwind CSS 4, React Router, TanStack Query, react-i18next, three.js + React Three Fiber (3D hero), Lenis (smooth scroll) |
+| Server   | Node.js, Express 5, TypeScript, Zod, helmet, express-rate-limit                                                                                        |
+| Database | PostgreSQL on Neon, Drizzle ORM + migrations (PGlite for local tries and tests)                                                                        |
+| Shared   | Zod schemas and types used by both client and server (`shared/`)                                                                                       |
+| Tests    | Vitest, Supertest, Testing Library, Playwright                                                                                                         |
 
 ```
 lasang-pinoy/
