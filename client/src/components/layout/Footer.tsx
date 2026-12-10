@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Embers } from '../fx/Embers';
+import { Banderitas } from '../fx/Banderitas';
 import { SunMark } from './SunMark';
 
 export function Footer() {
@@ -14,7 +15,8 @@ export function Footer() {
   ] as const;
   return (
     <footer className="no-print on-dark grain bg-gabi-glow relative isolate overflow-hidden text-capiz">
-      <Embers density={0.6} />
+      <Embers density={0.6} fiesta />
+      <Banderitas className="absolute inset-x-0 top-0" count={26} sag={16} offset={2} />
       <div className="mx-auto max-w-7xl px-4 pt-20 pb-10 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-10">
           <div className="max-w-xl">

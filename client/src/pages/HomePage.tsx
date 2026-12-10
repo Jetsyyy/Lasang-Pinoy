@@ -7,6 +7,7 @@ import { useDuration } from '../components/RecipeMeta';
 import { Seo } from '../components/Seo';
 import { RecipeCardSkeleton, Skeleton } from '../components/Skeleton';
 import { Embers } from '../components/fx/Embers';
+import { Banderitas } from '../components/fx/Banderitas';
 import { DrumWall } from '../components/fx/DrumWall';
 import { Magnetic } from '../components/fx/Magnetic';
 import { Polaroid } from '../components/fx/Polaroid';
@@ -88,10 +89,7 @@ function Hero() {
   const copy = (
     <>
       <p className="eyebrow text-mangga-200">{t('home.eyebrow')}</p>
-      <p
-        aria-hidden="true"
-        className="font-display mt-6 text-[clamp(4.5rem,13vw,10.5rem)] text-capiz"
-      >
+      <p aria-hidden="true" className="font-display mt-6 text-[clamp(4.5rem,12vw,9rem)] text-capiz">
         {t('home.heroOver')}
         <br />
         <span className="font-script -ml-1 text-mangga">{t('home.heroScript')}.</span>
@@ -144,8 +142,16 @@ function Hero() {
   if (can3d) return <Hero3D photos={ring.slice(0, 7)}>{copy}</Hero3D>;
   return (
     <section className="on-dark grain bg-gabi-glow relative isolate overflow-hidden text-capiz">
-      <Embers />
-      <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl grid-cols-1 items-center gap-6 px-4 pt-36 pb-10 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pt-24">
+      <Bokeh />
+      <Embers fiesta />
+      <Banderitas className="absolute inset-x-0 top-[116px] md:top-[76px]" count={22} sag={22} />
+      <Banderitas
+        className="absolute top-[84px] right-[-6%] left-[50%] hidden opacity-90 lg:block"
+        count={12}
+        sag={36}
+        offset={3}
+      />
+      <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl grid-cols-1 items-center gap-6 px-4 pt-44 pb-10 sm:px-8 md:pt-36 lg:grid-cols-[1.05fr_1fr] lg:pt-32">
         <div className="relative z-10">{copy}</div>
         <PhotoRing slugs={ring} />
       </div>
@@ -192,7 +198,7 @@ function DessertOfTheDay() {
   const { data: recipe, isPending } = useDessertOfTheDay();
   const name = recipe ? pick(i18n.language, recipe.nameEn, recipe.nameFil) : '';
   return (
-    <section aria-labelledby="dotd" className="bg-niyog px-4 py-24 sm:px-8">
+    <section aria-labelledby="dotd" className="bg-mangga px-4 py-24 text-kape sm:px-8">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
         <Reveal>
           <Tilt max={6}>
@@ -207,7 +213,7 @@ function DessertOfTheDay() {
                 <Skeleton className="size-full rounded-none" />
               )}
               {recipe && (
-                <p className="depth-2 absolute top-5 left-5 flex flex-col rounded-sm bg-mangga px-4 py-3 text-gabi shadow-xl">
+                <p className="depth-2 absolute top-5 left-5 flex flex-col rounded-sm bg-rosas-800 px-4 py-3 text-capiz shadow-xl">
                   <span className="eyebrow text-[10px]">{t('home.dotdSticker')}</span>
                   <span className="font-display text-2xl">{duration(recipe.totalMinutes)}</span>
                 </p>
@@ -217,10 +223,12 @@ function DessertOfTheDay() {
         </Reveal>
         <Reveal delay={120} className="space-y-6">
           <div className="flex items-center gap-4">
-            <h2 id="dotd" className="eyebrow text-latik-700">
+            <h2 id="dotd" className="eyebrow text-kape">
               {t('home.dotdLabel')}
             </h2>
-            <Sticker tilt={4}>{t('fx.stickerTry')}</Sticker>
+            <Sticker tilt={4} tone="rosas">
+              {t('fx.stickerTry')}
+            </Sticker>
           </div>
           {isPending || !recipe ? (
             <div className="space-y-4" aria-busy="true">
@@ -230,10 +238,10 @@ function DessertOfTheDay() {
           ) : (
             <>
               <p className="font-display text-[clamp(3.25rem,7vw,6rem)] text-kape">{name}</p>
-              <p className="max-w-lg text-lg leading-relaxed text-kape-muted">
+              <p className="max-w-lg text-lg leading-relaxed text-kape">
                 {pick(i18n.language, recipe.shortDescriptionEn, recipe.shortDescriptionFil)}
               </p>
-              <p className="eyebrow flex flex-wrap gap-x-4 gap-y-1 text-kape-muted">
+              <p className="eyebrow flex flex-wrap gap-x-4 gap-y-1 text-kape">
                 <span>{placeLabel(recipe) ?? t('recipe.nationwide')}</span>
                 <span aria-hidden="true">/</span>
                 <span>{t(`difficulty.${recipe.difficulty}`)}</span>
@@ -288,18 +296,18 @@ function Categories() {
   return (
     <section
       aria-labelledby="cats"
-      className="on-dark grain bg-gabi-glow relative isolate overflow-hidden px-4 py-24 text-capiz sm:px-8"
+      className="on-dark grain relative isolate overflow-hidden bg-rosas-800 px-4 py-24 text-capiz sm:px-8"
     >
-      <Embers density={0.7} />
+      <Embers density={0.7} fiesta />
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_22rem]">
         <div>
           <p className="eyebrow text-mangga-200">{t('home.categoriesScript')}</p>
           <h2 id="cats" className="font-display mt-3 text-[clamp(2.5rem,5vw,4rem)]">
             {t('home.categories')}
           </h2>
-          <ol className="mt-10 border-t border-white/15">
+          <ol className="mt-10 border-t border-white/25">
             {(data ?? []).map((c, i) => (
-              <li key={c.slug} className="border-b border-white/15">
+              <li key={c.slug} className="border-b border-white/25">
                 <Link
                   to={`/recipes?category=${c.slug}`}
                   onPointerEnter={() => setHover(c.slug)}
@@ -308,13 +316,13 @@ function Categories() {
                   onBlur={() => setHover(null)}
                   className="group flex items-baseline gap-5 py-5 transition-[padding] duration-300 hover:pl-3 motion-reduce:transition-none"
                 >
-                  <span className="w-8 text-[13px] text-capiz/60 tabular-nums">
+                  <span className="w-8 text-[13px] text-mangga-200 tabular-nums">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className="font-display flex-1 text-[clamp(1.9rem,4vw,3.2rem)] transition-colors group-hover:text-mangga">
+                  <span className="font-display flex-1 text-[clamp(1.9rem,4vw,3.2rem)] transition-colors group-hover:text-mangga-200">
                     {pick(i18n.language, c.nameEn, c.nameFil)}
                   </span>
-                  <span className="text-[14px] text-capiz/70 tabular-nums">
+                  <span className="text-[14px] text-capiz tabular-nums">
                     {t('recipes.results', { count: c.recipeCount })}
                   </span>
                 </Link>
@@ -377,11 +385,11 @@ function Featured() {
   const { t } = useTranslation();
   const { data, isPending } = useRecipes({ featured: true, limit: 8 });
   return (
-    <section aria-labelledby="featured" className="bg-niyog px-4 py-24 sm:px-8">
+    <section aria-labelledby="featured" className="bg-langit px-4 py-24 text-kape sm:px-8">
       <div className="mx-auto max-w-7xl space-y-12">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow flex items-center gap-4 text-latik-700">
+            <p className="eyebrow flex items-center gap-4 text-kape">
               {t('home.featuredScript')}
               <Sticker tilt={-5}>{t('fx.stickerFresh')}</Sticker>
             </p>
@@ -415,15 +423,16 @@ function Polaroids() {
   return (
     <section
       aria-labelledby="polaroids"
-      className="relative overflow-hidden bg-[#e9dcc4] px-4 py-24 sm:px-8"
+      className="relative overflow-hidden bg-dalandan px-4 py-24 text-kape sm:px-8"
     >
+      <Banderitas className="absolute inset-x-0 top-0" count={26} sag={18} offset={1} />
       <div className="mx-auto max-w-7xl">
         <div className="max-w-2xl">
-          <p className="eyebrow text-latik-700">{t('home.polaroidEyebrow')}</p>
+          <p className="eyebrow text-kape">{t('home.polaroidEyebrow')}</p>
           <h2 id="polaroids" className="font-display mt-3 text-[clamp(2.5rem,5vw,4rem)]">
             {t('home.polaroidTitle')}
           </h2>
-          <p className="mt-4 text-lg text-kape-muted">{t('home.polaroidBody')}</p>
+          <p className="mt-4 text-lg text-kape">{t('home.polaroidBody')}</p>
         </div>
         <ul className="mt-16 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-6">
           {picks.slice(0, 6).map((r, i) => (
@@ -449,16 +458,16 @@ function Wall() {
   return (
     <section
       aria-labelledby="wall"
-      className="on-dark grain relative isolate overflow-hidden bg-gabi py-28 text-capiz"
+      className="on-dark grain relative isolate overflow-hidden bg-ube py-28 text-capiz [--wall-scrim:107_63_160]"
     >
-      <Embers density={0.6} />
+      <Embers density={0.6} fiesta />
       <DrumWall slugs={slugs}>
         <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 text-center">
           <p className="eyebrow text-mangga-200">{t('home.wallEyebrow')}</p>
           <h2 id="wall" className="font-display mt-4 text-[clamp(2.5rem,5vw,3.75rem)] leading-[1]">
             {t('home.wallTitle')}
           </h2>
-          <p className="mt-5 text-lg text-capiz/80">{t('home.wallBody')}</p>
+          <p className="mt-5 text-lg text-capiz/85">{t('home.wallBody')}</p>
           <div className="mt-8">
             <Magnetic>
               <ArrowLink to="/recipes" onDark>
@@ -480,30 +489,28 @@ function Laguna() {
   return (
     <section
       aria-labelledby="laguna"
-      className="relative overflow-hidden bg-[linear-gradient(160deg,#21361b,#15100c_70%)] px-4 py-24 text-capiz sm:px-8"
+      className="relative overflow-hidden bg-dayap px-4 py-24 text-kape sm:px-8"
     >
-      <div className="on-dark mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
+      <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
         <Reveal className="space-y-6">
-          <p className="eyebrow text-mangga-200">{t('home.lagunaEyebrow')}</p>
+          <p className="eyebrow text-kape">{t('home.lagunaEyebrow')}</p>
           <h2 id="laguna" className="font-display text-[clamp(3rem,7vw,5.5rem)]">
             {t('home.lagunaTitle')}
           </h2>
-          <p className="max-w-md text-lg leading-relaxed text-capiz/85">{t('home.lagunaBody')}</p>
+          <p className="max-w-md text-lg leading-relaxed text-kape">{t('home.lagunaBody')}</p>
           <ul className="space-y-2">
             {recipes.map((r) => (
               <li key={r.slug}>
                 <Link
                   to={`/recipes/${r.slug}`}
-                  className="font-script text-3xl underline-offset-8 hover:text-mangga hover:underline"
+                  className="font-script text-3xl underline-offset-8 hover:underline"
                 >
                   {pick(i18n.language, r.nameEn, r.nameFil)}
                 </Link>
               </li>
             ))}
           </ul>
-          <ArrowLink to="/recipes?province=laguna" onDark>
-            {t('home.lagunaCta')}
-          </ArrowLink>
+          <ArrowLink to="/recipes?province=laguna">{t('home.lagunaCta')}</ArrowLink>
         </Reveal>
         <div aria-hidden="true" className="relative h-[min(110vw,560px)] [perspective:1200px]">
           {recipes.map((r, i) => (
@@ -555,12 +562,15 @@ function Pasko() {
       className="grain relative isolate overflow-hidden bg-[linear-gradient(180deg,#1b1030,#2a1748_55%,#15100c)] px-4 py-24 text-capiz sm:px-8"
     >
       <Bokeh />
-      <Embers density={0.5} />
+      <Embers density={0.5} fiesta />
+      <Banderitas className="absolute inset-x-0 top-0" count={26} sag={22} offset={5} />
       <div className="on-dark relative mx-auto max-w-7xl">
         <div className="max-w-2xl">
           <p className="eyebrow flex flex-wrap items-center gap-4 text-mangga-200">
             {t('home.paskoEyebrow')}
-            <Sticker tilt={-4}>{t('fx.stickerPasko')}</Sticker>
+            <Sticker tilt={-4} tone="rosas">
+              {t('fx.stickerPasko')}
+            </Sticker>
           </p>
           <h2 id="pasko" className="font-display mt-3 text-[clamp(2.75rem,6vw,5rem)]">
             {t('home.paskoTitle')}
@@ -581,14 +591,15 @@ function Pasko() {
   );
 }
 
+/** Out-of-focus fiesta lights: rosas, mangga, dayap, langit, dalandan, ube. */
 const BOKEH = [
-  [8, 18, 120, '#f4b400'],
-  [22, 70, 80, '#c0392b'],
-  [40, 12, 60, '#f4b400'],
-  [63, 40, 140, '#e46a9a'],
-  [80, 15, 90, '#f4b400'],
-  [92, 65, 110, '#4aa3df'],
-  [52, 85, 70, '#f4b400'],
+  [8, 18, 120, '#ff4f8b'],
+  [22, 70, 80, '#a3e048'],
+  [40, 12, 60, '#ffc629'],
+  [63, 40, 140, '#3cc3ff'],
+  [80, 15, 90, '#ff9a2e'],
+  [92, 65, 110, '#9b6bff'],
+  [52, 85, 70, '#ff4f8b'],
 ] as const;
 
 function Bokeh() {
@@ -597,7 +608,7 @@ function Bokeh() {
       {BOKEH.map(([x, y, size, color], i) => (
         <span
           key={i}
-          className="absolute rounded-full opacity-30 blur-2xl"
+          className="absolute rounded-full opacity-35 blur-2xl"
           style={{
             left: `${x}%`,
             top: `${y}%`,

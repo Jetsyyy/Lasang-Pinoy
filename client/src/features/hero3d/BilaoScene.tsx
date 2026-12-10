@@ -7,6 +7,8 @@ import {
   CanvasTexture,
   DoubleSide,
   LatheGeometry,
+  Line,
+  LineBasicMaterial,
   SRGBColorSpace,
   TextureLoader,
   Vector2,
@@ -14,7 +16,14 @@ import {
 } from 'three';
 import type { Group, Mesh, PointLight, Points, Sprite } from 'three';
 import { cameraAt, photoPose } from './motion';
-import { clayTexture, leafTexture, puffTexture, weaveTexture, woodTexture } from './textures';
+import {
+  bulbTexture,
+  clayTexture,
+  leafTexture,
+  puffTexture,
+  weaveTexture,
+  woodTexture,
+} from './textures';
 
 export interface SceneInput {
   /** Scroll progress through the hero, 0–1. */
@@ -58,6 +67,12 @@ export default function BilaoScene({
       <Palayok />
       <Steam progress={input.progress} />
       <Embers progress={input.progress} />
+      <FiestaString from={[-7.5, 3.7, -3.8]} to={[6, 3.9, -3.8]} sag={1} offset={0} />
+      <FiestaString from={[-6.5, 4.9, -1.6]} to={[6.5, 5.1, -2.6]} sag={0.8} offset={3} />
+      {/* Coloured spill from the fiesta lights onto the photos. */}
+      <pointLight position={[-3, 3.4, -2]} color="#ff4f8b" intensity={6} distance={9} />
+      <pointLight position={[2.5, 3.6, -2.4]} color="#3cc3ff" intensity={6} distance={9} />
+      <pointLight position={[0, 4.2, 1]} color="#a3e048" intensity={3} distance={8} />
     </Canvas>
   );
 }
@@ -295,6 +310,115 @@ function Steam({ progress }: { progress: MutableRefObject<number> }) {
         </sprite>
       ))}
     </>
+  );
+}
+
+/** Fiesta colours: rosas, mangga, dayap, langit, dalandan, ube. */
+const FIESTA = ['#ff4f8b', '#ffc629', '#a3e048', '#3cc3ff', '#ff9a2e', '#9b6bff'];
+
+/**
+ * A rope of banderitas with a glowing bulb between every pair of flags, sagging between two
+ * points behind the table. Seen once the camera has come down to table height.
+ */
+function FiestaString({
+  from,
+  to,
+  sag,
+  offset,
+}: {
+  from: [number, number, number];
+  to: [number, number, number];
+  sag: number;
+  offset: number;
+}) {
+  const N = 22;
+  const glow = useMemo(() => bulbTexture(), []);
+  const flags = useRef<(Mesh | null)[]>([]);
+  const bulbs = useRef<(Sprite | null)[]>([]);
+  const triangle = useMemo(() => {
+    const g = new BufferGeometry();
+    g.setAttribute(
+      'position',
+      new BufferAttribute(new Float32Array([-0.17, 0, 0, 0.17, 0, 0, 0, -0.38, 0]), 3),
+    );
+    g.computeVertexNormals();
+    return g;
+  }, []);
+  const at = (t: number): [number, number, number] => [
+    from[0] + (to[0] - from[0]) * t,
+    from[1] + (to[1] - from[1]) * t - 4 * sag * t * (1 - t),
+    from[2] + (to[2] - from[2]) * t,
+  ];
+  const rope = useMemo(() => {
+    const g = new BufferGeometry();
+    const pts = new Float32Array(41 * 3);
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40;
+      pts.set(
+        [
+          from[0] + (to[0] - from[0]) * t,
+          from[1] + (to[1] - from[1]) * t - 4 * sag * t * (1 - t),
+          from[2] + (to[2] - from[2]) * t,
+        ],
+        i * 3,
+      );
+    }
+    g.setAttribute('position', new BufferAttribute(pts, 3));
+    return new Line(g, new LineBasicMaterial({ color: '#5a4636' }));
+  }, [from, to, sag]);
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    flags.current.forEach((f, i) => {
+      if (f) f.rotation.x = Math.sin(t * 1.6 + i * 0.9) * 0.35;
+    });
+    bulbs.current.forEach((b, i) => {
+      if (!b) return;
+      const k = 0.75 + Math.sin(t * 3 + i * 2.1) * 0.25;
+      b.scale.set(0.55 * k, 0.55 * k, 1);
+    });
+  });
+  return (
+    <group>
+      <primitive object={rope} />
+      {Array.from({ length: N }, (_, i) => {
+        const t = (i + 0.5) / N;
+        const color = FIESTA[(i + offset) % FIESTA.length] ?? '#ffc629';
+        return i % 2 === 0 ? (
+          <mesh
+            key={i}
+            position={at(t)}
+            geometry={triangle}
+            ref={(el) => {
+              flags.current[i] = el;
+            }}
+          >
+            <meshStandardMaterial
+              color={color}
+              emissive={color}
+              emissiveIntensity={0.35}
+              side={DoubleSide}
+              roughness={0.7}
+            />
+          </mesh>
+        ) : (
+          <sprite
+            key={i}
+            position={at(t)}
+            ref={(el) => {
+              bulbs.current[i] = el;
+            }}
+          >
+            <spriteMaterial
+              map={glow}
+              color={color}
+              transparent
+              depthWrite={false}
+              blending={AdditiveBlending}
+            />
+          </sprite>
+        );
+      })}
+    </group>
   );
 }
 

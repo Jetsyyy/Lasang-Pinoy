@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Embers } from '../fx/Embers';
+import { Banderitas } from '../fx/Banderitas';
 import { DessertPhoto } from '../immersive/DessertPhoto';
 import { photoFor } from '../../features/photos/photos';
 
@@ -22,8 +23,9 @@ export function PageBanner({
   const shown = photos.filter((s) => photoFor(s)).slice(0, 3);
   return (
     <header className="on-dark grain bg-gabi-glow relative isolate overflow-hidden text-capiz print-plain">
-      <Embers density={0.5} />
-      <div className="relative mx-auto flex max-w-7xl items-end justify-between gap-8 px-4 pt-36 pb-12 sm:px-8 md:pt-32">
+      <Embers density={0.5} fiesta />
+      <Banderitas className="absolute inset-x-0 top-[116px] md:top-[76px]" count={22} sag={18} />
+      <div className="relative mx-auto flex max-w-7xl items-end justify-between gap-8 px-4 pt-48 pb-12 sm:px-8 md:pt-40">
         <div className="relative z-10 max-w-3xl">
           {eyebrow && <p className="eyebrow mb-4 text-mangga-200">{eyebrow}</p>}
           <h1 className="font-display text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] tracking-tight">

@@ -38,7 +38,7 @@ export function DrumWall({ slugs, children }: { slugs: string[]; children: React
           <div />
           {cols.slice(3).map((items, c) => column(items, c + 3))}
         </div>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(21_16_12/0.95)_22%,rgb(21_16_12/0.2)_60%,rgb(21_16_12/0.85)_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(var(--wall-scrim,21_16_12)/0.92)_16%,rgb(var(--wall-scrim,21_16_12)/0.08)_58%,rgb(var(--wall-scrim,21_16_12)/0.45)_100%)]" />
       </div>
       <div className="relative z-10">{children}</div>
       {/* Phones: two rolling rows under the text. */}

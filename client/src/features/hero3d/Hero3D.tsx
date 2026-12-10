@@ -1,3 +1,4 @@
+import { Banderitas } from '../../components/fx/Banderitas';
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { sectionProgress } from './motion';
@@ -63,8 +64,15 @@ export function Hero3D({ photos, children }: { photos: string[]; children: React
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(21_16_12/0.92)_0%,rgb(21_16_12/0.75)_32%,transparent_62%),linear-gradient(0deg,rgb(21_16_12/0.9),transparent_25%)]"
         />
         <div className="grain pointer-events-none absolute inset-0" aria-hidden="true" />
+        <Banderitas className="absolute inset-x-0 top-[68px]" count={30} sag={26} />
+        <Banderitas
+          className="absolute top-[84px] right-[-4%] left-[48%] opacity-90"
+          count={14}
+          sag={40}
+          offset={3}
+        />
         <div
-          className="relative mx-auto flex h-full max-w-7xl items-center px-4 pt-20 sm:px-8"
+          className="relative mx-auto flex h-full max-w-7xl items-center px-4 pt-28 sm:px-8"
           style={{ opacity: 1 - Math.max(0, p - 0.55) * 1.6 }}
         >
           <div className="max-w-xl">{children}</div>

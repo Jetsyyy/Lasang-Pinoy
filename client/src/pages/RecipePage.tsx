@@ -13,6 +13,7 @@ import { Skeleton } from '../components/Skeleton';
 import { ErrorState } from '../components/StatusViews';
 import { Timer } from '../components/Timer';
 import { Embers } from '../components/fx/Embers';
+import { Banderitas } from '../components/fx/Banderitas';
 import { DessertPhoto } from '../components/immersive/DessertPhoto';
 import { Reveal } from '../components/immersive/Reveal';
 import { Tilt } from '../components/immersive/Tilt';
@@ -118,8 +119,9 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
 
       {/* Hero: the photograph, tilting in 3D, beside an editorial title block. */}
       <header className="print-plain on-dark grain bg-gabi-glow relative isolate overflow-hidden text-capiz">
-        <Embers density={0.5} />
-        <div className="mx-auto max-w-7xl px-4 pt-32 pb-16 sm:px-8 md:pt-28 lg:pb-24">
+        <Embers density={0.5} fiesta />
+        <Banderitas className="absolute inset-x-0 top-[116px] md:top-[76px]" count={22} sag={18} />
+        <div className="mx-auto max-w-7xl px-4 pt-40 pb-16 sm:px-8 md:pt-32 lg:pb-24">
           <div className="no-print flex items-center justify-between gap-3">
             <Link
               to="/recipes"
@@ -476,7 +478,7 @@ function InfoIcon() {
 
 function RecipeSkeleton() {
   return (
-    <div className="bg-gabi px-4 pt-32 pb-24 sm:px-8 md:pt-28" aria-busy="true">
+    <div className="bg-gabi px-4 pt-40 pb-24 sm:px-8 md:pt-32" aria-busy="true">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
         <Skeleton className="aspect-[4/5] rounded-[4px] bg-white/10" />
         <div className="space-y-5 py-10">
