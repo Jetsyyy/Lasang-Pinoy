@@ -59,6 +59,13 @@ lasang-pinoy/
 Server layering: `routes` (wiring) → `controllers` (HTTP in/out, validation) → `services` (logic + DB).
 Controllers never touch Drizzle directly.
 
+4. **Immersive redesign** (Dec 2026, user said the fiesta UI still "looks AI" and wants 3D, real photos,
+   "Filipino modern" like their portfolio): night-narra `gabi` surfaces with film grain and warm glow,
+   cream `niyog` editorial sections, Fraunces display + Fraunces italic (`font-script`), tracked
+   `eyebrow` labels, hairline rules instead of boxed cards, `photo-frame` prints with depth shadows,
+   pointer-tracked 3D `Tilt` (off for touch and reduced motion), a 3D photo ring on the home hero,
+   `Reveal` on scroll. Components live in `client/src/components/immersive/`. Avoid rounded "card soup".
+
 ## Code conventions
 
 - TypeScript strict. **No `any`** unless justified in a comment on the same line.
@@ -82,7 +89,12 @@ Controllers never touch Drizzle directly.
 - Seeded recipes: **`origin_verified = false`** always, with a `TODO: verify origin` note.
 - **Do not invent** history, dates, founders, or famous-shop claims. Keep origin stories general until verified.
 - Use realistic standard home-cooking quantities; if unsure, leave a `TODO` instead of guessing.
-- Images: local SVG placeholders only. **Never hotlink copyrighted photos.**
+- Images (changed Dec 2026, user's choice): **real photos from Wikimedia Commons, free licenses only**
+  (CC0, public domain, CC BY, CC BY-SA). Downloaded into `client/public/photos/` as WebP (cropped 4:5),
+  credited on the recipe hero and on `/credits` (author, license link, source, "cropped and resized").
+  **Never hotlink**, never use non-free or "all rights reserved" photos, never photos showing shop branding.
+  A dessert without a verified photo shows the typographic "photo coming soon" panel; don't substitute a
+  different dessert's photo.
 
 ## Seed plan (decided Dec 2026)
 

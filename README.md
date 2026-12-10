@@ -179,6 +179,30 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
+## Photos
+
+Dessert photos are **real photos from [Wikimedia Commons](https://commons.wikimedia.org)** under
+free licenses (CC0, public domain, CC BY, CC BY-SA). They are downloaded into
+`client/public/photos/` (never hotlinked), cropped to a 4:5 portrait and saved as WebP in two
+sizes. Each recipe page credits its photo, and `/credits` lists every author, license and source.
+Desserts without a checked photo show a "photo coming soon" panel.
+
+To change or add a photo (needs Python 3 with Pillow: `pip install pillow`):
+
+1. Find a free-licensed photo of the right dessert on Commons and copy its file name
+   (`File:...jpg`).
+2. Add it to `scripts/photos/picks.json` as `"<recipe-slug>": { "title": "File:...jpg" }`. Add
+   `"focus": "50% 70%"` if the 4:5 crop should sit lower or further to one side.
+3. Run it:
+
+   ```powershell
+   cd lasang-pinoy
+   python scripts/photos/import_photos.py
+   ```
+
+   It downloads only new or changed picks and rewrites
+   `client/src/features/photos/photos.generated.ts` (credits included).
+
 ## Editing recipes
 
 Recipes live in `server/seed/recipes/<slug>.json`, ingredients (with densities, where to buy,
