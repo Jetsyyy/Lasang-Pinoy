@@ -83,6 +83,18 @@ Controllers never touch Drizzle directly.
 - Use realistic standard home-cooking quantities; if unsure, leave a `TODO` instead of guessing.
 - Images: local SVG placeholders only. **Never hotlink copyrighted photos.**
 
+## Seed plan (decided Dec 2026)
+
+- **Phase 1 seeds the original 20:** Buko Pie (Laguna), Pastillas de Leche (Bulacan), Espasol (Laguna),
+  Suman (Antipolo, Rizal), Puto Calasiao (Pangasinan), Ube Halaya (Baguio), Inutak (Pasig), Pili Tart (Bicol),
+  Halo-Halo, Leche Flan, Piaya (Bacolod), Napoleones (Negros Occidental), Barquillos (Iloilo), Otap (Cebu),
+  Calamay (Bohol), Moron (Leyte), Binagol (Leyte), Sans Rival (Dumaguete), Pastel (Camiguin), Panyalam.
+- **Phase 2 adds 18 more:** Bibingka, Puto Bumbong, Kutsinta, Sapin-sapin, Biko, Palitaw, Mais con Yelo,
+  Buko Pandan, Mango Float, Sorbetes, Taho, Turon, Banana Cue / Camote Cue, Ensaymada, Silvanas,
+  Brazo de Mercedes, Polvoron, Yema. Most are nationwide (`province_id = null`).
+- Home page features a **Taga-Laguna** highlight (Buko Pie, Espasol) and a **Pang-Pasko** collection
+  (Bibingka, Puto Bumbong, Leche Flan). Pasko items not yet seeded in Phase 1 show only once they exist.
+
 ## API
 
 - REST, versioned under `/api/v1`.
