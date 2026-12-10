@@ -32,17 +32,17 @@ npm scripts themselves must be cross-platform (use `cross-env`/`rimraf` or Node 
 
 ## Stack (fixed unless a strong reason is raised first)
 
-| Area        | Choice                                                                                 |
-| ----------- | -------------------------------------------------------------------------------------- |
-| Layout      | npm workspaces monorepo: `client/`, `server/`, `shared/`                               |
-| Frontend    | React + Vite + TypeScript, Tailwind CSS, React Router, TanStack Query, Framer Motion   |
-| Backend     | Node.js + Express + TypeScript                                                         |
-| Database    | PostgreSQL on **Neon**, **Drizzle ORM** with migrations                                |
-| Validation  | **Zod**, schemas live in `shared/` and are used by both client and server              |
-| i18n        | `react-i18next` — `client/src/i18n/en.json`, `fil.json`                                |
-| Testing     | Vitest (unit), Supertest (API), Playwright (E2E)                                       |
-| Lint/format | ESLint + Prettier, `"strict": true` TypeScript                                         |
-| Deploy      | Client on Vercel. API: Vercel serverless vs Render — **user decides** (not yet chosen) |
+| Area        | Choice                                                                                         |
+| ----------- | ---------------------------------------------------------------------------------------------- |
+| Layout      | npm workspaces monorepo: `client/`, `server/`, `shared/`                                       |
+| Frontend    | React + Vite + TypeScript, Tailwind CSS, React Router, TanStack Query, Framer Motion           |
+| Backend     | Node.js + Express + TypeScript                                                                 |
+| Database    | PostgreSQL on **Neon**, **Drizzle ORM** with migrations                                        |
+| Validation  | **Zod**, schemas live in `shared/` and are used by both client and server                      |
+| i18n        | `react-i18next` — `client/src/i18n/en.json`, `fil.json`                                        |
+| Testing     | Vitest (unit), Supertest (API), Playwright (E2E)                                               |
+| Lint/format | ESLint + Prettier, `"strict": true` TypeScript                                                 |
+| Deploy      | **Vercel** (decided Dec 2026): one project, static client + Express as one serverless function |
 
 ## Folder structure
 
@@ -165,5 +165,28 @@ layouts 1:1, or any site branding/watermarks from them.
 - `DB_DRIVER=pglite` runs an in-process Postgres for `dev:local` and all server/E2E tests; `pg` for Neon.
 - No density: **US shows oz** (exact weight conversion, not a guess); **Filipino keeps grams**.
 - Dessert of the Day is deterministic per UTC date.
-- SPA limitation: meta/OG/JSON-LD are set client-side; social scrapers need prerender/SSR (Phase 2 proposal).
-- Framer Motion is installed but unused in Phase 1 (bundle size); use it in Phase 2 cooking mode/map.
+- SPA limitation: meta/OG/JSON-LD are set client-side; social scrapers need prerender/SSR (solved in Phase 2).
+- Framer Motion is installed but unused in Phase 1 (bundle size); used in Phase 2 cooking mode only.
+
+## Phase 2 decisions (Dec 2026)
+
+- **Hosting: Vercel only.** `api/[...path].js` re-exports `server/dist/vercel.js` (the Express app);
+  `vercel.json` rewrites everything else to the SPA. Use Neon's **pooled** URL with `DB_POOL_MAX=1–2`
+  on Vercel; run `npm run seed` from a computer with the direct URL.
+- **Bilingual content lives in the seed** as optional `*Fil` fields (DB columns `*_fil`); `pick()` falls
+  back to English. `seedContent.test.ts` requires Filipino for every published recipe and every
+  ingredient/substitute/where-to-buy text. All Filipino was written by Claude → each recipe has the todo
+  "review Filipino text with a native speaker".
+- **Cooking mode** is its own full-screen route `/recipes/:slug/cook` outside `AppLayout`. Step and
+  servings live in the URL (`?step=`, `?servings=`). Timers are a pure reducer (`features/cooking/timers.ts`)
+  keyed by step, wall-clock based, so several run at once. Screen Wake Lock where supported.
+- **Map**: Natural Earth 1:10m admin-1 (public domain) → `scripts/build-ph-map.mjs` (mapshaper) merges
+  highly urbanized cities into their province, simplifies, and writes `phMap.generated.ts` (~35 KB,
+  lazy-loaded). Only provinces with published recipes are interactive; the province list is the
+  accessible control, the SVG is `aria-hidden`.
+- **Link previews**: `scripts/prerender.ts` runs after `vite build` and writes
+  `dist/recipes/<slug>/index.html` (title, description, OG, JSON-LD from the seed) plus `sitemap.xml`
+  and `404.html`. Tags carry `data-prerender`; `main.tsx` removes them so React manages `<head>`.
+- **Print**: `print-plain` strips dark fiesta surfaces; Tailwind `print:` variants for the rest.
+- Recipe routes prefetch their data in a router `loader` (not awaited) so the fetch overlaps the
+  lazy page chunk.
