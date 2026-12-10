@@ -2,7 +2,8 @@ import { useEffect, useMemo, useReducer, useRef, useState, type PointerEvent } f
 import { useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { UNIT_SYSTEMS, type RecipeDetail, type UnitSystem } from '@lasang-pinoy/shared';
+import { UNIT_SYSTEMS } from '@lasang-pinoy/shared/constants';
+import type { RecipeDetail, UnitSystem } from '@lasang-pinoy/shared';
 import { Button, ButtonLink } from '../components/Button';
 import { Seo } from '../components/Seo';
 import { ErrorState, LoadingState } from '../components/StatusViews';

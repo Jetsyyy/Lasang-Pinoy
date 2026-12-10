@@ -1,17 +1,16 @@
 import type { z } from 'zod';
-import {
-  apiErrorSchema,
-  byIngredientResponseSchema,
-  categoryListResponseSchema,
-  ingredientDetailResponseSchema,
-  ingredientListResponseSchema,
-  randomRecipeResponseSchema,
-  recipeDetailResponseSchema,
-  recipeListResponseSchema,
-  regionListResponseSchema,
-  type ErrorCode,
-  type RecipeListQuery,
-} from '@lasang-pinoy/shared';
+import type { ErrorCode, RecipeListQuery } from '@lasang-pinoy/shared';
+import { loadSharedSchemas, type SharedSchemas as Shared } from './sharedSchemas';
+
+type ResponseSchema =
+  | 'byIngredientResponseSchema'
+  | 'categoryListResponseSchema'
+  | 'ingredientDetailResponseSchema'
+  | 'ingredientListResponseSchema'
+  | 'randomRecipeResponseSchema'
+  | 'recipeDetailResponseSchema'
+  | 'recipeListResponseSchema'
+  | 'regionListResponseSchema';
 
 /** Same-origin /api/v1 by default (Vite proxies it in dev). Set VITE_API_URL for another host. */
 export const API_BASE: string =
@@ -39,12 +38,14 @@ export function buildUrl(path: string, params: Params = {}): string {
   return `${API_BASE}${path}${qs ? `?${qs}` : ''}`;
 }
 
-async function get<T extends z.ZodType>(
+async function get<K extends ResponseSchema>(
   path: string,
-  schema: T,
+  schemaName: K,
   params?: Params,
   signal?: AbortSignal,
-): Promise<z.infer<T>> {
+): Promise<z.infer<Shared[K]>> {
+  // Load the schemas while the request is in flight.
+  const schemas = loadSharedSchemas();
   let res: Response;
   try {
     res = await fetch(buildUrl(path, params), { signal, headers: { Accept: 'application/json' } });
@@ -53,41 +54,44 @@ async function get<T extends z.ZodType>(
     throw new ApiRequestError(0, 'NETWORK_ERROR', 'Could not reach the server');
   }
   const json: unknown = await res.json().catch(() => null);
+  const { apiErrorSchema, [schemaName]: schema } = await schemas;
   if (!res.ok) {
     const parsed = apiErrorSchema.safeParse(json);
     throw parsed.success
       ? new ApiRequestError(res.status, parsed.data.error.code, parsed.data.error.message)
       : new ApiRequestError(res.status, 'BAD_RESPONSE', `Request failed (${res.status})`);
   }
-  const parsed = schema.safeParse(json);
+  const parsed = (schema as z.ZodType).safeParse(json);
   if (!parsed.success) {
     throw new ApiRequestError(res.status, 'BAD_RESPONSE', 'Unexpected response from the server');
   }
-  return parsed.data;
+  // safeParse with schemaName's own schema, so the data has that schema's type.
+  return parsed.data as z.infer<Shared[K]>;
 }
 
 export type RecipeFilters = Partial<Omit<RecipeListQuery, 'featured'>> & { featured?: boolean };
 
 export const api = {
   recipes: (q: RecipeFilters, signal?: AbortSignal) =>
-    get('/recipes', recipeListResponseSchema, q, signal),
+    get('/recipes', 'recipeListResponseSchema', q, signal),
   recipe: (slug: string, signal?: AbortSignal) =>
-    get(`/recipes/${encodeURIComponent(slug)}`, recipeDetailResponseSchema, {}, signal),
+    get(`/recipes/${encodeURIComponent(slug)}`, 'recipeDetailResponseSchema', {}, signal),
   dessertOfTheDay: (signal?: AbortSignal) =>
-    get('/recipes/random', randomRecipeResponseSchema, {}, signal),
+    get('/recipes/random', 'randomRecipeResponseSchema', {}, signal),
   byIngredient: (ingredients: string[], signal?: AbortSignal) =>
     get(
       '/recipes/by-ingredient',
-      byIngredientResponseSchema,
+      'byIngredientResponseSchema',
       { ingredients: ingredients.join(',') },
       signal,
     ),
-  regions: (signal?: AbortSignal) => get('/regions', regionListResponseSchema, {}, signal),
-  categories: (signal?: AbortSignal) => get('/categories', categoryListResponseSchema, {}, signal),
+  regions: (signal?: AbortSignal) => get('/regions', 'regionListResponseSchema', {}, signal),
+  categories: (signal?: AbortSignal) =>
+    get('/categories', 'categoryListResponseSchema', {}, signal),
   ingredients: (q?: string, signal?: AbortSignal) =>
-    get('/ingredients', ingredientListResponseSchema, { q }, signal),
+    get('/ingredients', 'ingredientListResponseSchema', { q }, signal),
   ingredient: (slug: string, signal?: AbortSignal) =>
-    get(`/ingredients/${encodeURIComponent(slug)}`, ingredientDetailResponseSchema, {}, signal),
+    get(`/ingredients/${encodeURIComponent(slug)}`, 'ingredientDetailResponseSchema', {}, signal),
   provinceRecipes: (slug: string, signal?: AbortSignal) =>
-    get(`/provinces/${encodeURIComponent(slug)}/recipes`, recipeListResponseSchema, {}, signal),
+    get(`/provinces/${encodeURIComponent(slug)}/recipes`, 'recipeListResponseSchema', {}, signal),
 };

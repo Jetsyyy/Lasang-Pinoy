@@ -1,12 +1,8 @@
 import { useId, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import {
-  DIFFICULTIES,
-  OCCASIONS,
-  recipeListQuerySchema,
-  type RecipeListQuery,
-} from '@lasang-pinoy/shared';
+import { DIFFICULTIES, OCCASIONS } from '@lasang-pinoy/shared/constants';
+import type { RecipeListQuery } from '@lasang-pinoy/shared';
 import { Button } from '../components/Button';
 import { Chip } from '../components/Chip';
 import { RecipeCard } from '../components/RecipeCard';
@@ -17,6 +13,7 @@ import { RecipeCardSkeleton } from '../components/Skeleton';
 import { EmptyState, ErrorState } from '../components/StatusViews';
 import { useCategories, useRecipes, useRegions } from '../features/recipes/queries';
 import { pick } from '../lib/content';
+import { useSharedSchemas, type SharedSchemas } from '../lib/sharedSchemas';
 
 const PAGE_SIZE = 12;
 const TIME_OPTIONS = [30, 60, 120, 240];
@@ -31,7 +28,10 @@ const FILTER_KEYS = [
 ] as const;
 
 /** Reads filters from the URL, dropping anything invalid instead of failing. */
-function readFilters(params: URLSearchParams): RecipeListQuery {
+function readFilters(
+  params: URLSearchParams,
+  recipeListQuerySchema: SharedSchemas['recipeListQuerySchema'],
+): RecipeListQuery {
   const raw = Object.fromEntries(params.entries());
   const parsed = recipeListQuerySchema.safeParse({ ...raw, limit: PAGE_SIZE });
   if (parsed.success) return parsed.data;
@@ -40,12 +40,65 @@ function readFilters(params: URLSearchParams): RecipeListQuery {
   return recipeListQuerySchema.parse({ ...cleaned, limit: PAGE_SIZE });
 }
 
+/**
+ * The banner draws at once; the filters and results follow when the shared schemas (zod) have
+ * loaded, which happens alongside the first API request.
+ */
 export default function RecipesPage() {
+  const { t } = useTranslation();
+  const [params] = useSearchParams();
+  const shared = useSharedSchemas();
+  const { data: regions } = useRegions();
+  const provinceName = regions
+    ?.flatMap((r) => r.provinces)
+    .find((p) => p.slug === params.get('province'))?.name;
+
+  return (
+    <>
+      <PageBanner
+        title={
+          <>
+            {t('recipes.title')}
+            {provinceName && <span className="text-mangga"> · {provinceName}</span>}
+          </>
+        }
+        intro={t('recipes.intro')}
+        eyebrow={t('recipes.eyebrow')}
+        photos={['ube-halaya', 'bibingka', 'halo-halo']}
+      />
+      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-8">
+        <Seo title={t('recipes.title')} description={t('recipes.intro')} path="/recipes" />
+        {shared ? (
+          <RecipeBrowser querySchema={shared.recipeListQuerySchema} />
+        ) : (
+          <CardGridSkeleton />
+        )}
+      </div>
+    </>
+  );
+}
+
+function CardGridSkeleton() {
+  return (
+    <ul
+      className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-6"
+      aria-busy="true"
+    >
+      {Array.from({ length: 6 }, (_, i) => (
+        <li key={i}>
+          <RecipeCardSkeleton />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function RecipeBrowser({ querySchema }: { querySchema: SharedSchemas['recipeListQuerySchema'] }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const duration = useDuration();
   const [params, setParams] = useSearchParams();
-  const filters = readFilters(params);
+  const filters = readFilters(params, querySchema);
   const { data, isPending, isFetching, error, refetch } = useRecipes(filters);
   const { data: categories } = useCategories();
   const { data: regions } = useRegions();
@@ -80,161 +133,138 @@ export default function RecipesPage() {
 
   const hasFilters = FILTER_KEYS.some((k) => params.get(k));
   const total = data?.meta.total ?? 0;
-  const provinceName = regions
-    ?.flatMap((r) => r.provinces)
-    .find((p) => p.slug === filters.province)?.name;
 
   return (
     <>
-      <PageBanner
-        title={
-          <>
-            {t('recipes.title')}
-            {provinceName && <span className="text-mangga"> · {provinceName}</span>}
-          </>
-        }
-        intro={t('recipes.intro')}
-        eyebrow={t('recipes.eyebrow')}
-        photos={['ube-halaya', 'bibingka', 'halo-halo']}
-      />
-      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-8">
-        <Seo title={t('recipes.title')} description={t('recipes.intro')} path="/recipes" />
+      <form role="search" onSubmit={submitSearch} className="mt-6 flex max-w-2xl gap-2.5">
+        <label htmlFor={ids.q} className="sr-only">
+          {t('recipes.searchLabel')}
+        </label>
+        <input
+          id={ids.q}
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={t('recipes.searchPlaceholder')}
+          className="h-12 min-w-0 flex-1 rounded-full border-2 border-niyog-300 bg-niyog-50 px-5 placeholder:text-kape-muted"
+        />
+        <Button type="submit">{t('home.searchButton')}</Button>
+      </form>
 
-        <form role="search" onSubmit={submitSearch} className="mt-6 flex max-w-2xl gap-2.5">
-          <label htmlFor={ids.q} className="sr-only">
-            {t('recipes.searchLabel')}
-          </label>
-          <input
-            id={ids.q}
-            type="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder={t('recipes.searchPlaceholder')}
-            className="h-12 min-w-0 flex-1 rounded-full border-2 border-niyog-300 bg-niyog-50 px-5 placeholder:text-kape-muted"
+      <section aria-label={t('recipes.filters')} className="mt-6 space-y-4">
+        <fieldset className="flex flex-wrap items-center gap-2">
+          <legend className="mb-2 text-sm font-semibold">{t('recipes.category')}</legend>
+          {(categories ?? []).map((c) => (
+            <Chip
+              key={c.slug}
+              selected={filters.category === c.slug}
+              onClick={() => update({ category: filters.category === c.slug ? undefined : c.slug })}
+            >
+              {pick(lang, c.nameEn, c.nameFil)}
+            </Chip>
+          ))}
+        </fieldset>
+        <fieldset className="flex flex-wrap items-center gap-2">
+          <legend className="mb-2 text-sm font-semibold">{t('recipes.occasion')}</legend>
+          {OCCASIONS.map((o) => (
+            <Chip
+              key={o}
+              selected={filters.occasion === o}
+              onClick={() => update({ occasion: filters.occasion === o ? undefined : o })}
+            >
+              {t(`occasion.${o}`)}
+            </Chip>
+          ))}
+        </fieldset>
+        <div className="flex flex-wrap items-end gap-4">
+          <Select
+            id={ids.region}
+            label={t('recipes.region')}
+            value={filters.region ?? ''}
+            onChange={(v) => update({ region: v || undefined, province: undefined })}
+            options={(regions ?? []).map((r) => ({ value: r.slug, label: r.name }))}
           />
-          <Button type="submit">{t('home.searchButton')}</Button>
-        </form>
+          <Select
+            id={ids.difficulty}
+            label={t('recipes.difficulty')}
+            value={filters.difficulty ?? ''}
+            onChange={(v) => update({ difficulty: v || undefined })}
+            options={DIFFICULTIES.map((d) => ({ value: d, label: t(`difficulty.${d}`) }))}
+          />
+          <Select
+            id={ids.time}
+            label={t('recipes.maxTime')}
+            value={filters.maxTime ? String(filters.maxTime) : ''}
+            onChange={(v) => update({ maxTime: v || undefined })}
+            options={TIME_OPTIONS.map((m) => ({
+              value: String(m),
+              label: t('recipes.upTo', { time: duration(m) }),
+            }))}
+          />
+          {hasFilters && (
+            <Button variant="ghost" onClick={() => setParams(new URLSearchParams())}>
+              {t('recipes.clearFilters')}
+            </Button>
+          )}
+        </div>
+      </section>
 
-        <section aria-label={t('recipes.filters')} className="mt-6 space-y-4">
-          <fieldset className="flex flex-wrap items-center gap-2">
-            <legend className="mb-2 text-sm font-semibold">{t('recipes.category')}</legend>
-            {(categories ?? []).map((c) => (
-              <Chip
-                key={c.slug}
-                selected={filters.category === c.slug}
-                onClick={() =>
-                  update({ category: filters.category === c.slug ? undefined : c.slug })
-                }
-              >
-                {pick(lang, c.nameEn, c.nameFil)}
-              </Chip>
-            ))}
-          </fieldset>
-          <fieldset className="flex flex-wrap items-center gap-2">
-            <legend className="mb-2 text-sm font-semibold">{t('recipes.occasion')}</legend>
-            {OCCASIONS.map((o) => (
-              <Chip
-                key={o}
-                selected={filters.occasion === o}
-                onClick={() => update({ occasion: filters.occasion === o ? undefined : o })}
-              >
-                {t(`occasion.${o}`)}
-              </Chip>
-            ))}
-          </fieldset>
-          <div className="flex flex-wrap items-end gap-4">
-            <Select
-              id={ids.region}
-              label={t('recipes.region')}
-              value={filters.region ?? ''}
-              onChange={(v) => update({ region: v || undefined, province: undefined })}
-              options={(regions ?? []).map((r) => ({ value: r.slug, label: r.name }))}
-            />
-            <Select
-              id={ids.difficulty}
-              label={t('recipes.difficulty')}
-              value={filters.difficulty ?? ''}
-              onChange={(v) => update({ difficulty: v || undefined })}
-              options={DIFFICULTIES.map((d) => ({ value: d, label: t(`difficulty.${d}`) }))}
-            />
-            <Select
-              id={ids.time}
-              label={t('recipes.maxTime')}
-              value={filters.maxTime ? String(filters.maxTime) : ''}
-              onChange={(v) => update({ maxTime: v || undefined })}
-              options={TIME_OPTIONS.map((m) => ({
-                value: String(m),
-                label: t('recipes.upTo', { time: duration(m) }),
-              }))}
-            />
-            {hasFilters && (
-              <Button variant="ghost" onClick={() => setParams(new URLSearchParams())}>
-                {t('recipes.clearFilters')}
-              </Button>
-            )}
-          </div>
-        </section>
+      <h2
+        className="mt-8 mb-4 font-sans text-base font-semibold"
+        aria-live="polite"
+        aria-busy={isFetching}
+      >
+        {isPending ? t('status.loading') : t('recipes.results', { count: total })}
+      </h2>
 
-        <h2
-          className="mt-8 mb-4 font-sans text-base font-semibold"
-          aria-live="polite"
-          aria-busy={isFetching}
+      {error ? (
+        <ErrorState message={error.message} onRetry={() => void refetch()} />
+      ) : isPending ? (
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-6" aria-busy="true">
+          {Array.from({ length: 6 }, (_, i) => (
+            <li key={i}>
+              <RecipeCardSkeleton />
+            </li>
+          ))}
+        </ul>
+      ) : total === 0 ? (
+        <EmptyState>{t('recipes.empty')}</EmptyState>
+      ) : (
+        <ul
+          className={`grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-6 transition-opacity ${isFetching ? 'opacity-60' : ''}`}
         >
-          {isPending ? t('status.loading') : t('recipes.results', { count: total })}
-        </h2>
+          {data?.data.map((r) => (
+            <li key={r.slug}>
+              <RecipeCard recipe={r} />
+            </li>
+          ))}
+        </ul>
+      )}
 
-        {error ? (
-          <ErrorState message={error.message} onRetry={() => void refetch()} />
-        ) : isPending ? (
-          <ul
-            className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-6"
-            aria-busy="true"
+      {data && data.meta.totalPages > 1 && (
+        <nav
+          aria-label={t('recipes.pagination')}
+          className="mt-10 flex items-center justify-center gap-4"
+        >
+          <Button
+            variant="secondary"
+            disabled={data.meta.page <= 1}
+            onClick={() => update({ page: String(data.meta.page - 1) })}
           >
-            {Array.from({ length: 6 }, (_, i) => (
-              <li key={i}>
-                <RecipeCardSkeleton />
-              </li>
-            ))}
-          </ul>
-        ) : total === 0 ? (
-          <EmptyState>{t('recipes.empty')}</EmptyState>
-        ) : (
-          <ul
-            className={`grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-6 transition-opacity ${isFetching ? 'opacity-60' : ''}`}
+            {t('recipes.previous')}
+          </Button>
+          <span className="text-sm">
+            {t('recipes.page', { page: data.meta.page, total: data.meta.totalPages })}
+          </span>
+          <Button
+            variant="secondary"
+            disabled={data.meta.page >= data.meta.totalPages}
+            onClick={() => update({ page: String(data.meta.page + 1) })}
           >
-            {data?.data.map((r) => (
-              <li key={r.slug}>
-                <RecipeCard recipe={r} />
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {data && data.meta.totalPages > 1 && (
-          <nav
-            aria-label={t('recipes.pagination')}
-            className="mt-10 flex items-center justify-center gap-4"
-          >
-            <Button
-              variant="secondary"
-              disabled={data.meta.page <= 1}
-              onClick={() => update({ page: String(data.meta.page - 1) })}
-            >
-              {t('recipes.previous')}
-            </Button>
-            <span className="text-sm">
-              {t('recipes.page', { page: data.meta.page, total: data.meta.totalPages })}
-            </span>
-            <Button
-              variant="secondary"
-              disabled={data.meta.page >= data.meta.totalPages}
-              onClick={() => update({ page: String(data.meta.page + 1) })}
-            >
-              {t('recipes.next')}
-            </Button>
-          </nav>
-        )}
-      </div>
+            {t('recipes.next')}
+          </Button>
+        </nav>
+      )}
     </>
   );
 }

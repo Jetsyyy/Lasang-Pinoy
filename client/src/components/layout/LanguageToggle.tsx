@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { LANGUAGES, type Language } from '@lasang-pinoy/shared';
+import { LANGUAGES } from '@lasang-pinoy/shared/constants';
+import type { Language } from '@lasang-pinoy/shared';
 import { cx } from '../../lib/content';
 import { SegmentedControl } from '../SegmentedControl';
 

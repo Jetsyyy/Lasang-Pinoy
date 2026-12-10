@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { UNIT_SYSTEMS, type UnitSystem } from '@lasang-pinoy/shared';
+import { UNIT_SYSTEMS } from '@lasang-pinoy/shared/constants';
+import type { UnitSystem } from '@lasang-pinoy/shared';
 import { SegmentedControl } from './SegmentedControl';
 
 export function UnitToggle({
