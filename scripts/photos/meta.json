@@ -118,5 +118,117 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Moron_food,_wrapped_and_unwrapped.jpg"
+ },
+ "otap": {
+  "title": "File:Otap.jpg",
+  "name": "Otap",
+  "author": "Obsidian Soul",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Otap.jpg"
+ },
+ "palitaw": {
+  "title": "File:Palitaw sa Bilao, Aug 2026.jpg",
+  "name": "Palitaw",
+  "author": "Ralff Nestor Nacor",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Palitaw_sa_Bilao,_Aug_2026.jpg"
+ },
+ "panyalam": {
+  "title": "File:Panyalam.jpg",
+  "name": "Panyalam",
+  "author": "Arvin and Aiky",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Panyalam.jpg"
+ },
+ "pastel-camiguin": {
+  "title": "File:Pastel de camiguin.jpg",
+  "name": "Pastel",
+  "author": "Shubert Ciencia",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pastel_de_camiguin.jpg"
+ },
+ "pastillas-de-leche": {
+  "title": "File:Wrapped pastillas de leche.JPG",
+  "name": "Pastillas de Leche",
+  "author": "BrokenSphere",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Wrapped_pastillas_de_leche.JPG"
+ },
+ "piaya": {
+  "title": "File:Piaya flatbread (Philippines) 01.jpg",
+  "name": "Piaya",
+  "author": "Obsidian Soul",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Piaya_flatbread_(Philippines)_01.jpg"
+ },
+ "puto-bumbong": {
+  "title": "File:Puto-bumbong.jpg",
+  "name": "Puto Bumbong",
+  "author": "unknown",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Puto-bumbong.jpg"
+ },
+ "sans-rival": {
+  "title": "File:Sans rival slice.JPG",
+  "name": "Sans Rival",
+  "author": "BrokenSphere",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sans_rival_slice.JPG"
+ },
+ "sapin-sapin": {
+  "title": "File:Sapin-sapin (Philippines) 02.jpg",
+  "name": "Sapin-sapin",
+  "author": "Obsidian Soul",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Sapin-sapin_(Philippines)_02.jpg"
+ },
+ "sorbetes": {
+  "title": "File:Cheese and chocolate sorbetes (Philippines).jpg",
+  "name": "Sorbetes",
+  "author": "punctuated",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cheese_and_chocolate_sorbetes_(Philippines).jpg"
+ },
+ "taho": {
+  "title": "File:Taho2.jpg",
+  "name": "Taho",
+  "author": "w:en:User:Kguirnela",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Taho2.jpg"
+ },
+ "turon": {
+  "title": "File:Turon na Saging.jpg",
+  "name": "Turon",
+  "author": "Herbertkikoy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Turon_na_Saging.jpg"
+ },
+ "ube-halaya": {
+  "title": "File:Ube halaya - mashed purple yam (Philippines) 01.jpg",
+  "name": "Ube Halaya",
+  "author": "Obsidian Soul",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Ube_halaya_-_mashed_purple_yam_(Philippines)_01.jpg"
+ },
+ "yema": {
+  "title": "File:Yema (Philippines).jpg",
+  "name": "Yema",
+  "author": "Bing Ramos",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Yema_(Philippines).jpg"
  }
 }
