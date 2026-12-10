@@ -42,7 +42,7 @@ export default tseslint.config(
   },
   { files: ['client/**/*.tsx'], ...jsxA11y.flatConfigs.strict },
   {
-    files: ['client/e2e/**/*.ts', 'client/*.config.ts'],
+    files: ['client/e2e/**/*.ts', 'client/*.config.ts', 'client/scripts/**/*.{ts,mjs}', 'api/**/*.js'],
     languageOptions: { globals: globals.node },
   },
   prettier,
