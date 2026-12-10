@@ -11,6 +11,11 @@ import { PH_MAP_VIEWBOX, PH_PROVINCES } from '../features/map/phMap.generated';
 import { useProvinceRecipes, useRegions } from '../features/recipes/queries';
 import { cx } from '../lib/content';
 
+/** Faint sea ripples behind the islands. */
+const WAVES = `url("data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="12"><path d="M0 6q6-5 12 0t12 0" fill="none" stroke="#4aa3df" stroke-opacity="0.18" stroke-width="1.2"/></svg>',
+)}")`;
+
 const FILL = {
   none: '#efe5d2',
   has: '#f4b400',
@@ -33,25 +38,16 @@ export default function MapPage() {
       <Seo title={t('map.title')} description={t('map.intro')} path="/map" />
       <PageBanner title={t('map.title')} intro={t('map.intro')} />
       <div className="mx-auto grid max-w-7xl gap-8 px-4 pt-8 pb-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <figure className="relative self-start rounded-[2rem] bg-langit-50 p-4 shadow-[var(--shadow-card)] sm:p-6 lg:sticky lg:top-4">
+        <figure
+          style={{ backgroundImage: WAVES }}
+          className="relative self-start rounded-[2rem] bg-langit-50 p-4 shadow-[var(--shadow-card)] sm:p-6 lg:sticky lg:top-4"
+        >
           {/* Mouse/touch shortcut; the list beside it is the keyboard and screen-reader route. */}
           <svg
             viewBox={PH_MAP_VIEWBOX}
             className="mx-auto h-auto max-h-[78svh] w-full"
             aria-hidden="true"
           >
-            <defs>
-              <pattern id="map-waves" width="24" height="12" patternUnits="userSpaceOnUse">
-                <path
-                  d="M0 6q6-5 12 0t12 0"
-                  fill="none"
-                  stroke="#4aa3df"
-                  strokeOpacity="0.18"
-                  strokeWidth="1.2"
-                />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#map-waves)" />
             {PH_PROVINCES.map((p) => {
               const entry = bySlug.get(p.slug);
               if (!entry) {
