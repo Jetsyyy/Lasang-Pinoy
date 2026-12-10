@@ -2,7 +2,6 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from 'react-router-dom';
-import { MotionConfig } from 'framer-motion';
 import './i18n';
 import './styles/index.css';
 import { ApiRequestError } from './lib/api';
@@ -26,10 +25,7 @@ if (!root) throw new Error('Missing #root element');
 createRoot(root).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      {/* "user": follow the reader's prefers-reduced-motion setting everywhere. */}
-      <MotionConfig reducedMotion="user">
-        <RouterProvider router={router} />
-      </MotionConfig>
+      <RouterProvider router={router} />
     </QueryClientProvider>
   </StrictMode>,
 );

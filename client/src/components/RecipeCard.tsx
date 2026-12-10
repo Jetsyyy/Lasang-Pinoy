@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
 import type { RecipeCard as RecipeCardData } from '@lasang-pinoy/shared';
 import { pick, placeLabel } from '../lib/content';
 import { Badge } from './Badge';
@@ -17,15 +16,10 @@ export function RecipeCard({
 }) {
   const { t, i18n } = useTranslation();
   const duration = useDuration();
-  const reduce = useReducedMotion();
   const name = pick(i18n.language, recipe.nameEn, recipe.nameFil);
 
   return (
-    <motion.article
-      whileHover={reduce ? undefined : { y: -4 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-      className="group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-niyog-50 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-lift)]"
-    >
+    <article className="transition-[translate,box-shadow] duration-200 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-niyog-50 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-lift)]">
       <LeafEdge className="text-pandan" />
       <DessertArt category={recipe.category.slug} className="h-44" />
       <div className="flex flex-1 flex-col gap-2 p-5">
@@ -47,6 +41,6 @@ export function RecipeCard({
         </p>
         {footer}
       </div>
-    </motion.article>
+    </article>
   );
 }
