@@ -97,7 +97,8 @@
     "favorite": "Save to Aking Bilao",
     "share": "Share",
     "copied": "Link copied",
-    "notFound": "We couldn't find that recipe."
+    "notFound": "We couldn't find that recipe.",
+    "illustration": "Illustration of {{name}}"
   },
   "byIngredient": {
     "title": "May sangkap ka, ano pwede?",

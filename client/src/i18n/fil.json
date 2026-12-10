@@ -97,7 +97,8 @@
     "favorite": "I-save sa Aking Bilao",
     "share": "Ibahagi",
     "copied": "Nakopya ang link",
-    "notFound": "Hindi namin mahanap ang recipe na iyan."
+    "notFound": "Hindi namin mahanap ang recipe na iyan.",
+    "illustration": "Larawan ng {{name}}"
   },
   "byIngredient": {
     "title": "May sangkap ka, ano pwede?",
