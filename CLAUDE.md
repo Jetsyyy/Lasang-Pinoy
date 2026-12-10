@@ -137,6 +137,14 @@ layouts 1:1, or any site branding/watermarks from them.
    (real `<input type="checkbox">` under the hood), primary CTA = "Start cooking" (cooking mode),
    no cart/price — this is not a store.
 
+3. **Fiesta look** (Dec 2026, user said the Phase 1 UI was "too plain"): Pistang Pinoy poster,
+   bahay kubo with banderitas, wooden signpost poster, bilao, banana leaves, falling leaves,
+   bibingka-on-leaf ad. → Implemented as **original SVG/CSS** in `client/src/components/fiesta/`:
+   capiz-window backdrop (`FiestaStage`), banderitas, woven bilao + banana-leaf liner plates per dessert
+   (`DessertIllustration`), wood (`bg-kahoy`), banana leaf (`bg-dahon`), sky + nipa huts, signpost
+   category links, parols for Pasko, Kaushan Script display font (`font-script`).
+   Still no copied photos, no school/shop branding, no jeepney or people clipart.
+
 ## Quality bar
 
 - Accessibility: semantic HTML, keyboard navigation, visible focus, alt text, ARIA on custom controls.
