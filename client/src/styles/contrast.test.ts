@@ -71,6 +71,16 @@ const TEXT_PAIRS: [string, string, string][] = [
   ['white on gumamela', WHITE, t('gumamela')],
   ['kape on langit-50', t('kape'), t('langit-50')],
   ['ube-700 on langit-50', t('ube-700'), t('langit-50')],
+  // Fiesta bands on the home page.
+  ['kape on mangga (band)', t('kape'), t('mangga')],
+  ['kape on dayap', t('kape'), t('dayap')],
+  ['kape on langit', t('kape'), t('langit')],
+  ['kape on dalandan', t('kape'), t('dalandan')],
+  ['capiz on rosas-800', t('capiz'), t('rosas-800')],
+  ['mangga-200 on rosas-800', t('mangga-200'), t('rosas-800')],
+  ['capiz on ube', t('capiz'), t('ube')],
+  ['capiz/85 on ube', over(t('capiz'), t('ube'), 0.85), t('ube')],
+  ['mangga-200 on ube', t('mangga-200'), t('ube')],
   // Immersive night surfaces (gabi). The glow only lightens a few corners slightly; gabi-700
   // stands in for the lightest point.
   ['capiz on gabi', t('capiz'), t('gabi')],

@@ -9,10 +9,13 @@ export function Sticker({
   children,
   className,
   tilt = -6,
+  tone = 'mangga',
 }: {
   children: string;
   className?: string;
   tilt?: number;
+  /** Paper colour; pick one that stands out from the section behind it. */
+  tone?: 'mangga' | 'rosas' | 'langit' | 'dayap' | 'capiz';
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
@@ -50,7 +53,7 @@ export function Sticker({
       onPointerCancel={up}
       style={{ transform: `rotate(${tilt}deg)` }}
       className={cx(
-        'sticker inline-flex cursor-grab touch-none items-center gap-1.5 select-none active:cursor-grabbing print:hidden',
+        `sticker sticker-${tone} inline-flex cursor-grab touch-none items-center gap-1.5 select-none active:cursor-grabbing print:hidden`,
         className,
       )}
     >

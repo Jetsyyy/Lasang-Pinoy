@@ -1,12 +1,29 @@
 import { useEffect, useRef } from 'react';
 import { scrollMotion } from './smoothScroll';
 
+/** Confetti-coloured sparks for fiesta sections: rosas, mangga, dayap, langit, dalandan, ube. */
+const FIESTA_RGB = [
+  '255,92,150',
+  '255,200,40',
+  '170,230,80',
+  '70,190,255',
+  '255,160,50',
+  '170,120,255',
+];
+
 /**
  * Sparks drifting up from an unseen uling, behind a dark section's content
  * (the section needs `relative isolate`). They rush upward
  * while you scroll. Decorative; paused off screen; off for prefers-reduced-motion.
  */
-export function Embers({ density = 1 }: { density?: number }) {
+export function Embers({
+  density = 1,
+  fiesta = false,
+}: {
+  density?: number;
+  /** Multicolour fiesta sparks instead of warm uling embers. */
+  fiesta?: boolean;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -34,6 +51,7 @@ export function Embers({ density = 1 }: { density?: number }) {
       v: 12 + Math.random() * 28,
       phase: Math.random() * 6.28,
       heat: Math.random(),
+      rgb: FIESTA_RGB[Math.floor(Math.random() * FIESTA_RGB.length)] ?? '255,200,40',
     }));
 
     let visible = false;
@@ -57,8 +75,13 @@ export function Embers({ density = 1 }: { density?: number }) {
         const flick = 0.6 + Math.sin(now / 120 + s.phase * 7) * 0.4;
         const a = fade * flick * 0.9;
         const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 4);
-        g.addColorStop(0, `rgba(255,${190 + s.heat * 50},${90 + s.heat * 60},${a})`);
-        g.addColorStop(1, 'rgba(255,120,30,0)');
+        if (fiesta) {
+          g.addColorStop(0, `rgba(${s.rgb},${a})`);
+          g.addColorStop(1, `rgba(${s.rgb},0)`);
+        } else {
+          g.addColorStop(0, `rgba(255,${190 + s.heat * 50},${90 + s.heat * 60},${a})`);
+          g.addColorStop(1, 'rgba(255,120,30,0)');
+        }
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r * 4, 0, Math.PI * 2);
@@ -82,7 +105,7 @@ export function Embers({ density = 1 }: { density?: number }) {
       cancelAnimationFrame(frame);
       window.removeEventListener('resize', resize);
     };
-  }, [density]);
+  }, [density, fiesta]);
 
   return (
     <canvas
