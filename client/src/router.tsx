@@ -4,6 +4,11 @@ import { AppLayout } from './components/layout/AppLayout';
 /** Each page is its own chunk, loaded when first visited. */
 export const router = createBrowserRouter([
   {
+    // Cooking mode is full screen: no site header or footer.
+    path: 'recipes/:slug/cook',
+    lazy: async () => ({ Component: (await import('./pages/CookPage')).default }),
+  },
+  {
     element: <AppLayout />,
     children: [
       {

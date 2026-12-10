@@ -5,7 +5,7 @@ const units = (page: Page) => page.getByRole('radiogroup', { name: 'Units' });
 const tileAmount = (page: Page, name: RegExp) =>
   page.getByRole('checkbox', { name }).locator('..').getByTestId('ingredient-amount');
 
-test('search → open recipe → change units → scale servings → start cooking', async ({ page }) => {
+test('search → open recipe → change units → scale servings → cooking mode', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Panghimagas na Pinagmamalaki ng Bawat Probinsya',
@@ -51,16 +51,53 @@ test('search → open recipe → change units → scale servings → start cooki
   await page.getByRole('checkbox', { name: /Egg yolk/ }).check();
   await expect(page.getByText('1/5 checked')).toBeVisible();
 
-  // Start cooking jumps to step 1 (full cooking mode arrives in Phase 2).
-  await page.getByRole('button', { name: 'Simulan ang Pagluto' }).filter({ visible: true }).click();
-  await expect(page.getByRole('listitem').filter({ hasText: 'Melt the sugar' })).toBeFocused();
-
   // Unit choice is remembered across pages.
   await page.reload();
   await expect(units(page).getByRole('radio', { name: 'Filipino' })).toHaveAttribute(
     'aria-checked',
     'true',
   );
+  await page.getByRole('radio', { name: '×½' }).click();
+
+  // Cooking mode: one big step at a time.
+  await page.getByRole('button', { name: 'Simulan ang Pagluto' }).filter({ visible: true }).click();
+  await expect(page).toHaveURL(/\/recipes\/leche-flan\/cook\?servings=4/);
+  const steps = await page.getByText(/^Step 1 of (\d+)$/).textContent();
+  const total = Number(/of (\d+)/.exec(steps ?? '')?.[1]);
+  expect(total).toBeGreaterThan(2);
+  await expect(page.getByText(/Melt the sugar/)).toBeVisible();
+
+  // A step timer starts and counts down.
+  await page.getByRole('button', { name: /^Start 8:00 timer$/ }).click();
+  await expect(page.getByRole('timer')).not.toHaveAttribute('aria-label', '8:00 left', {
+    timeout: 3000,
+  });
+  await page.getByRole('button', { name: 'Pause timer' }).click();
+
+  // Next / previous, and the arrow keys.
+  await page.getByRole('button', { name: /Next step/ }).click();
+  await expect(page.getByText('Step 2 of')).toBeVisible();
+  // The step 1 timer stays visible as a shortcut while on other steps.
+  await expect(page.getByRole('list', { name: 'Timers on other steps' })).toContainText('Step 1');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByText('Step 3 of')).toBeVisible();
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.getByText('Step 2 of')).toBeVisible();
+
+  // Ingredients drawer uses the chosen servings and units.
+  await page.getByRole('button', { name: 'Ingredients' }).click();
+  const drawer = page.getByRole('dialog', { name: 'Ingredients' });
+  await expect(drawer).toContainText('4 servings');
+  await expect(drawer).toContainText('5 pcs');
+  await page.keyboard.press('Escape');
+  await expect(drawer).toBeHidden();
+
+  // Finish, then go back to the recipe.
+  for (let i = 2; i < total; i++) await page.getByRole('button', { name: /Next step/ }).click();
+  await page.getByRole('button', { name: /Finish/ }).click();
+  await expect(page.getByRole('heading', { name: 'Sarap! Tapos na!' })).toBeVisible();
+  await page.getByRole('link', { name: 'Back to the recipe' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Leche Flan' })).toBeVisible();
 });
 
 test('search by ingredient: "May malagkit ako, ano pwede?"', async ({ page }) => {

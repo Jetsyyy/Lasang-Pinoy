@@ -197,5 +197,27 @@
     "usedIn": "Mga resipeng gumagamit nito",
     "notUsed": "Wala pang nakalathalang resipe na gumagamit nito.",
     "notFound": "Hindi namin mahanap ang sangkap na iyan."
+  },
+  "cooking": {
+    "title": "Nagluluto ng {{name}}",
+    "exit": "Lumabas sa cooking mode",
+    "ingredients": "Mga Sangkap",
+    "close": "Isara",
+    "progress": "Hakbang {{n}} sa {{total}}",
+    "progressLabel": "Takbo ng pagluluto",
+    "allDone": "Tapos na ang lahat ng hakbang",
+    "screenOn": "Hindi mamamatay ang screen",
+    "previous": "Bumalik",
+    "next": "Susunod",
+    "finish": "Tapusin",
+    "stepNav": "Mga hakbang",
+    "hint": "Mag-swipe o gamitin ang ← → para lumipat ng hakbang.",
+    "otherTimers": "Mga timer sa ibang hakbang",
+    "paused": "naka-pause",
+    "restartTimer": "Ulitin ang timer",
+    "timerDone": "Tapos na ang timer ng hakbang {{n}}.",
+    "doneTitle": "Sarap! Tapos na!",
+    "doneBody": "Handa na ang {{name}} mo. Palamigin ayon sa recipe, saka ibahagi.",
+    "backToRecipe": "Bumalik sa recipe"
   }
 }

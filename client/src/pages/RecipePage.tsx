@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useMemo, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { UNIT_SYSTEMS, type RecipeDetail, type UnitSystem } from '@lasang-pinoy/shared';
 import { Badge } from '../components/Badge';
@@ -50,7 +50,7 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
   const [servings, setServings] = useState(recipe.baseServings);
   const [checked, setChecked] = useState<ReadonlySet<number>>(new Set());
   const [shareNote, setShareNote] = useState('');
-  const stepsRef = useRef<HTMLOListElement>(null);
+  const navigate = useNavigate();
 
   const groups = useMemo(
     () =>
@@ -96,9 +96,7 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
   }
 
   function startCooking() {
-    const first = stepsRef.current?.querySelector<HTMLElement>('li');
-    first?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    first?.focus({ preventScroll: true });
+    void navigate(`${path}/cook?servings=${servings}`);
   }
 
   return (
@@ -341,7 +339,7 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
             <h2 id="steps" className="px-1 font-script text-4xl font-normal text-ube">
               {t('recipe.steps')}
             </h2>
-            <ol ref={stepsRef} className="space-y-3">
+            <ol className="space-y-3">
               {recipe.steps.map((step) => (
                 <li
                   key={step.stepNumber}

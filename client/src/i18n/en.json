@@ -197,5 +197,27 @@
     "usedIn": "Recipes that use it",
     "notUsed": "No published recipe uses this yet.",
     "notFound": "We couldn't find that ingredient."
+  },
+  "cooking": {
+    "title": "Cooking {{name}}",
+    "exit": "Exit cooking mode",
+    "ingredients": "Ingredients",
+    "close": "Close",
+    "progress": "Step {{n}} of {{total}}",
+    "progressLabel": "Cooking progress",
+    "allDone": "All steps done",
+    "screenOn": "Screen stays on",
+    "previous": "Back",
+    "next": "Next step",
+    "finish": "Finish",
+    "stepNav": "Steps",
+    "hint": "Swipe or use the ← → keys to move between steps.",
+    "otherTimers": "Timers on other steps",
+    "paused": "paused",
+    "restartTimer": "Restart timer",
+    "timerDone": "Step {{n}} timer is done.",
+    "doneTitle": "Sarap! Tapos na!",
+    "doneBody": "Your {{name}} is ready. Let it cool as the recipe says, then share it.",
+    "backToRecipe": "Back to the recipe"
   }
 }
