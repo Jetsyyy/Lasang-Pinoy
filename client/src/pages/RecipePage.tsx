@@ -419,9 +419,14 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
 
       {/* Start cooking — sticky at the bottom on phones and tablets */}
       <div className="no-print fixed inset-x-4 bottom-4 z-20 lg:hidden">
-        <Button size="lg" onClick={startCooking} className="w-full justify-between pr-2 pl-7">
+        <Button
+          size="lg"
+          variant="accent"
+          onClick={startCooking}
+          className="w-full justify-between pr-2 pl-7 shadow-[0_12px_30px_rgb(21_16_12/0.45)]"
+        >
           {t('recipe.startCooking')}
-          <span className="flex size-11 items-center justify-center rounded-full bg-white text-ube">
+          <span className="flex size-11 items-center justify-center rounded-full bg-gabi text-mangga">
             <PlayIcon />
           </span>
         </Button>
