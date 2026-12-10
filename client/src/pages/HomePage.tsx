@@ -366,12 +366,24 @@ function Laguna() {
   );
 }
 
+/** The Pang-Pasko trio chosen for the home page; other Christmas desserts fill in if one is missing. */
+const PASKO_PICKS = ['bibingka', 'puto-bumbong', 'leche-flan'];
+
+function pickPasko(recipes: RecipeCardData[]): RecipeCardData[] {
+  const rank = (slug: string) => {
+    const i = PASKO_PICKS.indexOf(slug);
+    return i === -1 ? PASKO_PICKS.length : i;
+  };
+  return [...recipes].sort((a, b) => rank(a.slug) - rank(b.slug)).slice(0, 3);
+}
+
 const PAROL_COLORS = ['#F4B400', '#C0392B', '#4AA3DF', '#E46A9A', '#4E8D3A'];
 
 function Pasko() {
   const { t, i18n } = useTranslation();
-  const { data } = useRecipes({ occasion: 'pasko', limit: 3 });
-  if (!data?.data.length) return null;
+  const { data } = useRecipes({ occasion: 'pasko', limit: 50 });
+  const picks = pickPasko(data?.data ?? []);
+  if (!picks.length) return null;
   return (
     <section
       aria-labelledby="pasko"
@@ -408,7 +420,7 @@ function Pasko() {
         </h2>
       </div>
       <ul className="mx-auto mt-10 flex max-w-6xl flex-wrap justify-center gap-8">
-        {data.data.map((r) => (
+        {picks.map((r) => (
           <li key={r.slug} className="w-72 text-center">
             <DessertIllustration
               slug={r.slug}
