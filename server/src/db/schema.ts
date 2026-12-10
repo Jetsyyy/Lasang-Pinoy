@@ -113,7 +113,9 @@ export const ingredients = pgTable('ingredients', {
   descriptionEn: text('description_en'),
   descriptionFil: text('description_fil'),
   whereToBuyPh: text('where_to_buy_ph'),
+  whereToBuyPhFil: text('where_to_buy_ph_fil'),
   whereToBuyAbroad: text('where_to_buy_abroad'),
+  whereToBuyAbroadFil: text('where_to_buy_abroad_fil'),
   /** grams per millilitre, used for weight↔volume conversion. null = unknown, never guess. */
   densityGPerMl: numeric('density_g_per_ml', { precision: 6, scale: 3, mode: 'number' }),
   ...timestamps,
@@ -180,8 +182,10 @@ export const substitutes = pgTable(
       onDelete: 'cascade',
     }),
     substituteText: text('substitute_text'),
+    substituteTextFil: text('substitute_text_fil'),
     ratio: text('ratio'),
     tasteImpactNote: text('taste_impact_note'),
+    tasteImpactNoteFil: text('taste_impact_note_fil'),
     ...timestamps,
   },
   (t) => [

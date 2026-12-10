@@ -347,10 +347,11 @@ function RecipeView({ recipe }: { recipe: RecipeDetail }) {
                       <strong>
                         {s.substitute
                           ? pick(lang, s.substitute.nameEn, s.substitute.nameFil)
-                          : s.substituteText}
+                          : s.substituteText && pick(lang, s.substituteText, s.substituteTextFil)}
                       </strong>
                       {s.ratio && ` (${t('recipe.ratio')} ${s.ratio})`}
-                      {s.tasteImpactNote && `. ${s.tasteImpactNote}`}
+                      {s.tasteImpactNote &&
+                        `. ${pick(lang, s.tasteImpactNote, s.tasteImpactNoteFil)}`}
                     </p>
                   </li>
                 ))}

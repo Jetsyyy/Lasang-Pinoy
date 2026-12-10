@@ -94,8 +94,10 @@ export const substituteSchema = z.object({
   forIngredient: z.object({ slug: z.string(), nameEn: z.string(), nameFil: z.string() }),
   substitute: z.object({ slug: z.string(), nameEn: z.string(), nameFil: z.string() }).nullable(),
   substituteText: z.string().nullable(),
+  substituteTextFil: z.string().nullable(),
   ratio: z.string().nullable(),
   tasteImpactNote: z.string().nullable(),
+  tasteImpactNoteFil: z.string().nullable(),
 });
 export type Substitute = z.infer<typeof substituteSchema>;
 
@@ -124,7 +126,9 @@ export const ingredientSchema = ingredientRefSchema.extend({
   descriptionEn: z.string().nullable(),
   descriptionFil: z.string().nullable(),
   whereToBuyPh: z.string().nullable(),
+  whereToBuyPhFil: z.string().nullable(),
   whereToBuyAbroad: z.string().nullable(),
+  whereToBuyAbroadFil: z.string().nullable(),
 });
 export type Ingredient = z.infer<typeof ingredientSchema>;
 

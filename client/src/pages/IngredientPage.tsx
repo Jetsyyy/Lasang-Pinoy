@@ -62,11 +62,17 @@ export default function IngredientPage() {
             <dl className="space-y-2 text-[16px] leading-relaxed">
               <div>
                 <dt className="font-semibold">{t('ingredient.inPh')}</dt>
-                <dd>{item.whereToBuyPh ?? '—'}</dd>
+                <dd>
+                  {item.whereToBuyPh ? pick(lang, item.whereToBuyPh, item.whereToBuyPhFil) : '—'}
+                </dd>
               </div>
               <div>
                 <dt className="font-semibold">{t('ingredient.abroad')}</dt>
-                <dd>{item.whereToBuyAbroad ?? '—'}</dd>
+                <dd>
+                  {item.whereToBuyAbroad
+                    ? pick(lang, item.whereToBuyAbroad, item.whereToBuyAbroadFil)
+                    : '—'}
+                </dd>
               </div>
             </dl>
           </section>
@@ -115,11 +121,11 @@ export default function IngredientPage() {
                         {pick(lang, s.substitute.nameEn, s.substitute.nameFil)}
                       </Link>
                     ) : (
-                      s.substituteText
+                      s.substituteText && pick(lang, s.substituteText, s.substituteTextFil)
                     )}
                   </strong>
                   {s.ratio && ` (${t('recipe.ratio')} ${s.ratio})`}
-                  {s.tasteImpactNote && `. ${s.tasteImpactNote}`}
+                  {s.tasteImpactNote && `. ${pick(lang, s.tasteImpactNote, s.tasteImpactNoteFil)}`}
                 </li>
               ))}
             </ul>

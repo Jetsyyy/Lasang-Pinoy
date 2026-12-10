@@ -31,7 +31,9 @@ export const ingredientsSeedSchema = z.array(
     descriptionEn: z.string().nullable().default(null),
     descriptionFil: z.string().nullable().default(null),
     whereToBuyPh: z.string().nullable().default(null),
+    whereToBuyPhFil: z.string().nullable().default(null),
     whereToBuyAbroad: z.string().nullable().default(null),
+    whereToBuyAbroadFil: z.string().nullable().default(null),
     /** g per ml. Only fill in when sure; null means "never convert weight↔volume". */
     densityGPerMl: z.number().positive().nullable().default(null),
     substitutes: z
@@ -40,8 +42,10 @@ export const ingredientsSeedSchema = z.array(
           .object({
             ingredient: slugSchema.optional(),
             text: z.string().optional(),
+            textFil: z.string().optional(),
             ratio: z.string().optional(),
             tasteImpact: z.string().optional(),
+            tasteImpactFil: z.string().optional(),
           })
           .refine((s) => s.ingredient || s.text, 'A substitute needs an ingredient or text'),
       )

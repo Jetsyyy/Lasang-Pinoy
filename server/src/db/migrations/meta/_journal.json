@@ -15,6 +15,13 @@
       "when": 1796882305605,
       "tag": "0001_ingredient_note_fil",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796884071144,
+      "tag": "0002_ingredient_text_fil",
+      "breakpoints": true
     }
   ]
 }

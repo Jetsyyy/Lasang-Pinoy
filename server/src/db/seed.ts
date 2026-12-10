@@ -117,8 +117,10 @@ export async function seedDatabase(db: AppDatabase, data?: SeedData) {
           ? lookup(ingredientIds, s.ingredient, 'ingredient', `substitute for ${i.slug}`)
           : null,
         substituteText: s.text ?? null,
+        substituteTextFil: s.textFil ?? null,
         ratio: s.ratio ?? null,
         tasteImpactNote: s.tasteImpact ?? null,
+        tasteImpactNoteFil: s.tasteImpactFil ?? null,
       })),
     );
     if (substituteValues.length) await tx.insert(substitutes).values(substituteValues);

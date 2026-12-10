@@ -77,7 +77,9 @@ function toIngredient(i: typeof ingredients.$inferSelect): Ingredient {
     descriptionEn: i.descriptionEn,
     descriptionFil: i.descriptionFil,
     whereToBuyPh: i.whereToBuyPh,
+    whereToBuyPhFil: i.whereToBuyPhFil,
     whereToBuyAbroad: i.whereToBuyAbroad,
+    whereToBuyAbroadFil: i.whereToBuyAbroadFil,
   };
 }
 

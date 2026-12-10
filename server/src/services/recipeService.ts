@@ -159,8 +159,10 @@ export async function substitutesFor(
     forIngredient: { slug: f.slug, nameEn: f.nameEn, nameFil: f.nameFil },
     substitute: sub ? { slug: sub.slug, nameEn: sub.nameEn, nameFil: sub.nameFil } : null,
     substituteText: s.substituteText,
+    substituteTextFil: s.substituteTextFil,
     ratio: s.ratio,
     tasteImpactNote: s.tasteImpactNote,
+    tasteImpactNoteFil: s.tasteImpactNoteFil,
   }));
 }
 
