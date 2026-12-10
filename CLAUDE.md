@@ -222,3 +222,14 @@ layouts 1:1, or any site branding/watermarks from them.
 - **Print**: `print-plain` strips dark fiesta surfaces; Tailwind `print:` variants for the rest.
 - Recipe routes prefetch their data in a router `loader` (not awaited) so the fetch overlaps the
   lazy page chunk.
+
+## Performance decisions (Dec 2026)
+
+- **Zod stays out of the client's first bundle.** Plain lists (difficulties, occasions, unit systems,
+  languages) live in `shared/src/constants.ts` and are imported from `@lasang-pinoy/shared/constants`.
+  Runtime schemas load on demand via `client/src/lib/sharedSchemas.ts` (`api.ts` loads them while the
+  request is in flight; `RecipesPage` draws its banner first). Type-only imports from
+  `@lasang-pinoy/shared` are fine anywhere; a value import of a schema would pull zod back in.
+- `vite.config.ts` preloads the Fraunces (normal) and Inter fonts from `index.html`.
+- Large decorative textures are drawn with `mask-image`, not `background-image`: browsers count
+  big background images as the page's LCP element (the film `grain` did this to every dark banner).
