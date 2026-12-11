@@ -91,7 +91,7 @@ lasang-pinoy/
 
 ## Run it locally (Windows PowerShell)
 
-You need **Node.js 20.11 or newer** (`node -v`).
+You need **Node.js 20.11 or newer** (`node -v`); Vercel runs it on Node 22 (set by `engines` in `package.json`).
 
 ### Quickest: no database setup
 

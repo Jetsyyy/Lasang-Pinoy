@@ -10,7 +10,7 @@
     "client"
   ],
   "engines": {
-    "node": ">=20.11"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "concurrently -n server,client -c magenta,yellow \"npm run dev -w server\" \"npm run dev -w client\"",
