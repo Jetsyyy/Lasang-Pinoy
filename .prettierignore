@@ -5,3 +5,6 @@ playwright-report
 test-results
 package-lock.json
 server/src/db/migrations
+# Written by scripts/photos/import_photos.py
+scripts/photos/meta.json
+scripts/photos/picks.json
