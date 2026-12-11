@@ -177,6 +177,14 @@ layouts 1:1, or any site branding/watermarks from them.
    `rosas-800 #A3154F`, `dayap #8CC63F`, `dalandan #F7941D`, `langit #29A8E0`. On bright bands use solid
    `kape` text only (`kape-muted` fails AA there); on `rosas-800`/`ube` use `capiz`/`mangga-200`.
 
+7. **Dessert showcase** (Dec 2026, from a Pinterest pin the user shared: a product hero with a
+   giant word behind a cut-out photo): replaces the old Dessert of the Day band on the home page
+   (`client/src/features/showcase/`). The Dessert of the Day is slide 1, then curated desserts in
+   `slides.ts`, each with its own colour band and original SVG ingredient pieces (`FloaterShape`).
+   Cut-outs are our Commons photos with the background removed (`scripts/photos/cutouts.py`,
+   credited as "background removed"); desserts without a clean cut-out show their photo in an
+   arch. No autoplay; arrows, swipe, arrow keys. No cart: the pill CTA is "Start cooking".
+
 ## Quality bar
 
 - Accessibility: semantic HTML, keyboard navigation, visible focus, alt text, ARIA on custom controls.

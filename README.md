@@ -8,6 +8,8 @@ Philippines and abroad, including people who don't know the ingredients or measu
 
 ![Home page](docs/screenshots/home.png)
 
+![Dessert showcase on the home page](docs/screenshots/showcase.png)
+
 ## Features
 
 - **Home**: tagline hero with search, Dessert of the Day, categories, featured desserts,
@@ -52,6 +54,9 @@ bands: mangga, rosas, langit, dalandan, ube and dayap.
   photo-ring hero instead; the 3D code only downloads when it will be shown.
 - **Atmosphere**: rising ember sparks (faster while you scroll), steam, film grain, smooth
   scrolling, a custom cursor with click sparks and magnetic buttons (mouse only).
+- **Dessert showcase** (below the hero): one dessert at a time, its name in huge letters behind a
+  cut-out photo, ingredient pieces (pandan, niyog, sago, mais…) floating around it, and a colour
+  band per dessert. The Dessert of the Day comes first; arrows, swipe or the arrow keys change it.
 - **Personality**: packing-tape banners ("SARAP ✦ LUTONG BAHAY ✦ PASALUBONG…"), small paper
   stickers you can drag around, province desserts as taped polaroids, and a curved, moving wall
   of every dessert photo.
@@ -217,6 +222,20 @@ To change or add a photo (needs Python 3 with Pillow: `pip install pillow`):
 
    It downloads only new or changed picks and rewrites
    `client/src/features/photos/photos.generated.ts` (credits included).
+
+**Cut-outs for the home showcase.** `scripts/photos/cutouts.py` removes the background from the
+same Commons photos (with the open-source `rembg` model), drops stray specks, and writes
+`client/public/photos/cutouts/` plus `client/src/features/showcase/cutouts.generated.ts`. The
+credits page says "background removed" for those photos. Needs `pip install "rembg[cpu]" pillow scipy`:
+
+```powershell
+cd lasang-pinoy
+python scripts/photos/cutouts.py
+npm run format
+```
+
+Check every result by eye. If a cut-out still has bits of plate or table, take its slug out of
+`scripts/photos/cutouts.json`: the showcase then shows that dessert's normal photo in an arch.
 
 ## Editing recipes
 
