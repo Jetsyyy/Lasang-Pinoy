@@ -39,6 +39,27 @@ describe('startupFailure', () => {
     expect(body.error.message).not.toContain('\n');
   });
 
+  it('points at similarly named database variables, by name only', () => {
+    let err: unknown;
+    try {
+      loadEnv({ DB_DRIVER: 'pg' });
+    } catch (e) {
+      err = e;
+    }
+    const env = {
+      'DATABASE_URL ': 'postgresql://user:secret@host/db',
+      POSTGRES_URL: '',
+      DATABASE_URL: '',
+      PATH: '/usr/bin',
+    };
+    const { message } = startupFailure(err, env).error;
+    expect(message).toContain(
+      'Similar names that are set: "DATABASE_URL ", "DATABASE_URL" (empty), "POSTGRES_URL" (empty).',
+    );
+    expect(message).not.toContain('secret');
+    expect(message).not.toContain('PATH');
+  });
+
   it('keeps other failures generic, since they may hold connection details', () => {
     const body = startupFailure(new Error('connect ECONNREFUSED secret-host:5432'));
     expect(body.error.message).not.toContain('secret-host');
