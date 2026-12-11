@@ -556,3 +556,62 @@
 .sticker-capiz {
   background: var(--color-capiz);
 }
+
+/* ---- Dessert showcase (home) --------------------------------------------- */
+.showcase-parallax {
+  transform: translate3d(
+    calc(var(--px, 0) * var(--depth, 0) * -60px),
+    calc(var(--py, 0) * var(--depth, 0) * -40px),
+    0
+  );
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.showcase-word {
+  animation: showcase-word 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.showcase-dish {
+  animation: showcase-dish 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s both;
+}
+.showcase-card {
+  animation: fade-in 0.6s ease-out 0.2s both;
+}
+.showcase-piece {
+  rotate: var(--rot, 0deg);
+  animation:
+    showcase-piece 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    showcase-bob 5s ease-in-out infinite alternate;
+}
+@keyframes showcase-word {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--dir, 1) * 12vw));
+  }
+}
+@keyframes showcase-dish {
+  from {
+    opacity: 0;
+    transform: translateY(14%) scale(0.86) rotate(calc(var(--dir, 1) * -6deg));
+  }
+}
+@keyframes showcase-piece {
+  from {
+    opacity: 0;
+    transform: scale(0.4) translateY(40px);
+  }
+}
+@keyframes showcase-bob {
+  to {
+    translate: 0 -14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-parallax {
+    transform: none;
+    transition: none;
+  }
+  .showcase-word,
+  .showcase-dish,
+  .showcase-piece {
+    animation: fade-in 0.3s ease-out both;
+  }
+}

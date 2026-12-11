@@ -3,9 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { RecipeCard as RecipeCardData } from '@lasang-pinoy/shared';
 import { RecipeCard } from '../components/RecipeCard';
-import { useDuration } from '../components/RecipeMeta';
 import { Seo } from '../components/Seo';
-import { RecipeCardSkeleton, Skeleton } from '../components/Skeleton';
+import { RecipeCardSkeleton } from '../components/Skeleton';
 import { Embers } from '../components/fx/Embers';
 import { Banderitas } from '../components/fx/Banderitas';
 import { DrumWall } from '../components/fx/DrumWall';
@@ -17,14 +16,10 @@ import { DessertPhoto } from '../components/immersive/DessertPhoto';
 import { Reveal } from '../components/immersive/Reveal';
 import { Tilt } from '../components/immersive/Tilt';
 import { Hero3D } from '../features/hero3d/Hero3D';
+import { Showcase } from '../features/showcase/Showcase';
 import { useCan3D } from '../features/hero3d/useCan3D';
 import { allPhotos, photoFor } from '../features/photos/photos';
-import {
-  useCategories,
-  useDessertOfTheDay,
-  useProvinceRecipes,
-  useRecipes,
-} from '../features/recipes/queries';
+import { useCategories, useProvinceRecipes, useRecipes } from '../features/recipes/queries';
 import { cx, pick, placeLabel } from '../lib/content';
 
 const TRY_INGREDIENTS = ['malagkit', 'gata', 'ube', 'buko'];
@@ -64,7 +59,7 @@ export default function HomePage() {
       <Seo description={t('home.intro')} path="/" />
       <Hero />
       <TapeTicker />
-      <DessertOfTheDay />
+      <Showcase />
       <Categories />
       <Featured />
       <Polaroids />
@@ -189,69 +184,6 @@ function PhotoRing({ slugs }: { slugs: string[] }) {
         </div>
       </div>
     </div>
-  );
-}
-
-function DessertOfTheDay() {
-  const { t, i18n } = useTranslation();
-  const duration = useDuration();
-  const { data: recipe, isPending } = useDessertOfTheDay();
-  const name = recipe ? pick(i18n.language, recipe.nameEn, recipe.nameFil) : '';
-  return (
-    <section aria-labelledby="dotd" className="bg-mangga px-4 py-24 text-kape sm:px-8">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
-        <Reveal>
-          <Tilt max={6}>
-            <div className="photo-frame aspect-[5/4]">
-              {recipe ? (
-                <DessertPhoto
-                  slug={recipe.slug}
-                  name={name}
-                  sizes="(min-width: 1024px) 55vw, 100vw"
-                />
-              ) : (
-                <Skeleton className="size-full rounded-none" />
-              )}
-              {recipe && (
-                <p className="depth-2 absolute top-5 left-5 flex flex-col rounded-sm bg-rosas-800 px-4 py-3 text-capiz shadow-xl">
-                  <span className="eyebrow text-[10px]">{t('home.dotdSticker')}</span>
-                  <span className="font-display text-2xl">{duration(recipe.totalMinutes)}</span>
-                </p>
-              )}
-            </div>
-          </Tilt>
-        </Reveal>
-        <Reveal delay={120} className="space-y-6">
-          <div className="flex items-center gap-4">
-            <h2 id="dotd" className="eyebrow text-kape">
-              {t('home.dotdLabel')}
-            </h2>
-            <Sticker tilt={4} tone="rosas">
-              {t('fx.stickerTry')}
-            </Sticker>
-          </div>
-          {isPending || !recipe ? (
-            <div className="space-y-4" aria-busy="true">
-              <Skeleton className="h-24 w-3/4" />
-              <Skeleton className="h-16 w-full" />
-            </div>
-          ) : (
-            <>
-              <p className="font-display text-[clamp(3.25rem,7vw,6rem)] text-kape">{name}</p>
-              <p className="max-w-lg text-lg leading-relaxed text-kape">
-                {pick(i18n.language, recipe.shortDescriptionEn, recipe.shortDescriptionFil)}
-              </p>
-              <p className="eyebrow flex flex-wrap gap-x-4 gap-y-1 text-kape">
-                <span>{placeLabel(recipe) ?? t('recipe.nationwide')}</span>
-                <span aria-hidden="true">/</span>
-                <span>{t(`difficulty.${recipe.difficulty}`)}</span>
-              </p>
-              <ArrowLink to={`/recipes/${recipe.slug}`}>{t('home.viewRecipe')}</ArrowLink>
-            </>
-          )}
-        </Reveal>
-      </div>
-    </section>
   );
 }
 
