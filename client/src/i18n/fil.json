@@ -261,8 +261,18 @@
     "intro": "Ang bawat larawan ng panghimagas dito ay kuha ng isang contributor ng Wikimedia Commons at ginamit sa ilalim ng malayang lisensya. Maraming salamat!",
     "by": "kuha ni {{author}}",
     "modified": "tinabas at binago ang laki",
+    "cutout": "tinanggal ang background para sa showcase sa home page",
     "source": "Orihinal sa Wikimedia Commons",
     "none": "Wala pang larawan para sa: {{names}}. May kuha ka ba? Puwede itong mapunta rito."
+  },
+  "showcase": {
+    "title": "Tampok na panghimagas",
+    "featured": "Tampok na panghimagas",
+    "carousel": "carousel",
+    "slide": "slide",
+    "position": "{{n}} sa {{total}}",
+    "previous": "Naunang panghimagas",
+    "next": "Susunod na panghimagas"
   },
   "fx": {
     "tape": [

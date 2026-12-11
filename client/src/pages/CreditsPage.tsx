@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Seo } from '../components/Seo';
 import { DessertPhoto } from '../components/immersive/DessertPhoto';
 import { allPhotos } from '../features/photos/photos';
+import { CUTOUTS } from '../features/showcase/cutouts.generated';
 
 /** Attribution for every photo, as the Creative Commons licenses require. */
 export default function CreditsPage() {
@@ -46,6 +47,7 @@ export default function CreditsPage() {
                     p.license
                   )}
                   {p.modified && ` · ${t('credits.modified')}`}
+                  {CUTOUTS[slug] && ` · ${t('credits.cutout')}`}
                   {' · '}
                   <a href={p.source} className="underline underline-offset-4" rel="noopener">
                     {t('credits.source')}
